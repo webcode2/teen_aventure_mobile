@@ -98,3 +98,7 @@ __pycache__/
 
 # Allowlisted deployment bundles
 .deploy/
+
+# Filled runtime config belongs outside the repo; this catches a copy left here by mistake.
+deploy/google/runtime.yaml
+deploy/google/*.runtime.yaml

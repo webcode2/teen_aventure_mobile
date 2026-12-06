@@ -15,7 +15,8 @@ node --input-type=module -e '
 : "${SCHEDULER_SERVICE_ACCOUNT:?Set SCHEDULER_SERVICE_ACCOUNT email}"
 : "${RUNTIME_ENV_FILE:?Set RUNTIME_ENV_FILE to a completed external YAML file}"
 node deploy/google/preflight.mjs
-command -v gcloud >/dev/null || { echo "Install the Google Cloud CLI and sign in before deploying." >&2; exit 1; }
+source deploy/google/gcloud-cli.sh
+build_sa="${BUILD_SERVICE_ACCOUNT:-teen-build@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com}"
 region="${GOOGLE_CLOUD_REGION:-europe-southwest1}"
 scheduler_region="${GOOGLE_SCHEDULER_REGION:-europe-west1}"
 source_dir="${FUNCTION_SOURCE_DIR:-$PWD/.deploy/google-functions}"
@@ -25,6 +26,7 @@ secrets='DATABASE_URL=teen-database-url:latest,JWT_SECRET=teen-jwt-secret:latest
 common=(--gen2 --project="$GOOGLE_CLOUD_PROJECT" --region="$region" --runtime=nodejs22
   --source="$source_dir" --trigger-http --service-account="$RUNTIME_SERVICE_ACCOUNT"
   --env-vars-file="$RUNTIME_ENV_FILE" --set-secrets="$secrets" --min-instances=0
+  --build-service-account="projects/${GOOGLE_CLOUD_PROJECT}/serviceAccounts/${build_sa}"
   --set-build-env-vars=GOOGLE_NODE_RUN_SCRIPTS= --memory=512Mi --cpu=1)
 gcloud functions deploy teen-api "${common[@]}" --entry-point=teenApi --allow-unauthenticated --max-instances=3 --concurrency=8 --timeout=120s
 gcloud functions deploy teen-lifecycle "${common[@]}" --entry-point=teenLifecycle --no-allow-unauthenticated --max-instances=1 --concurrency=1 --timeout=540s

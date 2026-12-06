@@ -11,6 +11,10 @@ test('rejects secret values without including them in diagnostics',() => {
   const errors = validateRuntime({ ...valid,DATABASE_URL:'must-never-appear',JWT_SECRET:'must-never-appear' });
   assert.equal(errors.length,2);assert.ok(!errors.join('').includes('must-never-appear'));
 });
+test('rejects key files and credential-looking values under innocent names, without echoing them',() => {
+  const errors = validateRuntime({ ...valid,GOOGLE_APPLICATION_CREDENTIALS:'/keys/sa.json',NOTES:'postgresql://u:hunter2@db.example.com/x',ADMIN_TOKEN:'x' });
+  assert.equal(errors.length,3);assert.ok(!errors.join('').includes('hunter2'));
+});
 test('rejects local endpoints, placeholders and local private storage',() => {
   const errors = validateRuntime({ ...valid,ADMIN_PUBLIC_URL:'http://localhost:5173',R2_ACCOUNT_ID:'YOUR-R2-ACCOUNT',PRIVATE_UPLOAD_DRIVER:'local' });
   assert.equal(errors.length,3);

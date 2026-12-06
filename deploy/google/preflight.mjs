@@ -19,7 +19,10 @@ export function validateRuntime(values) {
   if (!origin(values.ADMIN_PUBLIC_URL)) errors.push('ADMIN_PUBLIC_URL must be a real HTTPS origin.');
   const origins = String(values.CORS_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean);
   if (!origins.length || origins.some(value => !origin(value))) errors.push('CORS_ORIGINS must contain explicit HTTPS origins.');
-  for (const key of Object.keys(values)) if (/^(DATABASE_URL|DIRECT_URL|JWT_SECRET|R2_ACCESS_KEY_ID|R2_SECRET_ACCESS_KEY|RESEND_API_KEY|MAIL_FROM|FIREBASE_SERVICE_ACCOUNT_JSON|TWILIO_.*)$/.test(key)) errors.push(`${key} must not be embedded in runtime YAML; use Secret Manager.`);
+  for (const key of Object.keys(values)) if (/^(DATABASE_URL|DIRECT_URL|TEST_DATABASE_URL|NEON_DB_URL|JWT_SECRET|R2_ACCESS_KEY_ID|R2_SECRET_ACCESS_KEY|RESEND_API_KEY|RESEND_WEBHOOK_SECRET|MAIL_FROM|EMAIL_FROM|FIREBASE_SERVICE_ACCOUNT_JSON|BOOTSTRAP_ADMIN_.*|TUNNEL_TOKEN|TWILIO_.*)$|SECRET|PASSWORD|TOKEN|PRIVATE_KEY|API_KEY/.test(key)) errors.push(`${key} must not be embedded in runtime YAML; use Secret Manager.`);
+  // A key file would replace the attached runtime service account; production uses its identity instead.
+  if ('GOOGLE_APPLICATION_CREDENTIALS' in values) errors.push('GOOGLE_APPLICATION_CREDENTIALS must not be set; the function uses its attached service account.');
+  for (const [key,value] of Object.entries(values)) if (typeof value === 'string' && /postgres(ql)?:\/\/[^\s]*@|-----BEGIN|"private_key"|\bre_[A-Za-z0-9]{20,}/.test(value)) errors.push(`${key} looks like it holds a credential; move it to Secret Manager.`);
   return errors;
 }
 export async function loadRuntime(filename) {

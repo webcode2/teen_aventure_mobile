@@ -6,7 +6,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const output = path.resolve(root,process.argv[2] || '.deploy/google-functions');
 if (!output.startsWith(path.join(root,'.deploy')+path.sep)) throw new Error('Output must be a new directory under .deploy/.');
 const run = (cwd, args) => {
-  const result = spawnSync('npm', args, { cwd: path.join(root, cwd), stdio: 'inherit' });
+  // npm is npm.cmd on Windows, which Node only starts through a shell. Arguments are fixed constants.
+  const windows = process.platform === 'win32';
+  const result = spawnSync(windows ? `npm ${args.join(' ')}` : 'npm', windows ? [] : args, { cwd: path.join(root, cwd), stdio: 'inherit', shell: windows });
   if (result.status !== 0) throw new Error(`Build failed in ${cwd}`);
 };
 run('contracts', ['run', 'build']);
@@ -48,7 +50,8 @@ const generate = 'DATABASE_URL="${DATABASE_URL:-postgresql://placeholder:placeho
 await writeFile(path.join(output, 'package.json'), JSON.stringify({
   name: 'teen-adventures-functions', version: source.version, private: true, type: 'module',
   main: 'backend/dist/functions.js', engines: { node: '22' }, dependencies,
-  overrides: { 'body-parser': '^1.20.6', qs: '^6.16.0', 'deepmerge-ts': '^8.0.0', cloudevents: { uuid: '^11.1.1' } },
+  // effect: Prisma CLI config loader; 3.22.1+ fixes GHSA-7589-6fvf-x4pw (ReDoS).
+  overrides: { 'body-parser': '^1.20.6', qs: '^6.16.0', 'deepmerge-ts': '^8.0.0', cloudevents: { uuid: '^11.1.1' }, effect: '^3.22.1' },
   scripts: {
     postinstall: generate,
     'gcp-build': generate,

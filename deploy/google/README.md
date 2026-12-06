@@ -4,6 +4,36 @@ The Cloud Function runs the Prisma/PostgreSQL API. `teenApi` calls `buildServer`
 
 Prepared 20 October 2026. This is a deployment package, not a record of a live deployment.
 
+## Client project (tbaapplication): order of operations
+
+Config and secrets are kept apart:
+
+| What | Where | In git? |
+|---|---|---|
+| Public settings (origins, buckets, flags) | `runtime.yaml` outside the repo, e.g. `C:/Users/DELL/Developer/tba-deploy/runtime.yaml` | No |
+| Secrets (database URLs, JWT, R2 keys, Resend, sender) | Secret Manager, one secret each | No |
+| Push credentials | The `teen-runtime` service account itself (no key file) | n/a |
+| Deploy logic, secret names, IAM | `deploy/google/*.sh`, `target.json` | Yes |
+
+Run from the repository root in Git Bash, signed in to gcloud as the client account.
+
+1. **Project setup** (repeatable). This enables APIs, creates the `teen-runtime`, `teen-scheduler` and `teen-build` service accounts, grants least-privilege roles and per-secret access, and creates empty secret containers:
+   `GOOGLE_CLOUD_PROJECT=tbaapplication bash deploy/google/provision.sh`
+2. **Secret values.** Each value goes in through a hidden prompt, never as an argument or in a file:
+   `GOOGLE_CLOUD_PROJECT=tbaapplication bash deploy/google/set-secret.sh teen-database-url` (pooled URL, `sslmode=require`)
+   `... set-secret.sh teen-direct-url` (direct URL, used for migrations only, never mounted)
+   `... set-secret.sh teen-jwt-secret --generate`
+   `... set-secret.sh teen-r2-access-key`, `teen-r2-secret-key`, `teen-resend-api-key`, `teen-mail-from`
+3. **Public config.** Fill in `runtime.yaml` outside the repo. Preflight refuses placeholders, secrets, key files and credential-looking values.
+4. **Database.** Load the direct URL from Secret Manager into the shell for this step only:
+   `export DIRECT_URL="$(gcloud.cmd secrets versions access latest --secret=teen-direct-url --project=tbaapplication)"`
+   - New, empty database: `node deploy/google/bootstrap-new-db.mjs`. Replaying the migration history on an empty database fails, because some tables were first created with `db push`. This script builds the schema and baselines the history.
+   - Existing database (copied data): `DATABASE_URL="$DIRECT_URL" npx --prefix backend prisma migrate deploy --schema backend/prisma/schema.prisma`
+   - Then `unset DIRECT_URL`.
+5. **Bundle.** `node deploy/google/prepare.mjs`, then inside `.deploy/google-functions`: `npm install --package-lock-only --ignore-scripts && npm ci`.
+6. **Deploy:**
+   `GOOGLE_CLOUD_PROJECT=tbaapplication RUNTIME_SERVICE_ACCOUNT=teen-runtime@tbaapplication.iam.gserviceaccount.com SCHEDULER_SERVICE_ACCOUNT=teen-scheduler@tbaapplication.iam.gserviceaccount.com RUNTIME_ENV_FILE=C:/Users/DELL/Developer/tba-deploy/runtime.yaml bash deploy/google/deploy.sh`
+
 ## Platform choice and cost
 
 Use Google Cloud Run functions (2nd generation, request-based billing) for Fastify + Prisma + PostgreSQL, the dashboard and website. Google's monthly request-based free allowance is 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests, based on us-central1 pricing. Cloudflare Workers Free offers 100,000 requests/day but only 10 ms CPU/invocation: bcrypt and this existing Node/PostgreSQL backend are a poor fit without a substantial rewrite. Request counts alone do not determine usable compute.

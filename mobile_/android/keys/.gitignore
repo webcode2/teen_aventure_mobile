@@ -1,0 +1,5 @@
+# Signing keys live here and are never committed.
+# Only this file and README.md are tracked.
+*
+!.gitignore
+!README.md
