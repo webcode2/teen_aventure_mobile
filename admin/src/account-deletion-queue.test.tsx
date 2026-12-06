@@ -8,22 +8,22 @@ const row = { id: 'job-1', label: 'Example account', stage: 'recoverable', reque
 beforeEach(() => { apiMock.mockReset(); promptMock.mockReset().mockResolvedValue('actor-password'); confirmMock.mockReset().mockResolvedValue(true); });
 afterEach(cleanup);
 it('files a request in archive with password verification and explains that purge timing stays unchanged', async () => {
-  apiMock.mockResolvedValueOnce([row]).mockResolvedValueOnce({ archived: true }).mockResolvedValueOnce([]);
+  apiMock.mockResolvedValueOnce([{ ...row, stage: 'backend_only' }]).mockResolvedValueOnce({ archived: true }).mockResolvedValueOnce([]);
   render(<AccountDeletionQueue />);
   fireEvent.click(await screen.findByRole('button', { name: 'Move to archive' }));
   await waitFor(() => expect(apiMock).toHaveBeenCalledWith('/api/admin/account-deletions/job-1/archive', { method: 'POST', body: JSON.stringify({ password: 'actor-password' }) }));
   expect(promptMock).toHaveBeenCalledWith('Confirm your password', expect.objectContaining({ inputType: 'password' }));
-  expect(await screen.findByText('Moved to archive. The 30-day personal-data purge deadline is unchanged.')).toBeTruthy();
+  expect(await screen.findByText('Moved to archive. The 90-day personal-data purge deadline is unchanged.')).toBeTruthy();
 });
-it('requires explicit destructive confirmation and a password before immediate purge', async () => {
-  apiMock.mockResolvedValueOnce([row]).mockResolvedValueOnce({ purged: true }).mockResolvedValueOnce([]);
+it('requires explicit destructive confirmation and a password before retrying a due purge', async () => {
+  apiMock.mockResolvedValueOnce([{ ...row, stage: 'purge_pending' }]).mockResolvedValueOnce({ purged: true }).mockResolvedValueOnce([]);
   render(<AccountDeletionQueue />);
   fireEvent.click(await screen.findByRole('button', { name: 'Delete completely now' }));
   await waitFor(() => expect(apiMock).toHaveBeenCalledWith('/api/admin/account-deletions/job-1/purge', { method: 'POST', body: JSON.stringify({ password: 'actor-password', confirmation: 'PURGE PERMANENTLY' }) }));
   expect(confirmMock).toHaveBeenCalledOnce(); expect(promptMock).toHaveBeenCalledOnce();
 });
 it('does not purge when the admin cancels confirmation', async () => {
-  apiMock.mockResolvedValue([row]); confirmMock.mockResolvedValue(false);
+  apiMock.mockResolvedValue([{ ...row, stage: 'purge_pending' }]); confirmMock.mockResolvedValue(false);
   render(<AccountDeletionQueue />);
   fireEvent.click(await screen.findByRole('button', { name: 'Delete completely now' }));
   await waitFor(() => expect(confirmMock).toHaveBeenCalledOnce());

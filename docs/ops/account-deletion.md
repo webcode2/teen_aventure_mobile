@@ -15,9 +15,9 @@ Implemented 18 October 2026. The primary app database migration is `202610182100
 
 - Request: records remain in place; affected logins and client group access are suspended. Exact resource IDs and prior visibility/active flags are captured transactionally.
 - Before 30 elapsed days: password-verified owner or authorized operations admin can restore the graph, including originally disabled flags and memberships. Restoration is rejected at the deadline even if the worker has not run.
-- Day 30 through day 90: backend-only, no self-service recovery.
+- Day 30 through day 90: the lifecycle worker archives the request and releases sign-in email addresses for reuse. No recovery is available.
 - Day 90 onward: scheduled purge. Legal retention dates and locked open safeguarding investigations postpone purge and are rechecked.
-- Authorized operations admins can **Delete completely now** before day 90. This requires a fresh password and explicit irreversible confirmation. It cannot bypass safeguarding/legal retention holds.
+- Authorized operations admins can retry a due purge from day 90. This requires a fresh password and explicit irreversible confirmation. Safeguarding and legal retention holds still apply.
 - **Move to archive** is filing, not indefinite retention of personal data. Archived records keep the original purge deadline. After purge, only non-identifying counts, request/archive/purge dates and scope remain; owner/resource IDs and recovery snapshots are scrubbed.
 - Dashboard → Archive → Users archive lists account archive entries. Church archive also includes ministry lifecycle audit entries. Archived users are excluded from the normal people directory.
 - Dashboard → Deletions lists pending account/ministry requests with restore, archive and immediate-purge controls. Legacy family-only records remain visible below it.

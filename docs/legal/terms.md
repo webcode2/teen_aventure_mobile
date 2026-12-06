@@ -1,15 +1,11 @@
 # Terms of Use — Teen Bible Adventures
 
-**Last updated:** 29 August 2026
+Teen Bible Adventures provides Bible lessons, quizzes, and related activities for education and discipleship. Parents and legal guardians manage participation for younger children through a linked family profile. Create or manage a child profile only if you are authorized to do so. Keep your sign-in details private and use group and reporting features respectfully.
 
-You must be at least 13 years old to use this app.
+Some lessons are streamed through the YouTube embedded player. [YouTube's Terms of Service](https://www.youtube.com/t/terms) apply to that playback. Offline downloads are available only when a separate downloadable lesson file is provided.
 
-The app offers Bible lessons, quizzes, and related activities for education and discipleship. It is not a substitute for pastoral care.
+Account details, learning progress and group activity are handled as described in our [Privacy Policy](https://tba.elastrocloud.com/p/privacy-policy). You can request account deletion through the app or the [public deletion page](https://tba.elastrocloud.com/delete-account). The recovery window is 30 days, and permanent deletion is scheduled 90 days after the request, subject to safeguarding or legal retention holds.
 
-YouTube videos remain on YouTube. You may not use the app to download or rip YouTube content.
+Teen Bible Adventures branding and original lesson materials are for personal and ministry use. Third-party videos remain subject to their owners' rights and platform terms.
 
-Quiz scores in version 1 are stored on the device unless the publisher enables a backend.
-
-Google Play’s terms apply to installation. This app is free and contains no ads.
-
-The publisher may update these terms. Continued use after an update means you accept the new terms.
+Google Play's terms apply to installation. For questions or support, contact support@askhub.app.

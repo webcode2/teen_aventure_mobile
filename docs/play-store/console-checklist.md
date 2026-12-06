@@ -1,28 +1,35 @@
-# Play Console operator checklist
+# Google Play release checklist
 
-Read [the current readiness audit](audit-2026-10-18.md). The app is not yet ready to submit.
+Status reflects the workspace audit on 27 November 2026. The 30-day recovery and day-90 purge changes passed local verification. Production still needs those changes and the revised legal pages.
 
-## Release preparation
+## Start with the client’s Play Console
 
-- [ ] Confirm package ID `com.tba.askadonai` in the client's Play Console before first upload. This is a new listing: the old `com.elasctroclud.teen_aventure` app does not receive it as an update.
-- [ ] Restore/configure the correct upload keystore in `mobile_/android/key.properties`. Keep passwords and keystores out of Git. Release tasks now fail when signing is absent; do not use a debug key.
-- [ ] Set an unused version code in `mobile_/pubspec.yaml`.
-- [ ] Verify the production HTTPS API and dashboard-controlled legal pages from an external network. The source default is not an offline sample-only release.
-- [x] Implement personal/ministry deletion, password verification, recovery, archive handling and backend purge/retry. See `docs/ops/account-deletion.md`.
-- [ ] Deploy the deletion page/API and scheduled lifecycle function; verify the external request URL and real-device webview.
-- [ ] Replace obsolete privacy disclosures; review `data-safety.md` against the final app and SDK inventory.
-- [ ] Resolve the audience mismatch between child-profile support and the 13+ listing. Assess Families requirements before choosing Console age groups.
-- [ ] Build from `mobile_/` with `flutter build appbundle --release --dart-define=API_BASE_URL=https://VERIFIED_PRODUCTION_HOST`.
-- [ ] Verify the signed artifact at `mobile_/build/app/outputs/bundle/release/app-release.aab`, certificate, version, permissions and native alignment. Target SDK is 36.
+- [ ] Verify the developer account and confirm the Production page’s testing requirements.
+- [ ] Confirm the listing uses `com.tba.askadonai` and choose an unused version code.
+- [ ] If the new personal-account rule applies, launch a closed test, keep at least 12 testers continuously opted in for 14 days, collect useful feedback, then apply for production access. Track the production-access decision and the separate release review.
 
-## Console and testing
+## Backend and public disclosures
 
-- [ ] Developer verification and app setup complete.
-- [ ] Accurate listing, screenshots, 512px icon and 1024×500 feature graphic.
-- [ ] App access instructions and valid review credentials for restricted flows.
-- [ ] Public privacy and account-deletion URLs; accurate Data safety answers.
-- [ ] Target audience, content rating, ads and other applicable app-content declarations match actual behavior.
-- [ ] Internal testing first; complete any account-specific testing requirement shown in Console.
-- [ ] Physical low-end-device performance, offline/cold start, notification/camera denial, webview, accessibility and account-deletion tests pass.
-- [ ] Test the final bundle on 16 KB Android and Android 15/16 devices, including edge-to-edge insets and back navigation.
-- [ ] Review pre-launch report and Android vitals before promoting to production.
+- [x] Implement and locally test 30-day recovery, archive and email reuse, and scheduled purge at day 90 for account and child-profile requests.
+- [x] Draft the [privacy policy](../legal/privacy-policy.md), [terms](../legal/terms.md), [data collection notice](../legal/data-collection.md), and [Data safety inventory](data-safety.md).
+- [ ] Verify how guardian authorization is obtained and recorded. Confirm archive access, safeguarding hold scope, and backup expiry before finalizing retention disclosures.
+- [ ] Deploy the updated API, dashboard, and lifecycle worker to the approved GCP project. Verify the production HTTPS host, worker schedule, and logs.
+- [ ] Publish the revised legal pages and check the public URLs and in-app links. Test deletion requests and recovery with a disposable production account from the app and public site.
+- [ ] Serve valid Android App Links JSON for the Play signing certificate. Test an HTTPS invite on a Play-installed build.
+- [ ] Resolve the mobile/backend Firebase project mismatch and verify push delivery. Recheck the deployed dependency bundle for the Prisma advisories found locally.
+
+## Listing, content, and declarations
+
+- [ ] Confirm the final audience age groups reflect parent-managed child profiles. Review the Families requirements for the features and SDKs available to those profiles.
+- [ ] Audit the final video catalog on a child profile. Verify YouTube designation, actual player ads and data collection, and update the ads and Data safety answers accordingly.
+- [ ] Finalize [listing copy](listing.md), category, and support contact. Upload the icon, feature graphic, and screenshots using the [listing asset guide](listing-assets.md).
+- [ ] Complete App content in Play Console, including rating, target audience, ads, Data safety, and public privacy and deletion URLs.
+- [ ] Supply stable reviewer credentials with sample activity and clear steps to reach a populated explorer profile.
+
+## Android release and verification
+
+- [ ] Owner prepares the signed release AAB for the current package. Confirm version, target API 36, release permissions, and 16 KB compatibility of the exact upload.
+- [ ] Test the Play-installed build on a physical device and a 16 KB Android environment. Cover login, child profiles, lessons, quizzes, invites, push, deletion, cold start, offline use, and permission denial. Check Android 15/16 layouts, back navigation, and accessibility.
+- [ ] Review Play’s pre-launch report, fix blocking findings, and submit the production release when eligible.
+
+[Google Play closed testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465) · [Android 16 KB compatibility](https://developer.android.com/guide/practices/page-sizes)

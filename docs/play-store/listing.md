@@ -1,30 +1,27 @@
 # Play Store listing copy
 
-**Title (max 30):** Teen Bible Adventures
+**Title (30 characters max)**
 
-**Short description (max 80):** Bible quests, YouTube lessons, and quizzes for teens exploring God's Word.
+Teen Bible Adventures
 
-**Full description:**
+**Short description (80 characters max)**
 
-Teen Bible Adventures is a discipleship app for teens 13 and older.
+Explore Bible quests, watch lessons, and test your knowledge with quizzes.
 
-Explore a weekly Bible-in-a-Year quest, watch lessons on YouTube in the app, and take quizzes that help you remember what you read. Earn gems and keep a streak as you stay in the Word.
+**Full description**
 
-This app is free and has no ads. It is not designed for children under 13.
+Teen Bible Adventures helps teens and families explore Scripture through weekly quests, video lessons, quizzes, and games.
 
-YouTube videos stream in the official player. We do not download YouTube videos.
+Follow the Bible-in-a-Year journey, put what you learn into practice with quizzes and puzzles, and earn gems as you build a learning streak. Parents and guardians can manage profiles for younger explorers. Families and ministry groups can learn together.
 
-**Category:** Education  
-**Tags (optional):** bible, teens, discipleship, quiz, church
+Some video lessons stream through an embedded YouTube player.
 
-## Assets you must upload in Play Console
+**Category**
 
-| Asset | Size | Notes |
-|-------|------|--------|
-| High-res icon | 512 × 512 PNG | 32-bit, no alpha required |
-| Feature graphic | 1024 × 500 PNG | Shown at top of listing |
-| Phone screenshots | at least 2 | Home, quiz, lesson |
-| 7-inch tablet (optional) | 2+ | Same flows |
-| Promo video (optional) | YouTube URL | Not required |
+Education
 
-Take screenshots from a release or debug build of explorer home, parchment quiz, and a playing lesson.
+**Before submitting**
+
+Confirm the audience and ads declarations against the final build, including YouTube playback on parent-managed profiles.
+
+See the [listing asset guide](listing-assets.md) for upload requirements and emulator capture.
