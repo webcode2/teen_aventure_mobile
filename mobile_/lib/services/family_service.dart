@@ -183,14 +183,6 @@ class FamilyService {
     }
   }
 
-  Future<void> setJurisdiction(String jurisdiction) async {
-    try {
-      await _apiClient.dio.patch('/api/families/jurisdiction', data: {'jurisdiction': jurisdiction});
-    } on DioException catch (e) {
-      throw ApiException.fromDioError(e);
-    }
-  }
-
   Future<Map<String, dynamic>> enableIndependentLogin({
     required String childId,
     required bool enabled,
@@ -230,28 +222,6 @@ class FamilyService {
         },
       );
       return Map<String, dynamic>.from(response.data as Map);
-    } on DioException catch (e) {
-      throw ApiException.fromDioError(e);
-    }
-  }
-
-  Future<List<Map<String, dynamic>>> consentPacks({String? jurisdiction}) async {
-    try {
-      final response = await _apiClient.dio.get('/api/consent/packs', queryParameters: {
-        if (jurisdiction != null) 'jurisdiction': jurisdiction,
-      });
-      return (response.data as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
-    } on DioException catch (e) {
-      throw ApiException.fromDioError(e);
-    }
-  }
-
-  Future<void> acceptConsent({required String packId, String? childId}) async {
-    try {
-      await _apiClient.dio.post('/api/consent/accept', data: {
-        'packId': packId,
-        if (childId != null) 'childId': childId,
-      });
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);
     }

@@ -55,7 +55,6 @@ Do not re-add Word Scramble / `scrambleQuiz` (permanently removed). See `.agents
 - [ ] Teen → adult transition
 - [ ] Add child (0–14) / teen (15–19) to family
 - [ ] Auto-create family on first explorer
-- [ ] Family jurisdiction
 - [ ] Add guardian
 - [ ] Leave church / leave class (church leave cascades enrollments)
 - [ ] Approve / reject class enrollment
@@ -81,7 +80,7 @@ Do not re-add Word Scramble / `scrambleQuiz` (permanently removed). See `.agents
 - [ ] Promote STAGED puzzle / match → LIVE
 - [ ] Delete draft / staged / LIVE when detachable
 - [ ] CMS image upload / clear (Abi / Zach)
-- [ ] Consent packs by jurisdiction (accept / status)
+- [ ] Terms accepted at signup (recorded with version); guardian consent on parent-managed profiles
 - [ ] Media upload + presigned read
 
 ---

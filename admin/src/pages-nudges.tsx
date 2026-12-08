@@ -10,7 +10,6 @@ export type NudgeTemplateChurch = {
   id: string;
   name: string;
   joinCode: string;
-  jurisdiction: string;
   description?: string | null;
 };
 
@@ -67,8 +66,6 @@ function ChurchMeta({ church }: { church: NudgeTemplateChurch }) {
       </p>
       <p className="m-0">
         Join code <span className="font-mono font-semibold text-navy">{church.joinCode}</span>
-        {' · '}
-        {church.jurisdiction}
       </p>
       {church.description?.trim() ? (
         <p className="m-0 line-clamp-2 text-navy/70">{church.description.trim()}</p>

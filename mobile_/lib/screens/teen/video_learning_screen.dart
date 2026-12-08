@@ -160,7 +160,7 @@ class _VideoLearningScreenState extends State<VideoLearningScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'This lesson streams from YouTube. Offline save needs a separate downloadable file.',
+              'This lesson streams from YouTube. ',
             ),
             backgroundColor: AppColors.navy,
           ),

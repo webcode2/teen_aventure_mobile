@@ -472,19 +472,16 @@ export function ChurchJoinBarcodeCard({
   joinCode,
   churchName,
   description,
-  jurisdiction,
 }: {
   joinCode: string;
   churchName: string;
   description?: string;
-  jurisdiction?: string;
 }) {
   return (
     <JoinPassCard
       joinCode={joinCode}
       name={churchName}
       description={description}
-      badge={jurisdiction}
       passKind="church"
     />
   );

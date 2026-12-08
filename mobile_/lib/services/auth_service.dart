@@ -28,6 +28,7 @@ class AuthService {
     required String password,
     required String name,
     required int birthYear,
+    required bool acceptedTerms,
   }) async {
     try {
       final response = await _apiClient.dio.post('/api/auth/register', data: {
@@ -35,6 +36,7 @@ class AuthService {
         'password': password,
         'name': name,
         'birthYear': birthYear,
+        'acceptedTerms': acceptedTerms,
       });
       final authResponse = AuthResponse.fromJson(response.data);
       await _storeAuthToken(authResponse);
@@ -50,6 +52,7 @@ class AuthService {
     required String password,
     required String name,
     required int birthYear,
+    required bool acceptedTerms,
   }) async {
     try {
       final response = await _apiClient.dio.post('/api/auth/teen-register', data: {
@@ -57,6 +60,7 @@ class AuthService {
         'password': password,
         'name': name,
         'birthYear': birthYear,
+        'acceptedTerms': acceptedTerms,
       });
       final authResponse = AuthResponse.fromJson(response.data);
       await _storeAuthToken(authResponse);

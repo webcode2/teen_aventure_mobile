@@ -292,7 +292,6 @@ describe('Teen Bible Adventures Admin', () => {
           id: 'church-grace',
           name: 'Grace Demo Church',
           joinCode: 'GRACE01',
-          jurisdiction: 'US',
           description: 'A vibrant family and youth ministry congregation.',
         };
       }
@@ -420,7 +419,6 @@ describe('Teen Bible Adventures Admin', () => {
           id: 'church-grace',
           name: 'Grace Demo Church',
           joinCode: 'GRACE01',
-          jurisdiction: 'US',
         };
       }
       if (path === '/api/churches/church-grace/classes') {
@@ -550,7 +548,6 @@ describe('Teen Bible Adventures Admin', () => {
           id: 'church-grace',
           name: 'Grace Demo Church',
           joinCode: 'GRACE01',
-          jurisdiction: 'US',
           description: 'A vibrant church',
         };
       }

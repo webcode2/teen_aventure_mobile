@@ -22,7 +22,6 @@ type ChurchDetails = {
   id: string;
   name: string;
   joinCode: string;
-  jurisdiction?: string;
   description?: string;
   disabledAt?: string | null;
   createdAt?: string;
@@ -1373,11 +1372,6 @@ export function PastorPortalPage({
               <h2 className="truncate text-lg font-bold leading-tight tracking-tight text-navy">
                 {church?.name || 'Ministry'}
               </h2>
-              {church?.jurisdiction ? (
-                <span className="rounded-full border border-gold/30 bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-navy">
-                  {church.jurisdiction}
-              </span>
-              ) : null}
             </div>
             {church?.description ? (
               <p className="mt-0.5 line-clamp-1 max-w-xl text-[11px] text-muted" title={church.description}>

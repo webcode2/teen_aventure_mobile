@@ -584,7 +584,6 @@ export function LandingPageSections({
               <ChurchJoinBarcodeCard
                 joinCode="FAITH52"
                 churchName="Christian Discipleship Circle"
-                jurisdiction="Global"
               />
             </div>
           </div>

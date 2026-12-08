@@ -132,6 +132,7 @@ class _RegisterAdultScreenState extends State<RegisterAdultScreen> {
           password: _password.text,
           name: _name.text.trim(),
           birthYear: birthYear,
+          acceptedTerms: _agreedToTerms,
         );
       } else {
         await auth.registerParent(
@@ -139,6 +140,7 @@ class _RegisterAdultScreenState extends State<RegisterAdultScreen> {
           password: _password.text,
           name: _name.text.trim(),
           birthYear: birthYear,
+          acceptedTerms: _agreedToTerms,
         );
         await ServiceLocator.instance.prefs.setBool(offerFamilySetupDialogKey, true);
       }

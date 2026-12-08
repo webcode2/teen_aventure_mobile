@@ -180,7 +180,7 @@ Existing clients to **use, not rewrite:** `mobile/lib/services/auth_service.dart
 
 ## Explicitly later (not this plan)
 
-- Child-to-adult transition, advanced church analytics, jurisdiction consent packs (`prd.txt` §11).
+- Child-to-adult transition, advanced church analytics (`prd.txt` §11). Jurisdiction consent packs were dropped on 2026-12-08: consent is taken at signup.
 - iOS App Store.
 - FlutterDownloader FileProvider (not in PRD MVP).
 - Hive offline cache (listed in Teen Quest PRD stack; optional if Secure Storage + API suffice).

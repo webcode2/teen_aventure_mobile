@@ -472,7 +472,7 @@ class _ParentHomePanelState extends State<ParentHomePanel> {
           children: [
             Text(restore
                 ? 'This will make the profile available again.'
-                : 'Only this profile is affected. You can restore it for 30 days unless it is archived, in which case contact support. Its data is eligible for permanent deletion after 90 days.'),
+                : 'Only this profile is affected. You can restore it during the first 30 days. Recovery ends after that, and permanent deletion is scheduled 90 days after the request.'),
             TextField(
               obscureText: true,
               onChanged: (value) => password = value,

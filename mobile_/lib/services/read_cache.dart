@@ -40,8 +40,7 @@ class ReadCachePolicy {
         normalized == '/auth/me' ||
         normalized == '/families/my' ||
         normalized == '/memberships' ||
-        normalized.startsWith('/memberships/') ||
-        normalized == '/consent/packs';
+        normalized.startsWith('/memberships/');
   }
 
   /// Fresh window. Null means this GET is not cached.

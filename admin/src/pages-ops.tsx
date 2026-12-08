@@ -278,7 +278,6 @@ type Church = {
   id: string;
   name: string;
   joinCode: string;
-  jurisdiction?: string;
   description?: string;
   disabledAt?: string | null;
   deletedAt?: string | null;
@@ -301,7 +300,6 @@ type ChurchDetail = {
   id: string;
   name: string;
   joinCode: string;
-  jurisdiction: string;
   description: string;
   disabledAt?: string | null;
   deletedAt?: string | null;
@@ -715,9 +713,6 @@ Remove ministry access only: ${impact.removeAccessOnly.join(', ') || 'None'}` : 
             </div>
 
             <div className="flex flex-wrap items-center gap-2 lg:justify-end">
-              <span className="inline-flex items-center rounded-full border border-border/80 bg-white/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-muted">
-                {detail.jurisdiction}
-              </span>
               <span className="inline-flex items-center rounded-full border border-teal/25 bg-teal-tint px-3 py-1 font-mono text-xs font-bold tracking-wide text-teal">
                 {detail.joinCode}
               </span>
@@ -1038,7 +1033,6 @@ export function ChurchesPage() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [name, setName] = useState('');
-  const [jurisdiction, setJurisdiction] = useState('US');
   const [pastorName, setPastorName] = useState('');
   const [pastorEmail, setPastorEmail] = useState('');
   const [pastorPassword, setPastorPassword] = useState('');
@@ -1178,7 +1172,6 @@ export function ChurchesPage() {
 
   function resetForm() {
     setName('');
-    setJurisdiction('US');
     setPastorName('');
     setPastorEmail('');
     setPastorPassword('');
@@ -1205,7 +1198,6 @@ export function ChurchesPage() {
         method: 'POST',
         body: JSON.stringify({
           name,
-          jurisdiction,
           pastor: {
             name: pastorName.trim(),
             email: pastorEmail.trim(),
@@ -1519,14 +1511,6 @@ export function ChurchesPage() {
               placeholder="Grace Community"
               required
               className="w-full rounded-xl border border-border bg-cream px-3 py-2 text-xs text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
-            />
-          </Field>
-          <Field label="Jurisdiction" hint="Country/region code (US, GB, NG…)">
-            <input
-              value={jurisdiction}
-              onChange={(e) => setJurisdiction(e.target.value.toUpperCase())}
-              required
-              className="w-full rounded-xl border border-border bg-cream px-3 py-2 text-xs text-navy uppercase focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
             />
           </Field>
 
@@ -2622,7 +2606,7 @@ type ReportDetail = {
   targetId?: string | null;
   targetName?: string | null;
   createdAt: string;
-  church: { id: string; name: string; joinCode: string; jurisdiction: string } | null;
+  church: { id: string; name: string; joinCode: string } | null;
   reporter: { id: string; name: string; email: string } | null;
   assignee: { id: string; name: string; email: string } | null;
   events: Array<{
@@ -2943,7 +2927,7 @@ export function ReportDetailPage() {
         <div className="rounded-2xl border border-border/80 bg-white p-4 shadow-xs">
           <p className="m-0 text-[10px] font-bold uppercase tracking-wide text-muted">Ministry</p>
           <p className="m-0 mt-1 text-sm font-semibold text-navy">{detail.church?.name || 'App team only'}</p>
-          <p className="m-0 mt-0.5 text-[11px] text-muted">{detail.church?.jurisdiction || 'No ministry linked'}</p>
+          <p className="m-0 mt-0.5 text-[11px] text-muted">{detail.church ? `Join code ${detail.church.joinCode}` : 'No ministry linked'}</p>
         </div>
         <div className="rounded-2xl border border-border/80 bg-white p-4 shadow-xs">
           <p className="m-0 text-[10px] font-bold uppercase tracking-wide text-muted">Reporter</p>
@@ -3039,7 +3023,6 @@ type Deletion = {
   family: {
     id: string;
     name: string;
-    jurisdiction: string;
     deletionStage: string | null;
     deletionAt: string | null;
     createdAt: string;
@@ -3240,10 +3223,6 @@ export function DeletionsPage() {
                       <span className="block text-[11px] text-muted">{selected.family.owner.email}</span>
                     ) : null}
                   </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted">Jurisdiction</dt>
-                  <dd className="m-0 text-navy">{selected.family?.jurisdiction ?? '—'}</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted">Household</dt>

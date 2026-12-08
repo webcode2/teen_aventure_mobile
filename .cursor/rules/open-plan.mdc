@@ -10,7 +10,7 @@ Done: ministry URL and titles, unverified welcome, profile drawer, borderless ce
 Also done (apply + teacher):
 
 - Purpose is one answer (who will use it / about how many families) stored as `purpose`.
-- Country on apply → `Church.jurisdiction` on approve.
+- Country on apply is reviewer info only (`ChurchApplication.country`); jurisdiction was removed 2026-12-08.
 - Terms checkbox links to `#/terms`.
 - Private identity document upload; Care can open via admin-only stream/presign.
 - Teachers keep the adult mobile shell; assigned church groups appear under Groups with full roster, approve/reject, and cheer all or selected members.

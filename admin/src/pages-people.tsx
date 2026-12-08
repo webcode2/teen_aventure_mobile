@@ -80,8 +80,8 @@ type UserDetail = {
   updatedAt: string;
   pushSubscriptions: PushSubscription[];
   churchRoles: Array<{ role: string; church: { id: string; name: string; joinCode?: string } }>;
-  guardianships: Array<{ relation: string; family: { id: string; name: string; jurisdiction: string; church?: { name: string } | null; children?: Array<{ id: string; name: string; ageBand: string; email: string | null }> } }>;
-  familiesOwned: Array<{ id: string; name: string; jurisdiction: string }>;
+  guardianships: Array<{ relation: string; family: { id: string; name: string; church?: { name: string } | null; children?: Array<{ id: string; name: string; ageBand: string; email: string | null }> } }>;
+  familiesOwned: Array<{ id: string; name: string }>;
   classesOwned?: Array<{ id: string; name: string; kind: string; joinCode: string }>;
   classAssign?: Array<{ role: string; classGroup: { id: string; name: string; kind: string } }>;
   reportsFiled?: Array<{ id: string; category: string; status: string; createdAt: string }>;
@@ -96,7 +96,7 @@ type PeopleChild = {
   hasPin: boolean;
   askScore: number;
   createdAt: string;
-  family: { id: string; name: string; jurisdiction: string; church?: { name: string } | null };
+  family: { id: string; name: string; church?: { name: string } | null };
   streak: { current: number; longest: number; lastDay: string | null } | null;
   enrollments: Array<{ status: string; classGroup: { name: string; kind: string } }>;
   _count: { scores: number; enrollments: number };
@@ -105,7 +105,6 @@ type PeopleChild = {
 type PeopleFamily = {
   id: string;
   name: string;
-  jurisdiction: string;
   deletionStage: string | null;
   createdAt: string;
   church: { name: string } | null;
@@ -965,7 +964,6 @@ function DirectoryRecordPanel({ record, onClose }: { record: DirectoryRecord; on
                 <DirectoryDetailRow label="Owner">{family.owner?.name}</DirectoryDetailRow>
                 <DirectoryDetailRow label="Owner email">{family.owner?.email}</DirectoryDetailRow>
                 <DirectoryDetailRow label="Church">{family.church?.name}</DirectoryDetailRow>
-                <DirectoryDetailRow label="Jurisdiction">{family.jurisdiction}</DirectoryDetailRow>
                 <DirectoryDetailRow label="Family AskScore">{family.familyAskScore}</DirectoryDetailRow>
                 <DirectoryDetailRow label="Created">{detailDate(family.createdAt)}</DirectoryDetailRow>
                 {family.deletionStage ? <DirectoryDetailRow label="Deletion stage">{family.deletionStage}</DirectoryDetailRow> : null}
