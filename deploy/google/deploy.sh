@@ -17,8 +17,8 @@ node --input-type=module -e '
 node deploy/google/preflight.mjs
 source deploy/google/gcloud-cli.sh
 build_sa="${BUILD_SERVICE_ACCOUNT:-teen-build@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com}"
-region="${GOOGLE_CLOUD_REGION:-europe-southwest1}"
-scheduler_region="${GOOGLE_SCHEDULER_REGION:-europe-west1}"
+region="${GOOGLE_CLOUD_REGION:-europe-west2}"
+scheduler_region="${GOOGLE_SCHEDULER_REGION:-europe-west2}"
 source_dir="${FUNCTION_SOURCE_DIR:-$PWD/.deploy/google-functions}"
 [[ -f "$source_dir/package-lock.json" ]] || { echo 'Prepare the source and generate its package lock first.' >&2; exit 1; }
 # Secret names only. Provision values with Secret Manager before deploying.

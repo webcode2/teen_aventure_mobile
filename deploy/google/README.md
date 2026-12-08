@@ -40,7 +40,7 @@ Use Google Cloud Run functions (2nd generation, request-based billing) for Fasti
 
 Sources: https://cloud.google.com/run/pricing and https://developers.cloudflare.com/workers/platform/pricing/ . Rates/eligibility can change. Billing must be enabled. Database hosting, R2 storage, email, network egress, Scheduler, Cloud Build, Artifact Registry and Secret Manager have separate pricing/free quotas. Min instances zero and instance caps reduce costs; they do not enforce a zero-cost budget. Configure billing alerts. Cold starts are expected.
 
-The saved compute region is europe-southwest1 (Madrid); Cloud Scheduler uses europe-west1 because Madrid is not a supported Scheduler location. The pricing example above uses us-central1; choose a region near your PostgreSQL provider and users when latency/residency matters. No region or database is moved automatically.
+The compute and Cloud Scheduler region is europe-west2 (London), chosen because users are in Nigeria: West African subsea cables land in Western Europe, so London is closer in practice than africa-south1 (Johannesburg). Keep the PostgreSQL database in the same city (e.g. Neon AWS eu-west-2) so per-query latency stays low. The pricing example above uses us-central1. No region or database is moved automatically.
 
 ## Runtime design
 
@@ -98,8 +98,8 @@ From the repository root, set public deployment configuration:
 
 ```bash
 export GOOGLE_CLOUD_PROJECT=your-project-id
-export GOOGLE_CLOUD_REGION=europe-southwest1
-export GOOGLE_SCHEDULER_REGION=europe-west1
+export GOOGLE_CLOUD_REGION=europe-west2
+export GOOGLE_SCHEDULER_REGION=europe-west2
 export RUNTIME_SERVICE_ACCOUNT=teen-runtime@your-project-id.iam.gserviceaccount.com
 export SCHEDULER_SERVICE_ACCOUNT=teen-scheduler@your-project-id.iam.gserviceaccount.com
 export RUNTIME_ENV_FILE=/absolute/external/path/runtime.yaml
