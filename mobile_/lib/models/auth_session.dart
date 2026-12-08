@@ -397,20 +397,6 @@ class AuthSession extends ChangeNotifier {
 
 
 
-  AssignedClass? get familyClass {
-
-    for (final cls in assignedClasses) {
-
-      if (cls.isFamily) return cls;
-
-    }
-
-    return null;
-
-  }
-
-
-
   List<FamilyChildProfile> get underAgeChildren =>
 
       children.where((c) => c.isUnderAge).toList();

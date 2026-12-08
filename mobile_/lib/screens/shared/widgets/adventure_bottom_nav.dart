@@ -2,7 +2,7 @@ import '../../../providers/cms_text.dart';
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
 
-enum AdventureTab { home, bible, quests, rewards, groups, account }
+enum AdventureTab { home, quests, rewards, groups, account }
 
 class AdventureBottomNav extends StatelessWidget {
   const AdventureBottomNav({

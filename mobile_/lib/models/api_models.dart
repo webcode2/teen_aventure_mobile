@@ -246,9 +246,6 @@ class TeenQuestQuizItem {
   );
 }
 
-/// Where a week sits on a learner's plan.
-enum CurriculumTrack { home, personal }
-
 /// A verse or chapter assigned with a week.
 class BiblePortion {
   final String id;
@@ -278,18 +275,6 @@ class BiblePortion {
         'passage': passage,
         'text': text,
       };
-}
-
-class LearningTrackView {
-  final CurriculumTrack track;
-  final String label;
-  final List<TeenQuest> weeks;
-
-  const LearningTrackView({
-    required this.track,
-    required this.label,
-    required this.weeks,
-  });
 }
 
 /// Playable studio game attached to a quest week.

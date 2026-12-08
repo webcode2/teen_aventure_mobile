@@ -22,8 +22,6 @@ import '../groups/groups_screen.dart';
 import '../groups/join_invite_screen.dart';
 import '../teacher/teacher_home_tab.dart';
 import '../teen/quest_journey_screen.dart';
-import '../teen/bible_catalog_screen.dart';
-import '../teen/what_to_learn_screen.dart';
 import 'notifications_screen.dart';
 import 'widgets/side_menu.dart';
 import '../../models/api_models.dart';
@@ -366,11 +364,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     switch (_tab) {
       case AdventureTab.home:
         return const ExplorerHomeTab();
-      case AdventureTab.bible:
-        if (currentRole == UserRole.student && session.isUnderAgeExplorer) {
-          return const WhatToLearnScreen(embedded: true);
-        }
-        return const BibleCatalogScreen(embedded: true);
       case AdventureTab.quests:
         return QuestJourneyScreen(
           embedded: true,

@@ -37,18 +37,4 @@ class WeekVideoProgress {
     if (index < 0 || index >= videos.length) return null;
     return videos[index];
   }
-
-  static int sequentialCompleted({
-    required List<VideoLesson> videos,
-    required bool Function(VideoLesson video) isWatched,
-    int sessionCompleted = 0,
-  }) {
-    var fromWatched = 0;
-    for (final video in videos) {
-      if (!isWatched(video)) break;
-      fromWatched += 1;
-    }
-    final session = sessionCompleted.clamp(0, videos.length);
-    return fromWatched > session ? fromWatched : session;
-  }
 }

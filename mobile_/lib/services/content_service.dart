@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/api_models.dart';
-import '../models/auth_session.dart';
 
 /// Content Service for Teen Quest weeks from the backend.
 class ContentService {
@@ -134,68 +133,6 @@ class ContentService {
     }
   }
 
-  CurriculumTrack manageTrackFor(AuthSession session) {
-    if (session.isParent) return CurriculumTrack.home;
-    return CurriculumTrack.personal;
-  }
-
-  Future<List<TeenQuest>> getLearningPlan(
-    CurriculumTrack track, {
-    String? childId,
-  }) async {
-    return const [];
-  }
-
-  Future<List<LearningTrackView>> getAssignedTracks(AuthSession session) async {
-    final tracks = <LearningTrackView>[];
-    if (session.isParent) {
-      tracks.add(LearningTrackView(
-        track: CurriculumTrack.home,
-        label: 'What to learn',
-        weeks: await getLearningPlan(CurriculumTrack.home),
-      ));
-      return tracks;
-    }
-    if (session.familyClass != null) {
-      tracks.add(LearningTrackView(
-        track: CurriculumTrack.home,
-        label: 'Home',
-        weeks: await getLearningPlan(CurriculumTrack.home),
-      ));
-    }
-    if (session.isAdultTeen) {
-      tracks.add(LearningTrackView(
-        track: CurriculumTrack.personal,
-        label: 'My weeks',
-        weeks: await getLearningPlan(CurriculumTrack.personal, childId: session.childId),
-      ));
-    }
-    return tracks;
-  }
-
-  Future<bool> isWeekOnPlan(
-    CurriculumTrack track,
-    String questId, {
-    String? childId,
-  }) async {
-    final plan = await getLearningPlan(track, childId: childId);
-    return plan.any((week) => week.id == questId);
-  }
-
-  Future<void> addWeekToPlan(
-    CurriculumTrack track,
-    String questId, {
-    String? childId,
-  }) async {
-  }
-
-  Future<void> removeWeekFromPlan(
-    CurriculumTrack track,
-    String questId, {
-    String? childId,
-  }) async {
-  }
-
   /// Posts VIDEO_WATCH; points come from admin scoring rules.
   Future<ActivityAward> markVideoWatched({
     required int weekNumber,
@@ -240,14 +177,6 @@ class ContentService {
       }());
       return ActivityAward.failed;
     }
-  }
-
-  bool isVideoWatched(TeenQuest week, String videoId, {String? childId}) {
-    return false;
-  }
-
-  bool weekVideosComplete(TeenQuest week, {String? childId}) {
-    return false;
   }
 
   /// Live crossword for a quest week. Requires [puzzleId] — never the global catalogue.
