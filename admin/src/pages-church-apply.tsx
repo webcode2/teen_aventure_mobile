@@ -713,16 +713,6 @@ export function ChurchApplyPage() {
             )}
           </div>
 
-          <p className="text-center text-[11px] text-muted">
-            {copy.adminPrompt}{' '}
-            <button
-              type="button"
-              onClick={() => navigate('/app/login')}
-              className="cursor-pointer font-semibold text-navy underline hover:text-teal"
-            >
-              {copy.adminLinkLabel}
-            </button>
-          </p>
         </div>
       </div>
       </>}</MinistryCopy>

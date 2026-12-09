@@ -54,29 +54,35 @@ test('public CMS reads never contact the API, including when R2 is unavailable',
   } finally { globalThis.fetch = original; }
 });
 
-test('separates admin pages from the public and workers.dev hostnames', async () => {
+test('admin pages do not exist on the public and workers.dev hostnames', async () => {
   const { default: worker } = await import('./worker.mjs');
   const bindings = { ADMIN_HOSTNAME: 'admin.tba.elastrocloud.com', ASSETS: { fetch: async () => new Response('frontend') } };
   for (const hostname of ['tba.elastrocloud.com', 'teen-adventures-web.saviorisrael.workers.dev']) {
-    for (const path of ['/app/login', '/app/forgot', '/app/reset', '/app/dashboard', '/app/dashboard/content-web']) {
+    for (const path of ['/app/login', '/app/forgot', '/app/reset?token=non-secret-test', '/app/dashboard', '/app/dashboard/content-web']) {
       const response = await worker.fetch(new Request(`https://${hostname}${path}`), bindings);
-      assert.equal(response.status, 302);
-      assert.equal(response.headers.get('location'), `https://admin.tba.elastrocloud.com${path}`);
+      assert.equal(response.status, 404);
+      assert.equal(response.headers.get('location'), null);
+      assert.ok(!(await response.text()).includes('admin.'), 'must not reveal the admin hostname');
     }
-    assert.equal((await worker.fetch(new Request(`https://${hostname}/`), bindings)).status, 200);
+    const home = await worker.fetch(new Request(`https://${hostname}/`), bindings);
+    assert.equal(home.status, 200);
+    assert.equal(home.headers.get('x-robots-tag'), null);
+    assert.equal((await worker.fetch(new Request(`https://${hostname}/ministry`), bindings)).status, 200);
   }
+});
+
+test('the admin hostname is kept out of search engines', async () => {
+  const { default: worker } = await import('./worker.mjs');
+  const bindings = { ADMIN_HOSTNAME: 'admin.tba.elastrocloud.com', ASSETS: { fetch: async () => new Response('frontend') } };
   const root = await worker.fetch(new Request('https://admin.tba.elastrocloud.com/'), bindings);
   assert.equal(root.status, 302);
   assert.equal(root.headers.get('location'), 'https://admin.tba.elastrocloud.com/app/dashboard');
-  assert.equal((await worker.fetch(new Request('https://admin.tba.elastrocloud.com/app/login'), bindings)).status, 200);
-});
-
- test('old admin links retain the nested path and reset query when redirected', async () => {
-  const { default: worker } = await import('./worker.mjs');
-  const response = await worker.fetch(new Request('https://tba.elastrocloud.com/app/reset?token=non-secret-test'), { ADMIN_HOSTNAME: 'admin.tba.elastrocloud.com' });
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), 'https://admin.tba.elastrocloud.com/app/reset?token=non-secret-test');
-  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(root.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
+  const login = await worker.fetch(new Request('https://admin.tba.elastrocloud.com/app/login'), bindings);
+  assert.equal(login.status, 200);
+  assert.equal(login.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
+  const robots = await worker.fetch(new Request('https://admin.tba.elastrocloud.com/robots.txt'), bindings);
+  assert.equal(await robots.text(), 'User-agent: *\nDisallow: /\n');
 });
 
 test('join fallback opens the Android package and offers Google Play', async () => {

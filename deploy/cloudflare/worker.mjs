@@ -47,8 +47,23 @@ export async function servePublic(request, env) {
     return Response.json({ message: 'Published content is temporarily unavailable.' }, { status: 503 });
   }
 }
+const ADMIN_PATH = /^\/app\/(?:login|forgot|reset|dashboard)(?:\/|$)/;
+const NOINDEX = 'noindex, nofollow, noarchive';
+
+/** Keep the admin hostname out of search results, whatever served the response. */
+function withNoIndex(response) {
+  const headers = new Headers(response.headers);
+  headers.set('X-Robots-Tag', NOINDEX);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
+    const response = await this.route(request, env);
+    const adminHost = env.ADMIN_HOSTNAME && new URL(request.url).hostname === env.ADMIN_HOSTNAME;
+    return adminHost ? withNoIndex(response) : response;
+  },
+  async route(request, env) {
     const url = new URL(request.url);
     // Keep old cached frontend builds working after the mascot asset rename.
     if (url.pathname === '/zack.png') return Response.redirect(new URL('/zach.png', url), 301);
@@ -67,12 +82,13 @@ export default {
     }
     if (env.ADMIN_HOSTNAME) {
       const adminHost = url.hostname === env.ADMIN_HOSTNAME;
+      if (adminHost && url.pathname === '/robots.txt') {
+        return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+      }
       if (adminHost && url.pathname === '/') return Response.redirect(new URL('/app/dashboard', url), 302);
-      if (!adminHost && /^\/app\/(?:login|forgot|reset|dashboard)(?:\/|$)/.test(url.pathname)) {
-        const destination = new URL(request.url);
-        destination.hostname = env.ADMIN_HOSTNAME;
-        destination.protocol = 'https:';
-        return new Response(null, { status: 302, headers: { Location: destination.href, 'Cache-Control': 'no-store' } });
+      // Never point the public at the admin hostname: admin pages simply do not exist here.
+      if (!adminHost && ADMIN_PATH.test(url.pathname)) {
+        return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': NOINDEX } });
       }
     }
     if (request.method === 'GET' || request.method === 'HEAD') {

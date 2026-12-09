@@ -1,5 +1,4 @@
 import { useContext, type FormEvent, type ReactNode } from 'react';
-import { useNavigate } from 'react-router';
 import { PublicCopy } from './public-shell';
 import { mergeCms } from './cms-fields';
 import { DEFAULT_MINISTRY_COPY } from './ministry-copy';
@@ -27,7 +26,6 @@ export function MinistryGateway({ email = '', password = '', onEmail, onPassword
   handleLogin?: (event: FormEvent<HTMLFormElement>) => void; loginBusy?: boolean; loginError?: string | null; preview?: boolean;
 }) {
   const copy = useMinistryCopy();
-  const navigate = useNavigate();
   return (
         <div className="max-w-6xl mx-auto w-full p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <MinistryIntro />
@@ -78,16 +76,6 @@ export function MinistryGateway({ email = '', password = '', onEmail, onPassword
               </form>
             </div>
 
-            <p className="text-[11px] text-muted text-center">
-              {copy.adminPrompt}{' '}
-              <button
-                type="button"
-                onClick={() => navigate('/app/login')}
-                className="font-semibold text-navy underline hover:text-teal cursor-pointer"
-              >
-                {copy.adminLinkLabel}
-              </button>
-            </p>
           </div>
         </div>
   );

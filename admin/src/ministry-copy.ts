@@ -27,7 +27,5 @@ export const DEFAULT_MINISTRY_COPY = {
   "passwordLabel": "Password",
   "submitLabel": "Enter ministry",
   "busyLabel": "Signing in…",
-  "newAccountLabel": "New here? Create a ministry account",
-  "adminPrompt": "Looking for curriculum administration?",
-  "adminLinkLabel": "App Manager login"
+  "newAccountLabel": "New here? Create a ministry account"
 };

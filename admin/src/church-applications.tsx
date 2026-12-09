@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { api, API_BASE } from './api';
-import { askConfirm } from './prompt-dialog';
+import { askConfirm, askPrompt } from './prompt-dialog';
 import { Alert, Button, Badge, Empty, Field, Spinner } from './ui';
 
 export type ChurchApplicationRow = {
@@ -189,6 +189,28 @@ export function ChurchApplicationReviewPage() {
       window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Could not open identity document');
+    }
+  }
+
+  async function deleteIdentityDoc(id: string) {
+    const ok = await askConfirm(
+      'Permanently delete this applicant’s identity document? It cannot be recovered. Do this once the review is finished.',
+      { title: 'Delete identity document', confirmLabel: 'Delete document' },
+    );
+    if (!ok) return;
+    const password = await askPrompt('Confirm your password', { inputType: 'password', title: 'Verify document deletion' });
+    if (!password) return;
+    setBusy(true);
+    setError('');
+    setMessage('');
+    try {
+      await api(`/api/admin/church-applications/${id}/identity-doc/delete`, { method: 'POST', body: JSON.stringify({ password }) });
+      setMessage('Identity document deleted from private storage.');
+      await load();
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Could not delete the identity document');
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -453,13 +475,23 @@ export function ChurchApplicationReviewPage() {
             label="Document file"
             value={
               row.identityDocKey ? (
-                <button
-                  type="button"
-                  className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal"
-                  onClick={() => void openIdentityDoc(row.id)}
-                >
-                  Open private upload
-                </button>
+                <span className="inline-flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal"
+                    onClick={() => void openIdentityDoc(row.id)}
+                  >
+                    Open private upload
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-error underline decoration-error/40 underline-offset-2 hover:decoration-error disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => void deleteIdentityDoc(row.id)}
+                  >
+                    Delete document
+                  </button>
+                </span>
               ) : (
                 'Not uploaded'
               )
