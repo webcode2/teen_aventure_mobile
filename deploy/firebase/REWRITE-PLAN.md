@@ -154,7 +154,27 @@ For any agent picking this up, on any account. `AGENTS.md` rule 3 points here.
     - Firestore still answers 400 when a client sends `points` (or `pointsOverride`, `activityType`, `refKey`) to the score routes; Prisma ignores those fields. The app never sends them. Decide in chunk 9 whether to keep this stricter check.
     - `scoreSummaryFamily` keeps a deleted profile's points until purge, while Prisma's family total drops them at once. Belongs with deletion (chunk 7).
     - New single-field queries to confirm in chunk 8: `earnedAward.childId`, `objectiveQuiz` (whole collection, up to 500), `classQuizActivation.questId` + `isActive`, `notificationOutbox.idempotencyKey` (tests only).
-- **Next: chunk 5** (churches, groups, invites and messages). Start from the chunk 5 rows in `PARITY-REPORT.md`.
+- **Chunk 5, done 2026-12-13** (churches, groups, invites and messages):
+  - **Checks in Prisma's order:** every ministry, group, membership and invite route now runs its Prisma preHandler before the handler reads the body, in a Fastify `preHandler` (`FirestoreMinistry.guard`). First the route file's own hook: an unknown church is 404 and a deleted or disabled group is 404 'Group is unavailable.'. Then the route's guard: `requireAuth` 401, `requireUser` 401/428, the church applicant check 401 'Sign in with your ministry account', `requireAdminLevel(3)` 403, or `requireChurchRole`. The church role is checked in the church the route names (or the group's church), as Prisma does, not only in the account's primary church. The church nudge-template routes use the same guard. This closed the 26 signed-out gaps and the 500s on group rolls and activity.
+  - **Family invites by email (new):** `POST /invites` with `kind: 'FAMILY'` (family owner or admin), `POST /families/children` with `kind: 'ADULT_INVITE'` (adults 20 and over, 202 PENDING), `GET /invites/pending`, `POST /invites/:id/read`, `POST /invites/:id/decline`, and accepting a family invite (a teen with their own login moves their record and points into the family; an adult becomes a member and their own record moves in; other open invites to that family for the same email close). Each invite queues its email, and a push to an existing account (`data.type: 'family_invite'`). New file `src/firestore/family-invites.ts`. The invite preview shows the family's name and never the invited email. An emailed invite needs the same email on the accepting account, also for teens.
+  - **Explorer sessions follow the database:** a teen's token no longer stops working when they join a family; the explorer's family is read from the database, as on Prisma.
+  - **Shapes:** `/memberships` now lists an adult's church roles (`Church` or `Teacher`), groups they own, teach or watch (with `Pending` for a waiting enrolment), member counts, `underReview` and the creator; an explorer's list has the linked adult's other families and `canLeave` for self-owned records. New churches have `archivedAt` and the audit pastor fields; role grants have `grantedAt`; groups have `disabledAt`; enrolment replies are the Prisma enrolment row. Nudge templates have every Prisma column, a key made from the message (`c_<church>_keep_going_this_week`), Prisma's order (status, then newest) and Prisma's messages. The seed's system templates are approved at seed time.
+  - **Harness:** the chunk 5 invite scenario now sends, reads, refuses and accepts family invites (25 new steps). A new scenario, 'Churches and groups (staff)', creates a church, makes a pastor, creates a group, enrols and approves a teen, reads the roll and activity, and proposes nudge templates (22 steps). A ministry nudge key's church prefix is normalized like an ID. Both chunk 5 scenarios are in `strict.ts`.
+  - **Test status (2026-12-13):** `npm run test:firestore` passes 103 of 103, the backend typecheck is clean, and `npm run test:parity` passes with chunks 3, 4 and 5 strict:
+
+    | Chunk | Missing routes | Signed-out status gaps | Signed-in parent GET gaps | Scenario steps differing |
+    |---|---|---|---|---|
+    | 3 | 0 | 0 | 2 | 0 of 60 |
+    | 4 | 0 | 1 | 2 | 0 of 57 |
+    | 5 | 0 | 0 | 0 | 0 of 52 |
+    | 6 | 6 | 7 | 0 | 14 of 35 |
+
+  - **The new parent GET gaps are a Prisma quirk, not a port gap:** `GET /families/my`, `GET /auth/me` and `GET /engagement/family` list a family's children with no `orderBy`, so PostgreSQL returns them in storage order and a row that was just updated (an explorer who moved in) goes to the end. Firestore lists them oldest first. They appear now because the scenarios move records between families. If the order matters to the app, the fix is an `orderBy: { createdAt: 'asc' }` on the Prisma side; that needs your OK because it changes the reference.
+  - **Left for later chunks:**
+    - `POST /families/children` with `kind: 'ADULT_CREATE'` (a family admin creates an adult's account and sends a set-up link) is not ported yet; Firestore answers 400. Belongs with accounts (finish before chunk 9).
+    - Church applications and their approval are in this chunk's scope but only their sign-in checks are in a parity scenario so far. Approval runs from the admin dashboard, so its scenario goes with chunk 6's admin steps; the identity-document upload goes with chunk 6's identity documents.
+    - New single-field queries to confirm in chunk 8: `joinInvite.email`, `nudgeTemplate.key`, `classGroup.ownerUserId`, `classAssignment.teacherUserId`, `child.email`, `churchRole.userId`.
+- **Next: chunk 6** (safeguarding, admin and media). Start from the chunk 6 rows in `PARITY-REPORT.md`.
 
 ## Decisions needed
 

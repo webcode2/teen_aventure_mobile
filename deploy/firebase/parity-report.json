@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T13:40:07.922Z",
+  "generatedAt": "2026-12-13T14:51:39.164Z",
   "rows": [
     {
       "group": "Routes",
@@ -68,48 +68,6 @@
         {
           "kind": "missing-key",
           "path": "POST /contact"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 5,
-      "name": "missing on Firestore",
-      "request": "GET /invites/pending",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "GET /invites/pending"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 5,
-      "name": "missing on Firestore",
-      "request": "POST /invites/:id/read",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "POST /invites/:id/read"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 5,
-      "name": "missing on Firestore",
-      "request": "POST /invites/:id/decline",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "POST /invites/:id/decline"
         }
       ]
     },
@@ -209,342 +167,6 @@
     },
     {
       "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "PATCH /church-applications/mine",
-      "request": "PATCH /api/church-applications/mine",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /church-applications/identity-doc/presign",
-      "request": "POST /api/church-applications/identity-doc/presign",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /church-applications/identity-doc/complete",
-      "request": "POST /api/church-applications/identity-doc/complete",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /church-applications/identity-doc",
-      "request": "POST /api/church-applications/identity-doc",
-      "prisma": 401,
-      "firestore": 406,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 406
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /church-applications",
-      "request": "POST /api/church-applications",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /churches",
-      "request": "POST /api/churches",
-      "prisma": 403,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /churches/:churchId/teachers",
-      "request": "POST /api/churches/00000000-0000-4000-8000-000000000000/teachers",
-      "prisma": 404,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /churches/:churchId/roles",
-      "request": "POST /api/churches/00000000-0000-4000-8000-000000000000/roles",
-      "prisma": 404,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "PUT /churches/:churchId/people/:userId/roles",
-      "request": "PUT /api/churches/00000000-0000-4000-8000-000000000000/people/00000000-0000-4000-8000-000000000000/roles",
-      "prisma": 404,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "GET /churches/:churchId/nudge-templates",
-      "request": "GET /api/churches/00000000-0000-4000-8000-000000000000/nudge-templates",
-      "prisma": 404,
-      "firestore": 401,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 401
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /churches/:churchId/nudge-templates",
-      "request": "POST /api/churches/00000000-0000-4000-8000-000000000000/nudge-templates",
-      "prisma": 404,
-      "firestore": 401,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 401
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "PUT /churches/:churchId/nudge-templates/:id",
-      "request": "PUT /api/churches/00000000-0000-4000-8000-000000000000/nudge-templates/00000000-0000-4000-8000-000000000000",
-      "prisma": 404,
-      "firestore": 401,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 401
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /classes",
-      "request": "POST /api/classes",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /classes/church/:churchId",
-      "request": "POST /api/classes/church/00000000-0000-4000-8000-000000000000",
-      "prisma": 403,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /classes/:classId/teachers",
-      "request": "POST /api/classes/00000000-0000-4000-8000-000000000000/teachers",
-      "prisma": 403,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "DELETE /classes/:classId/teachers/:teacherUserId",
-      "request": "DELETE /api/classes/00000000-0000-4000-8000-000000000000/teachers/00000000-0000-4000-8000-000000000000",
-      "prisma": 403,
-      "firestore": 500,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 500
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /classes/:classId/enroll",
-      "request": "POST /api/classes/00000000-0000-4000-8000-000000000000/enroll",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /classes/join",
-      "request": "POST /api/classes/join",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "GET /classes/:classId/enrollments",
-      "request": "GET /api/classes/00000000-0000-4000-8000-000000000000/enrollments",
-      "prisma": 403,
-      "firestore": 500,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 500
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "PATCH /classes/enrollment/:enrollmentId",
-      "request": "PATCH /api/classes/enrollment/00000000-0000-4000-8000-000000000000",
-      "prisma": 403,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "GET /classes/:classId/activity",
-      "request": "GET /api/classes/00000000-0000-4000-8000-000000000000/activity",
-      "prisma": 403,
-      "firestore": 500,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 500
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
       "chunk": 6,
       "name": "POST /contact",
       "request": "POST /api/contact",
@@ -556,86 +178,6 @@
           "path": "$",
           "prisma": 400,
           "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /invites",
-      "request": "POST /api/invites",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "GET /invites/pending",
-      "request": "GET /api/invites/pending",
-      "prisma": 401,
-      "firestore": 404,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 404
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /invites/:id/read",
-      "request": "POST /api/invites/00000000-0000-4000-8000-000000000000/read",
-      "prisma": 401,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /invites/:id/decline",
-      "request": "POST /api/invites/00000000-0000-4000-8000-000000000000/decline",
-      "prisma": 401,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 5,
-      "name": "POST /invites/accept",
-      "request": "POST /api/invites/accept",
-      "prisma": 401,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 401,
-          "firestore": 400
         }
       ]
     },
@@ -1854,15 +1396,8 @@
       "name": "pending invites",
       "request": "GET /api/invites/pending",
       "prisma": 200,
-      "firestore": 404,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 200,
-          "firestore": 404
-        }
-      ]
+      "firestore": 200,
+      "diffs": []
     },
     {
       "group": "Messages, nudges and invites",
@@ -1871,6 +1406,420 @@
       "request": "GET /api/church-applications/mine",
       "prisma": 401,
       "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen has no invites",
+      "request": "GET /api/invites/pending",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen cannot send invites",
+      "request": "POST /api/invites",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "invite teen to family",
+      "request": "POST /api/invites",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen pending invites",
+      "request": "GET /api/invites/pending",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "preview family invite",
+      "request": "GET /api/invites/tba-join%:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen reads invite",
+      "request": "POST /api/invites/:id/read",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen reads invite again",
+      "request": "POST /api/invites/:id/read",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "parent reads the teen invite",
+      "request": "POST /api/invites/:id/read",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "decline an unknown invite",
+      "request": "POST /api/invites/:id/decline",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "wrong account accepts teen invite",
+      "request": "POST /api/invites/accept",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen accepts family invite",
+      "request": "POST /api/invites/accept",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen accepts again",
+      "request": "POST /api/invites/accept",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen pending after joining",
+      "request": "GET /api/invites/pending",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "teen memberships after joining",
+      "request": "GET /api/memberships",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "invite a missing adult",
+      "request": "POST /api/families/children?familyId=:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "invite second adult",
+      "request": "POST /api/families/children?familyId=:id",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "second adult pending invites",
+      "request": "GET /api/invites/pending",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "second adult declines",
+      "request": "POST /api/invites/:id/decline",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "second adult declines again",
+      "request": "POST /api/invites/:id/decline",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "invite second adult again",
+      "request": "POST /api/families/children?familyId=:id",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "second adult inbox",
+      "request": "GET /api/invites/pending",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "second adult accepts",
+      "request": "POST /api/invites/accept",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "invite a family member",
+      "request": "POST /api/families/children?familyId=:id",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "parent reads an unknown group roll",
+      "request": "GET /api/classes/:id/enrollments",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Messages, nudges and invites",
+      "chunk": 5,
+      "name": "parent reads an unknown church",
+      "request": "GET /api/churches/:id/people",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "register ministry admin",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "ministry admin login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "parent cannot create a church",
+      "request": "POST /api/churches",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "create church",
+      "request": "POST /api/churches",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "make second adult pastor",
+      "request": "POST /api/churches/:id/roles",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor reads church",
+      "request": "GET /api/churches/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "parent reads church",
+      "request": "GET /api/churches/:id",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor reads people",
+      "request": "GET /api/churches/:id/people",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor creates group",
+      "request": "POST /api/classes/church/:id",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor lists groups",
+      "request": "GET /api/churches/:id/classes",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "parent enrolls teen",
+      "request": "POST /api/classes/:id/enroll",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor reads roll",
+      "request": "GET /api/classes/:id/enrollments",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "parent reads roll",
+      "request": "GET /api/classes/:id/enrollments",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor approves enrolment",
+      "request": "PATCH /api/classes/enrollment/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor reads group activity",
+      "request": "GET /api/classes/:id/activity",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor memberships",
+      "request": "GET /api/memberships",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "parent memberships",
+      "request": "GET /api/memberships",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor nudge templates",
+      "request": "GET /api/churches/:id/nudge-templates",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "pastor proposes nudge template",
+      "request": "POST /api/churches/:id/nudge-templates",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Churches and groups (staff)",
+      "chunk": 5,
+      "name": "parent proposes nudge template",
+      "request": "POST /api/churches/:id/nudge-templates",
+      "prisma": 403,
+      "firestore": 403,
       "diffs": []
     },
     {
@@ -1902,20 +1851,20 @@
         {
           "kind": "value",
           "path": ".dashboardAdmins",
-          "prisma": 2,
-          "firestore": 3
+          "prisma": 3,
+          "firestore": 4
         },
         {
           "kind": "value",
           "path": ".queuedNotifications",
-          "prisma": 6,
-          "firestore": 1
+          "prisma": 13,
+          "firestore": 7
         },
         {
           "kind": "value",
           "path": ".users",
-          "prisma": 7,
-          "firestore": 8
+          "prisma": 9,
+          "firestore": 10
         }
       ]
     },
@@ -1939,8 +1888,8 @@
         {
           "kind": "length",
           "path": "$",
-          "prisma": 5,
-          "firestore": 6
+          "prisma": 6,
+          "firestore": 7
         },
         {
           "kind": "extra-key",
@@ -2044,13 +1993,13 @@
         },
         {
           "kind": "extra-key",
-          "path": "[2].childId",
-          "firestore": "string"
+          "path": "[2].birthYear",
+          "firestore": "number"
         },
         {
           "kind": "extra-key",
-          "path": "[2].birthYear",
-          "firestore": "number"
+          "path": "[2].phone",
+          "firestore": "null"
         },
         {
           "kind": "extra-key",
@@ -2074,7 +2023,22 @@
         },
         {
           "kind": "extra-key",
+          "path": "[2].mustChangePassword",
+          "firestore": "boolean"
+        },
+        {
+          "kind": "extra-key",
           "path": "[2].accountDeletionId",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[2].archivedAt",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[2].emailVerifiedAt",
           "firestore": "null"
         }
       ]
@@ -2090,8 +2054,8 @@
         {
           "kind": "length",
           "path": ".users",
-          "prisma": 5,
-          "firestore": 6
+          "prisma": 6,
+          "firestore": 7
         },
         {
           "kind": "missing-key",
@@ -2139,36 +2103,6 @@
           "prisma": "null"
         },
         {
-          "kind": "extra-key",
-          "path": ".users[2].familiesOwned[0].ownerUserId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[2].familiesOwned[0].isPersonal",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[2].familiesOwned[0].accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[2].familiesOwned[0].deletionStage",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[2].familiesOwned[0].createdAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[2].familiesOwned[0].updatedAt",
-          "firestore": "string"
-        },
-        {
           "kind": "missing-key",
           "path": ".users[3].mustChangePassword",
           "prisma": "boolean"
@@ -2195,27 +2129,12 @@
         },
         {
           "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].churchId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].description",
+          "path": ".users[3].familiesOwned[0].accountDeletionId",
           "firestore": "null"
         },
         {
           "kind": "extra-key",
           "path": ".users[3].familiesOwned[0].deletionStage",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].deletionAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].accountDeletionId",
           "firestore": "null"
         },
         {
@@ -2226,6 +2145,91 @@
         {
           "kind": "extra-key",
           "path": ".users[3].familiesOwned[0].updatedAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "missing-key",
+          "path": ".users[4].mustChangePassword",
+          "prisma": "boolean"
+        },
+        {
+          "kind": "missing-key",
+          "path": ".users[4].registeredWithArchivedEmail",
+          "prisma": "boolean"
+        },
+        {
+          "kind": "missing-key",
+          "path": ".users[4].archivedEmail",
+          "prisma": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.joinCode",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.description",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.disabledAt",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.deletedAt",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.archivedAt",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.auditPastorName",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.auditPastorEmail",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.accountDeletionId",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.createdAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].church.customNudgeCount",
+          "firestore": "number"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].id",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].churchId",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].userId",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].churchRoles[0].grantedAt",
           "firestore": "string"
         }
       ]
@@ -2239,6 +2243,18 @@
       "firestore": 200,
       "diffs": [
         {
+          "kind": "value",
+          "path": "[0].name",
+          "prisma": "Parity Youth",
+          "firestore": "Parity Household family"
+        },
+        {
+          "kind": "value",
+          "path": "[0].kind",
+          "prisma": "CHURCH",
+          "firestore": "FAMILY"
+        },
+        {
           "kind": "missing-key",
           "path": "[0].disabledAt",
           "prisma": "null"
@@ -2247,6 +2263,18 @@
           "kind": "missing-key",
           "path": "[0].deletionDeadline",
           "prisma": "null"
+        },
+        {
+          "kind": "value",
+          "path": "[0].owner.name",
+          "prisma": "Ben Parity",
+          "firestore": "Ada Parity"
+        },
+        {
+          "kind": "value",
+          "path": "[0].owner.email",
+          "prisma": "adult2@parity.test",
+          "firestore": "adult1@parity.test"
         },
         {
           "kind": "extra-key",
@@ -2324,54 +2352,28 @@
           "firestore": "number"
         },
         {
-          "kind": "extra-key",
-          "path": "[0].family.description",
+          "kind": "type",
+          "path": "[0].church",
+          "prisma": "object",
           "firestore": "null"
         },
         {
-          "kind": "extra-key",
-          "path": "[0].family.ownerUserId",
-          "firestore": "string"
+          "kind": "type",
+          "path": "[0].family",
+          "prisma": "null",
+          "firestore": "object"
         },
         {
-          "kind": "extra-key",
-          "path": "[0].family.churchId",
-          "firestore": "null"
+          "kind": "value",
+          "path": "[0].memberCount",
+          "prisma": 1,
+          "firestore": 6
         },
         {
-          "kind": "extra-key",
-          "path": "[0].family.isPersonal",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].family.deletionStage",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].family.deletionAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].family.accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].family.familyClassId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].family.createdAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].family.updatedAt",
-          "firestore": "string"
+          "kind": "value",
+          "path": "[0].approvedCount",
+          "prisma": 1,
+          "firestore": 6
         },
         {
           "kind": "extra-key",
@@ -2412,7 +2414,88 @@
       "request": "GET /api/admin/churches",
       "prisma": 200,
       "firestore": 200,
-      "diffs": []
+      "diffs": [
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.birthYear",
+          "firestore": "number"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.phone",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.termsAcceptedAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.termsVersion",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.platformRole",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.appLogin",
+          "firestore": "boolean"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.mustChangePassword",
+          "firestore": "boolean"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.accountDeletionId",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.archivedAt",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.emailVerifiedAt",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.createdAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.updatedAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.membershipRevision",
+          "firestore": "number"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.role",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].pastor.grantedAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[0].customNudgeCount",
+          "firestore": "number"
+        }
+      ]
     },
     {
       "group": "Admin dashboard reads",
@@ -2488,8 +2571,8 @@
         {
           "kind": "length",
           "path": "$",
-          "prisma": 6,
-          "firestore": 1
+          "prisma": 13,
+          "firestore": 7
         },
         {
           "kind": "value",
@@ -2507,7 +2590,7 @@
           "kind": "value",
           "path": "[0].subject",
           "prisma": "Welcome to Teen Bible Adventures",
-          "firestore": "New award earned!"
+          "firestore": "Family invite"
         },
         {
           "kind": "missing-key",
@@ -2521,17 +2604,119 @@
         },
         {
           "kind": "extra-key",
-          "path": "[0].body",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
           "path": "[0].idempotencyKey",
           "firestore": "string"
         },
         {
           "kind": "extra-key",
+          "path": "[0].body",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
           "path": "[0].data",
+          "firestore": "object"
+        },
+        {
+          "kind": "value",
+          "path": "[1].to",
+          "prisma": "ops@parity.test",
+          "firestore": "adult2@parity.test"
+        },
+        {
+          "kind": "value",
+          "path": "[1].subject",
+          "prisma": "Welcome to Teen Bible Adventures",
+          "firestore": "You are invited to join Parity Household"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[1].sentAt",
+          "prisma": "null"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[1].error",
+          "prisma": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[1].idempotencyKey",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[1].body",
+          "firestore": "string"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[2].sentAt",
+          "prisma": "null"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[2].error",
+          "prisma": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[2].idempotencyKey",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[2].body",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[2].data",
+          "firestore": "object"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[3].sentAt",
+          "prisma": "null"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[3].error",
+          "prisma": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[3].idempotencyKey",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[3].body",
+          "firestore": "string"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[4].sentAt",
+          "prisma": "null"
+        },
+        {
+          "kind": "missing-key",
+          "path": "[4].error",
+          "prisma": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[4].idempotencyKey",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[4].body",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": "[4].data",
           "firestore": "object"
         }
       ]
@@ -2653,158 +2838,7 @@
       "request": "GET /api/admin/nudge-templates",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "[0].approvedAt",
-          "prisma": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].rejectedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].rejectedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].rejectionReason",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].revokedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].revokedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].approvedAt",
-          "prisma": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].rejectedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].rejectedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].rejectionReason",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].revokedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].revokedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[2].approvedAt",
-          "prisma": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[2].rejectedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[2].rejectedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[2].rejectionReason",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[2].revokedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[2].revokedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[3].approvedAt",
-          "prisma": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[3].rejectedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[3].rejectedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[3].rejectionReason",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[3].revokedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[3].revokedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[4].approvedAt",
-          "prisma": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[4].rejectedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[4].rejectedByUserId",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[4].rejectionReason",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[4].revokedAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[4].revokedByUserId",
-          "prisma": "null"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -2924,65 +2958,294 @@
     },
     {
       "group": "Signed-in parent GET sweep",
-      "chunk": 5,
-      "name": "GET /churches/:churchId/nudge-templates",
-      "request": "GET /churches/:churchId/nudge-templates",
-      "prisma": 404,
-      "firestore": 403,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 403
-        }
-      ]
-    },
-    {
-      "group": "Signed-in parent GET sweep",
-      "chunk": 5,
-      "name": "GET /classes/:classId/enrollments",
-      "request": "GET /classes/:classId/enrollments",
-      "prisma": 404,
-      "firestore": 500,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 500
-        }
-      ]
-    },
-    {
-      "group": "Signed-in parent GET sweep",
-      "chunk": 5,
-      "name": "GET /classes/:classId/activity",
-      "request": "GET /classes/:classId/activity",
-      "prisma": 404,
-      "firestore": 500,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 404,
-          "firestore": 500
-        }
-      ]
-    },
-    {
-      "group": "Signed-in parent GET sweep",
-      "chunk": 5,
-      "name": "GET /invites/pending",
-      "request": "GET /invites/pending",
+      "chunk": 3,
+      "name": "GET /auth/me",
+      "request": "GET /auth/me",
       "prisma": 200,
-      "firestore": 404,
+      "firestore": 200,
       "diffs": [
         {
-          "kind": "status",
-          "path": "$",
-          "prisma": 200,
-          "firestore": 404
+          "kind": "value",
+          "path": ".children[2].name",
+          "prisma": "Tom",
+          "firestore": "Ben Parity"
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].ageBand",
+          "prisma": "CHILD",
+          "firestore": "TEEN"
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].birthYear",
+          "prisma": 2016,
+          "firestore": 1991
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].age",
+          "prisma": 10,
+          "firestore": 35
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].ageGroup",
+          "prisma": "UNDER_AGE",
+          "firestore": "ADULT"
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].loginDeactivated",
+          "prisma": false,
+          "firestore": true
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].canSwitchProfile",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].canJoinGroup",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].name",
+          "prisma": "Tola Teen",
+          "firestore": "Tom"
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].ageBand",
+          "prisma": "TEEN",
+          "firestore": "CHILD"
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].birthYear",
+          "prisma": 2010,
+          "firestore": 2016
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].age",
+          "prisma": 16,
+          "firestore": 10
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].ageGroup",
+          "prisma": "TEEN",
+          "firestore": "UNDER_AGE"
+        },
+        {
+          "kind": "type",
+          "path": ".children[3].email",
+          "prisma": "string",
+          "firestore": "null"
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].independentLogin",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].canSwitchProfile",
+          "prisma": false,
+          "firestore": true
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].canJoinGroup",
+          "prisma": false,
+          "firestore": true
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].name",
+          "prisma": "Ben Parity",
+          "firestore": "Tola Teen"
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].birthYear",
+          "prisma": 1991,
+          "firestore": 2010
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].age",
+          "prisma": 35,
+          "firestore": 16
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].ageGroup",
+          "prisma": "ADULT",
+          "firestore": "TEEN"
+        },
+        {
+          "kind": "type",
+          "path": ".children[4].email",
+          "prisma": "null",
+          "firestore": "string"
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].independentLogin",
+          "prisma": false,
+          "firestore": true
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].loginDeactivated",
+          "prisma": true,
+          "firestore": false
+        }
+      ]
+    },
+    {
+      "group": "Signed-in parent GET sweep",
+      "chunk": 4,
+      "name": "GET /engagement/family",
+      "request": "GET /engagement/family",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": [
+        {
+          "kind": "value",
+          "path": ".children[3].name",
+          "prisma": "Tom",
+          "firestore": "Ben Parity"
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].name",
+          "prisma": "Tola Teen",
+          "firestore": "Tom"
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].askScore",
+          "prisma": 25,
+          "firestore": 0
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].streak",
+          "prisma": 1,
+          "firestore": 0
+        },
+        {
+          "kind": "missing-key",
+          "path": ".streaks[0].id",
+          "prisma": "string"
+        }
+      ]
+    },
+    {
+      "group": "Signed-in parent GET sweep",
+      "chunk": 3,
+      "name": "GET /families/my",
+      "request": "GET /families/my",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": [
+        {
+          "kind": "value",
+          "path": ".children[3].name",
+          "prisma": "Tom",
+          "firestore": "Ben Parity"
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].ageBand",
+          "prisma": "CHILD",
+          "firestore": "TEEN"
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].birthYear",
+          "prisma": 2016,
+          "firestore": 1991
+        },
+        {
+          "kind": "type",
+          "path": ".children[3].transitionedToUserId",
+          "prisma": "null",
+          "firestore": "string"
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].selfOwned",
+          "prisma": false,
+          "firestore": true
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].isAdult",
+          "prisma": false,
+          "firestore": true
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].canManageLogin",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].name",
+          "prisma": "Tola Teen",
+          "firestore": "Tom"
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].ageBand",
+          "prisma": "TEEN",
+          "firestore": "CHILD"
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].birthYear",
+          "prisma": 2010,
+          "firestore": 2016
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].independentLogin",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "type",
+          "path": ".children[4].email",
+          "prisma": "string",
+          "firestore": "null"
+        },
+        {
+          "kind": "type",
+          "path": ".children[4].transitionedToUserId",
+          "prisma": "string",
+          "firestore": "null"
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].selfOwned",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].canManageLogin",
+          "prisma": false,
+          "firestore": true
         }
       ]
     },
