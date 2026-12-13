@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-20T09:05:36.695Z",
+  "generatedAt": "2026-12-12T09:51:12.360Z",
   "productionWired": false,
   "liveDatabaseTouched": false,
   "counts": {
-    "inventoriedRoutes": 218,
-    "nativeImplemented": 218,
-    "queued": 0,
-    "unresolved": 0
+    "inventoriedRoutes": 229,
+    "nativeImplemented": 210,
+    "queued": 19,
+    "unresolved": 2
   },
   "caveat": "Route presence is implementation progress, not feature parity or deployment readiness. Aliases /api and /api/v1 counted once. Inline index.ts routes, workers and services are tracked separately in MIGRATION.md. Review unresolved registrations manually.",
   "groups": [
     {
       "source": "backend/src/routes/auth.routes.ts",
-      "total": 16,
+      "total": 18,
       "implemented": 16,
-      "queued": 0
+      "queued": 2
     },
     {
       "source": "backend/src/routes/account-deletion.routes.ts",
@@ -25,9 +25,9 @@
     },
     {
       "source": "backend/src/routes/family.routes.ts",
-      "total": 15,
-      "implemented": 15,
-      "queued": 0
+      "total": 17,
+      "implemented": 14,
+      "queued": 3
     },
     {
       "source": "backend/src/routes/church.routes.ts",
@@ -73,27 +73,27 @@
     },
     {
       "source": "backend/src/routes/admin.routes.ts",
-      "total": 69,
-      "implemented": 69,
-      "queued": 0
+      "total": 71,
+      "implemented": 67,
+      "queued": 4
     },
     {
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "total": 12,
+      "total": 18,
       "implemented": 12,
-      "queued": 0
+      "queued": 6
     },
     {
-      "source": "backend/src/routes/consent.routes.ts",
-      "total": 3,
-      "implemented": 3,
-      "queued": 0
+      "source": "backend/src/routes/contact.routes.ts",
+      "total": 1,
+      "implemented": 0,
+      "queued": 1
     },
     {
       "source": "backend/src/routes/invite.routes.ts",
-      "total": 7,
+      "total": 10,
       "implemented": 7,
-      "queued": 0
+      "queued": 3
     },
     {
       "source": "backend/src/routes/puzzle-draft.routes.ts",
@@ -103,8 +103,8 @@
     },
     {
       "source": "backend/src/routes/puzzle.routes.ts",
-      "total": 10,
-      "implemented": 10,
+      "total": 9,
+      "implemented": 9,
       "queued": 0
     },
     {
@@ -115,8 +115,8 @@
     },
     {
       "source": "backend/src/routes/matching.routes.ts",
-      "total": 8,
-      "implemented": 8,
+      "total": 7,
+      "implemented": 7,
       "queued": 0
     }
   ],
@@ -125,700 +125,728 @@
       "method": "POST",
       "path": "/accounts/request-deletion",
       "source": "backend/src/routes/account-deletion.routes.ts",
-      "line": 9,
+      "line": 14,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/accounts/deletion-status",
       "source": "backend/src/routes/account-deletion.routes.ts",
-      "line": 16,
+      "line": 21,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/accounts/restore-deletion",
       "source": "backend/src/routes/account-deletion.routes.ts",
-      "line": 22,
+      "line": 27,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/stats",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 48,
+      "line": 59,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/activity-trend",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 49,
+      "line": 60,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/users",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 57,
+      "line": 68,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/people",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 65,
+      "line": 76,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/people/users/:userId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 169,
+      "line": 181,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/admin/users/:userId/push-subscriptions/:subscriptionId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 209,
+      "line": 223,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/users/:userId/invitation",
+      "source": "backend/src/routes/admin.routes.ts",
+      "line": 237,
+      "state": "queued"
     },
     {
       "method": "PATCH",
       "path": "/admin/users/:userId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 231,
+      "line": 247,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/admin/users/:userId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 242,
+      "line": 258,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/users",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 257,
+      "line": 273,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/people/children/:childId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 291,
+      "line": 311,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/people/families/:familyId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 319,
+      "line": 338,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/groups",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 339,
+      "line": 358,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/groups/:classId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 386,
+      "line": 407,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/groups/:classId/lifecycle",
+      "source": "backend/src/routes/admin.routes.ts",
+      "line": 487,
+      "state": "queued"
     },
     {
       "method": "DELETE",
       "path": "/admin/groups/:classId/enrollments/:enrollmentId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 464,
+      "line": 536,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/admin/groups/:classId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 486,
+      "line": 558,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/churches",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 530,
+      "line": 602,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/churches/:churchId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 555,
+      "line": 627,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/admin/churches/:churchId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 691,
+      "line": 774,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/churches/:churchId/disable",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 716,
+      "line": 796,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/churches/:churchId/enable",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 720,
+      "line": 800,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/churches/:churchId/delete",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 724,
+      "line": 804,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/churches/:churchId/archive",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 731,
+      "line": 811,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/churches",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 738,
+      "line": 818,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/church-applications",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 808,
+      "line": 887,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/church-applications/:id",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 810,
+      "line": 889,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/church-applications/:id/approve",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 814,
+      "line": 893,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/church-applications/:id/reject",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 821,
+      "line": 900,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/church-applications/:id/archive",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 829,
+      "line": 908,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/church-applications/:id/seen",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 833,
+      "line": 912,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/church-applications/:id/identity-doc-url",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 838,
+      "line": 917,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/church-applications/:id/identity-doc/delete",
+      "source": "backend/src/routes/admin.routes.ts",
+      "line": 940,
+      "state": "queued"
     },
     {
       "method": "GET",
       "path": "/admin/church-applications/:id/identity-doc",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 857,
+      "line": 963,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/churches/:churchId/regenerate-join-code",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 885,
+      "line": 991,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/reports",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 896,
+      "line": 1002,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/reports/:reportId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 908,
+      "line": 1014,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/admin/reports/:reportId",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 927,
+      "line": 1033,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/scoring-rules",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 954,
+      "line": 1060,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/admin/scoring-rules",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 956,
+      "line": 1062,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/quest-awards",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 961,
+      "line": 1067,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/admin/quest-awards",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 963,
+      "line": 1069,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/account-deletions",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 991,
+      "line": 1097,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/account-deletions/archive",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 992,
+      "line": 1098,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/account-deletions/:id/restore",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 996,
+      "line": 1102,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/account-deletions/:id/archive",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1000,
+      "line": 1106,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/account-deletions/:id/purge",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1004,
+      "line": 1110,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/deletions",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1013,
+      "line": 1122,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/deletions",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1055,
+      "line": 1163,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/deletions/:deletionId/restore",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1064,
-      "state": "native_implemented_parity_pending"
-    },
-    {
-      "method": "GET",
-      "path": "/admin/consent-packs",
-      "source": "backend/src/routes/admin.routes.ts",
-      "line": 1104,
-      "state": "native_implemented_parity_pending"
-    },
-    {
-      "method": "POST",
-      "path": "/admin/consent-packs",
-      "source": "backend/src/routes/admin.routes.ts",
-      "line": 1108,
+      "line": 1172,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/notifications",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1124,
+      "line": 1212,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/notifications",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1131,
+      "line": 1221,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/content/:platform",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1227,
+      "line": 1338,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/admin/content/:platform",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1231,
+      "line": 1342,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/content/:platform/images",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1236,
+      "line": 1347,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/app-resource-health",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1248,
+      "line": 1359,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/publish",
+      "source": "backend/src/routes/admin.routes.ts",
+      "line": 1360,
+      "state": "queued"
     },
     {
       "method": "GET",
       "path": "/admin/site-pages/:id/usage",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1249,
+      "line": 1365,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/site-pages",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1256,
+      "line": 1372,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/site-pages/:id",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1260,
+      "line": 1376,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/site-pages",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1266,
+      "line": 1382,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/admin/site-pages/:id",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1292,
+      "line": 1409,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/admin/site-pages/:id",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1321,
+      "line": 1440,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/nudge-templates",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1341,
+      "line": 1461,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/admin/churches/:churchId/nudge-templates",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1343,
+      "line": 1463,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/nudge-templates",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1348,
+      "line": 1468,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/nudge-templates/:id/approve",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1359,
+      "line": 1479,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/nudge-templates/:id/reject",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1384,
+      "line": 1504,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/admin/nudge-templates/:id/revoke",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1417,
+      "line": 1537,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/admin/nudge-templates/:id",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1434,
+      "line": 1554,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/admin/nudge-templates/:id",
       "source": "backend/src/routes/admin.routes.ts",
-      "line": 1441,
+      "line": 1561,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "source": "backend/src/routes/auth.routes.ts",
+      "line": 175,
+      "state": "queued"
     },
     {
       "method": "POST",
       "path": "/auth/register",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 141,
+      "line": 181,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/turnstile",
+      "source": "backend/src/routes/auth.routes.ts",
+      "line": 212,
+      "state": "queued"
     },
     {
       "method": "POST",
       "path": "/auth/login",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 166,
+      "line": 215,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/auth/forgot-password",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 203,
+      "line": 265,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/auth/reset-password",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 240,
+      "line": 286,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/auth/child-pin",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 265,
+      "line": 314,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/auth/children/:childId/pin",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 292,
+      "line": 349,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/auth/teen-login",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 307,
+      "line": 368,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/auth/teen-register",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 346,
+      "line": 407,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/auth/avatars",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 359,
+      "line": 420,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/auth/me/stats",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 361,
+      "line": 422,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/auth/me",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 368,
+      "line": 432,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/auth/upgrade-to-adult",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 478,
+      "line": 560,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/auth/me",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 501,
+      "line": 583,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/auth/push-subscription",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 629,
+      "line": 718,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/auth/devices",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 696,
+      "line": 789,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/auth/devices/:deviceId",
       "source": "backend/src/routes/auth.routes.ts",
-      "line": 734,
+      "line": 829,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/account",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 28,
+      "line": 31,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/resend-verification",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 34,
+      "line": 39,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/verify-email",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 39,
+      "line": 45,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/session",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 51,
+      "line": 58,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/church-applications/mine",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 63,
+      "line": 78,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/church-applications/mine",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 70,
+      "line": 85,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/enter",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 78,
+      "line": 93,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/church-applications/identity-doc/storage",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 91,
+      "line": 106,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/identity-doc/presign",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 102,
+      "line": 117,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/identity-doc/complete",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 119,
+      "line": 137,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications/identity-doc",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 133,
+      "line": 151,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/church-applications",
       "source": "backend/src/routes/church-application.routes.ts",
-      "line": 163,
+      "line": 176,
       "state": "native_implemented_parity_pending"
     },
     {
@@ -839,217 +867,203 @@
       "method": "POST",
       "path": "/churches/:churchId/regenerate-join-code",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 89,
+      "line": 88,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/churches/:churchId/teachers",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 100,
+      "line": 99,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/churches/:churchId/roles",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 176,
+      "line": 170,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/churches/:churchId/people/:userId/roles",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 198,
+      "line": 193,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/churches/:churchId/roles/:userId/:role",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 230,
+      "line": 225,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/churches/:churchId/people/:userId",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 241,
+      "line": 236,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/churches/:churchId/people/:userId",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 291,
+      "line": 286,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/churches/:churchId/people",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 321,
+      "line": 316,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/churches/:churchId/families",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 364,
+      "line": 359,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/churches/:churchId/classes",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 404,
+      "line": 399,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/churches/:churchId/nudge-templates",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 414,
+      "line": 411,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/churches/:churchId/nudge-templates",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 423,
+      "line": 420,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/churches/:churchId/nudge-templates/:id",
       "source": "backend/src/routes/church.routes.ts",
-      "line": 439,
+      "line": 436,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/classes",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 34,
+      "line": 37,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/classes/church/:churchId",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 71,
+      "line": 74,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/classes/:classId",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 92,
+      "line": 95,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/classes/:classId/teachers",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 160,
+      "line": 163,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/classes/:classId/teachers/:teacherUserId",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 191,
+      "line": 194,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/classes/:classId/enroll",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 215,
+      "line": 218,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/classes/join",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 234,
+      "line": 233,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/classes/:classId/enrollments",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 254,
+      "line": 247,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/classes/enrollment/:enrollmentId",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 289,
+      "line": 282,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/classes/:classId/activity",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 304,
+      "line": 301,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/classes/:classId/messages",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 358,
+      "line": 355,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/classes/:classId/messages",
       "source": "backend/src/routes/class.routes.ts",
-      "line": 369,
-      "state": "native_implemented_parity_pending"
-    },
-    {
-      "method": "GET",
-      "path": "/consent/packs",
-      "source": "backend/src/routes/consent.routes.ts",
-      "line": 6,
+      "line": 366,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
-      "path": "/consent/accept",
-      "source": "backend/src/routes/consent.routes.ts",
-      "line": 24,
-      "state": "native_implemented_parity_pending"
-    },
-    {
-      "method": "GET",
-      "path": "/consent/status/:childId",
-      "source": "backend/src/routes/consent.routes.ts",
-      "line": 55,
-      "state": "native_implemented_parity_pending"
+      "path": "/contact",
+      "source": "backend/src/routes/contact.routes.ts",
+      "line": 20,
+      "state": "queued"
     },
     {
       "method": "GET",
       "path": "/engagement/score/:childId",
       "source": "backend/src/routes/engagement.routes.ts",
-      "line": 24,
+      "line": 28,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/engagement/achievements",
       "source": "backend/src/routes/engagement.routes.ts",
-      "line": 35,
+      "line": 36,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/engagement/complete",
       "source": "backend/src/routes/engagement.routes.ts",
-      "line": 47,
+      "line": 48,
       "state": "native_implemented_parity_pending"
     },
     {
@@ -1154,126 +1168,140 @@
       "method": "POST",
       "path": "/families",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 46,
+      "line": 55,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/families/my",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 78,
+      "line": 88,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/families/my",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 109,
+      "line": 138,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/families/:familyId",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 133,
+      "line": 162,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/families/children",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 170,
+      "line": 199,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/families/children/:childId",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 210,
+      "line": 323,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/families/guardians",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 244,
+      "line": 360,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "DELETE",
+      "path": "/families/guardians/:userId",
+      "source": "backend/src/routes/family.routes.ts",
+      "line": 384,
+      "state": "queued"
+    },
+    {
+      "method": "POST",
+      "path": "/families/members/remove",
+      "source": "backend/src/routes/family.routes.ts",
+      "line": 410,
+      "state": "queued"
     },
     {
       "method": "POST",
       "path": "/families/join-church",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 259,
+      "line": 419,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/families/leave-church",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 264,
+      "line": 424,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "POST",
+      "path": "/families/children/:childId/deletion",
+      "source": "backend/src/routes/family.routes.ts",
+      "line": 434,
+      "state": "queued"
     },
     {
       "method": "POST",
       "path": "/families/request-deletion",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 275,
+      "line": 443,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/families/cancel-deletion",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 285,
-      "state": "native_implemented_parity_pending"
-    },
-    {
-      "method": "PATCH",
-      "path": "/families/jurisdiction",
-      "source": "backend/src/routes/family.routes.ts",
-      "line": 303,
+      "line": 453,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/families/children/:childId/independent-login",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 312,
+      "line": 474,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/families/children/:childId/transition-to-adult",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 389,
+      "line": 539,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/families/children/:childId/switch",
       "source": "backend/src/routes/family.routes.ts",
-      "line": 424,
+      "line": 575,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/memberships",
       "source": "backend/src/routes/invite.routes.ts",
-      "line": 34,
+      "line": 33,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/memberships/:kind/:id",
       "source": "backend/src/routes/invite.routes.ts",
-      "line": 40,
+      "line": 39,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/memberships/leave",
       "source": "backend/src/routes/invite.routes.ts",
-      "line": 52,
+      "line": 51,
       "state": "native_implemented_parity_pending"
     },
     {
@@ -1292,16 +1320,37 @@
     },
     {
       "method": "GET",
+      "path": "/invites/pending",
+      "source": "backend/src/routes/invite.routes.ts",
+      "line": 182,
+      "state": "queued"
+    },
+    {
+      "method": "POST",
+      "path": "/invites/:id/read",
+      "source": "backend/src/routes/invite.routes.ts",
+      "line": 208,
+      "state": "queued"
+    },
+    {
+      "method": "POST",
+      "path": "/invites/:id/decline",
+      "source": "backend/src/routes/invite.routes.ts",
+      "line": 219,
+      "state": "queued"
+    },
+    {
+      "method": "GET",
       "path": "/invites/:token",
       "source": "backend/src/routes/invite.routes.ts",
-      "line": 212,
+      "line": 229,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/invites/accept",
       "source": "backend/src/routes/invite.routes.ts",
-      "line": 248,
+      "line": 265,
       "state": "native_implemented_parity_pending"
     },
     {
@@ -1343,56 +1392,49 @@
       "method": "GET",
       "path": "/matchings/live",
       "source": "backend/src/routes/matching.routes.ts",
-      "line": 52,
+      "line": 53,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/matchings/id/:matchingId/live",
       "source": "backend/src/routes/matching.routes.ts",
-      "line": 64,
+      "line": 65,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/matchings",
       "source": "backend/src/routes/matching.routes.ts",
-      "line": 75,
+      "line": 76,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/matchings/versions/:id",
       "source": "backend/src/routes/matching.routes.ts",
-      "line": 117,
+      "line": 118,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/matchings/publish",
       "source": "backend/src/routes/matching.routes.ts",
-      "line": 130,
+      "line": 131,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/matchings/versions/:id/promote",
       "source": "backend/src/routes/matching.routes.ts",
-      "line": 173,
+      "line": 174,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/matchings/versions/:id",
       "source": "backend/src/routes/matching.routes.ts",
-      "line": 193,
-      "state": "native_implemented_parity_pending"
-    },
-    {
-      "method": "POST",
-      "path": "/matchings/versions/:id/claim-reward",
-      "source": "backend/src/routes/matching.routes.ts",
-      "line": 206,
+      "line": 194,
       "state": "native_implemented_parity_pending"
     },
     {
@@ -1413,105 +1455,98 @@
       "method": "GET",
       "path": "/puzzle-drafts",
       "source": "backend/src/routes/puzzle-draft.routes.ts",
-      "line": 21,
+      "line": 23,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/puzzle-drafts/delete-many",
       "source": "backend/src/routes/puzzle-draft.routes.ts",
-      "line": 38,
+      "line": 40,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/puzzle-drafts/:id",
       "source": "backend/src/routes/puzzle-draft.routes.ts",
-      "line": 68,
+      "line": 76,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/puzzle-drafts",
       "source": "backend/src/routes/puzzle-draft.routes.ts",
-      "line": 82,
+      "line": 90,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/puzzle-drafts/:id",
       "source": "backend/src/routes/puzzle-draft.routes.ts",
-      "line": 187,
+      "line": 135,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/puzzles/live",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 72,
+      "line": 73,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/puzzles/id/:puzzleId/live",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 85,
+      "line": 86,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/puzzles",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 101,
+      "line": 102,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/puzzles/versions/:id",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 146,
+      "line": 147,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/puzzles/publish",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 165,
+      "line": 166,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/puzzles/stage",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 210,
+      "line": 211,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/puzzles/versions/:id/promote",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 262,
+      "line": 263,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/puzzles/versions/:id",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 282,
+      "line": 283,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/puzzles/versions/:id/solve",
       "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 295,
-      "state": "native_implemented_parity_pending"
-    },
-    {
-      "method": "POST",
-      "path": "/puzzles/versions/:id/claim-reward",
-      "source": "backend/src/routes/puzzle.routes.ts",
-      "line": 326,
+      "line": 296,
       "state": "native_implemented_parity_pending"
     },
     {
@@ -1525,128 +1560,181 @@
       "method": "POST",
       "path": "/safeguarding/reports",
       "source": "backend/src/routes/safeguarding.routes.ts",
-      "line": 16,
+      "line": 20,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/safeguarding/reports/my",
       "source": "backend/src/routes/safeguarding.routes.ts",
-      "line": 32,
+      "line": 36,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/safeguarding/church/:churchId/reports",
       "source": "backend/src/routes/safeguarding.routes.ts",
-      "line": 41,
+      "line": 45,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PATCH",
       "path": "/safeguarding/reports/:reportId",
       "source": "backend/src/routes/safeguarding.routes.ts",
-      "line": 59,
+      "line": 63,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/safeguarding/reports/:reportId",
       "source": "backend/src/routes/safeguarding.routes.ts",
-      "line": 100,
+      "line": 109,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/safeguarding/reports/:reportId/events",
       "source": "backend/src/routes/safeguarding.routes.ts",
-      "line": 118,
+      "line": 127,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/teen-quest/weeks",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 124,
+      "line": 157,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/teen-quest/current",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 165,
+      "line": 200,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/teen-quest/weeks/:weekNumber/steps",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 178,
+      "line": 213,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/teen-quest/weeks/:weekNumber",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 222,
+      "line": 269,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/teen-quest/weeks/:weekNumber/progress",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 235,
+      "line": 282,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/teen-quest/class/:classId/activate",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 248,
+      "line": 295,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/teen-quest/class/:classId/active",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 287,
+      "line": 337,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "POST",
       "path": "/teen-quest/submit-objs",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 296,
+      "line": 346,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "GET",
       "path": "/teen-quest/class/:classId/leaderboard",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 347,
+      "line": 397,
       "state": "native_implemented_parity_pending"
+    },
+    {
+      "method": "GET",
+      "path": "/teen-quest/admin/quizzes",
+      "source": "backend/src/routes/teen-quest.routes.ts",
+      "line": 414,
+      "state": "queued"
+    },
+    {
+      "method": "GET",
+      "path": "/teen-quest/admin/quizzes/:id",
+      "source": "backend/src/routes/teen-quest.routes.ts",
+      "line": 424,
+      "state": "queued"
+    },
+    {
+      "method": "POST",
+      "path": "/teen-quest/admin/quizzes",
+      "source": "backend/src/routes/teen-quest.routes.ts",
+      "line": 431,
+      "state": "queued"
+    },
+    {
+      "method": "PUT",
+      "path": "/teen-quest/admin/quizzes/:id",
+      "source": "backend/src/routes/teen-quest.routes.ts",
+      "line": 436,
+      "state": "queued"
+    },
+    {
+      "method": "GET",
+      "path": "/teen-quest/admin/quiz-quests",
+      "source": "backend/src/routes/teen-quest.routes.ts",
+      "line": 448,
+      "state": "queued"
+    },
+    {
+      "method": "PUT",
+      "path": "/teen-quest/admin/quiz-quests/:id",
+      "source": "backend/src/routes/teen-quest.routes.ts",
+      "line": 455,
+      "state": "queued"
     },
     {
       "method": "POST",
       "path": "/teen-quest/admin/weeks",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 358,
+      "line": 482,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "PUT",
       "path": "/teen-quest/admin/weeks/:id",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 435,
+      "line": 565,
       "state": "native_implemented_parity_pending"
     },
     {
       "method": "DELETE",
       "path": "/teen-quest/admin/weeks/:id",
       "source": "backend/src/routes/teen-quest.routes.ts",
-      "line": 508,
+      "line": 644,
       "state": "native_implemented_parity_pending"
     }
   ],
-  "unresolved": []
+  "unresolved": [
+    {
+      "source": "backend/src/routes/puzzle.routes.ts",
+      "line": 328,
+      "expression": "fastify.post"
+    },
+    {
+      "source": "backend/src/routes/matching.routes.ts",
+      "line": 208,
+      "expression": "fastify.post"
+    }
+  ]
 }

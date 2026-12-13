@@ -1,5 +1,7 @@
 # Agent handoff: remaining PostgreSQL → Firestore migration
 
+> **Superseded where it conflicts (2026-12-12):** follow [REWRITE-PLAN.md](REWRITE-PLAN.md) for order and scope, with the Prisma API as the reference. The Firestore location is **London `europe-west2`** (not Madrid), and the emulator is used again, in Docker. The consent/jurisdiction items below are cancelled: those features were removed on 2026-12-08. The gap lists remain useful background.
+
 Snapshot: **20 October 2026**. Repository: `/home/bash/Desktop/ASKADONAI/ask_teens_app`.
 
 ## Instruction for the receiving agent

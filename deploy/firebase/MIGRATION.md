@@ -1,5 +1,7 @@
 # Firestore migration ledger
 
+> **Superseded where it conflicts (2026-12-12):** Firestore is the production target again, with the Prisma API as the reference. Order, scope and checks now come from [REWRITE-PLAN.md](REWRITE-PLAN.md). The Firestore location is **London `europe-west2`**, not Madrid. The Firestore emulator comes back for tests, running in Docker. Statements below that production must stay on Prisma hold only until the plan's go-live chunk. Removed features (jurisdiction, consent packs, Chaperone, Pastor nominee, Word Scramble) must not be ported.
+
 Last reviewed: 20 October 2026. Target updated 24 November 2026: `tbaapplication` (client account, previously `tbadventure-f712a`), `(default)`, Madrid `europe-southwest1`.
 
 **The deployed runtime is Prisma on PostgreSQL.** `deploy/google/target.json` records `orm: prisma` and `runtimeDatabase: postgresql`. The Cloud Function entry calls `buildServer`. Local `npm run dev` is the same SQL server. The notes below are the unfinished Firestore experiment; they are not the deployment spec.

@@ -1,0 +1,167 @@
+# Firestore rewrite plan (Prisma stays the reference)
+
+Drafted 2026-12-12. Target: start Saturday 12 December, finish Monday 14 December.
+
+## Starting point
+
+- The Firestore experiment in `backend/src/firestore/` (32 files, ~7,450 lines) already registers a native version of all 218 routes. As of 20 October, 92 emulator tests passed. Route coverage is not the same as behaving the same: see the Q01–Q10 gaps in `MIGRATION.md`.
+- The Prisma side has moved on since then: 24 backend commits since 21 October. That includes removing jurisdiction and consent packs, recording terms acceptance at sign-up, and removing the Chaperone and Pastor nominee roles. Five Firestore files still reference those removed features.
+- **The reference:** the Prisma API (`buildServer`) is how the app is supposed to behave. Every Firestore route must return the same status codes and response shapes as the Prisma route for the same request. Prisma, PostgreSQL and local `npm run dev` stay in place (AGENTS.md rule 1).
+
+## How "the same" is checked
+
+A parity test harness sends the same scripted requests to both servers:
+
+- the Prisma server on PostgreSQL in Docker;
+- the Firestore server on the Firestore emulator in Docker (nothing installed on the host).
+
+It compares the status code and the response shape, ignoring IDs and timestamps. A chunk is done only when its parity tests and the existing Firestore suite pass and the backend typecheck is clean.
+
+## Chunks, in order
+
+Each chunk ends with tests passing, then a commit. Nothing is deployed until chunk 8.
+
+| # | Chunk | Covers | When |
+|---|---|---|---|
+| 0 | **Decision and guardrails** | Commit or set aside the current uncommitted work in both repos. Update AGENTS.md rule 3, `.agents/rules/REMOVED_FEATURES.md`, `.cursor/rules/dev-guardrails.mdc` and this folder's docs: Firestore becomes the production target, and Prisma stays as the reference and local dev server. Choose the Firestore location: **London `europe-west2`**, to match Cloud Run (it can't be changed after the database is created; the old notes say Madrid). | Sat, 30 min |
+| 1 | **Parity harness** | Run the Postgres and Firestore emulators in Docker. Bring back the Firestore test config. Write the side-by-side request runner. Refresh `npm run migration:status` against today's routes. Output: the list of failing routes, which becomes the real backlog for chunks 2–7. | Sat |
+| 2 | **Catch up with Prisma** | Remove jurisdiction, consent packs, `/api/consent/*`, Chaperone and Pastor nominee from the Firestore code. Add `termsAcceptedAt`/`termsVersion` at sign-up and `parentConsentAt` on child profiles. Review each of the 24 Prisma commits since 21 October for the same behaviour. | Sat |
+| 3 | **Accounts and families** (Q01) | Adult and teen sign-up, login and `/auth/me`; PINs and parent switch; guardians; email verification; membership caps on writes; leaving a church; family deletion requests. This is the mobile app's login path. | Sat evening |
+| 4 | **Quests, games and scoring** (Q04) | 52 weekly quests; Puzzle Studio and Match Studio drafts and immutable published versions (one game per week through `gameType`); Objective Quiz; completing a quest only once; points 7/3/3/1; streaks; milestones 1/1/4 and Ardent Reader. This is what children use every day. | Sun morning |
+| 5 | **Churches, groups, invites and messages** (Q02, Q05) | Church applications and approval; teachers; classes and enrolment; invites; parents seeing their children's groups (other children's surnames and points hidden by the API); nudges (cap of 30); inbox; push and email outbox delivered only after the database commit. | Sun midday |
+| 6 | **Safeguarding, admin and media** (Q03, Q07, Q08) | Safeguarding reports and identity documents; the admin people directory, roles, stats and charts (using kept-up-to-date summary totals, not full scans); content images, public pages and the admin site's static files. | Sun afternoon |
+| 7 | **Deletion and the scheduled job** (Q06, Q09) | 0–30 days recoverable, 30–90 days backend-only, purge at 90+ days; immediate admin purge after password confirmation; 3-day group cleanup; age-band changes; resumable batches with locking across instances. **Most at risk of slipping.** | Sun night / Mon morning |
+| 8 | **Indexes, rules and deploy wiring** | Finish `firestore.indexes.json` and the deny-all client rules. Switch `functions.ts` and `target.json` to Firestore behind `DATABASE=firestore`, with Prisma kept for rollback. Set IAM and secrets. Deploy indexes and rules to `tbaapplication` in London. Check read counts per screen against the cost estimate. | Mon morning |
+| 9 | **Data and go-live** | Either a fresh seed or a one-off copy from PostgreSQL (decision below). Full test on staging with the mobile app and the admin dashboard. Switch production. Keep PostgreSQL read-only for a week as a rollback. | Mon afternoon |
+
+## Handoff: how to continue (read this first)
+
+For any agent picking this up, on any account. `AGENTS.md` rule 3 points here.
+
+1. **Read first:** `AGENTS.md` (rules 1–5), then this file top to bottom. `MIGRATION.md` and `AGENT-HANDOFF.md` are October background only; this plan wins where they disagree.
+2. **Start the services** (no installs on the host; Docker only):
+   - Start Docker Desktop if `docker info` fails. It was found stopped twice on 12–13 December, which stopped the containers mid-test.
+   - `docker start teen-postgres-local` (Postgres on `127.0.0.1:5433`; databases `teen`, `teentest`, `teenparity`).
+   - `docker compose -f deploy/docker-compose.firestore-emulator.yml up -d` (Firestore emulator on `127.0.0.1:8085`, loads `deploy/firebase/firestore.rules`). Wait for `Dev App Server is now running` in `docker logs teen-firestore-emulator`.
+3. **Checks to run, from `backend/`:**
+   - `npm run test:firestore`: the Firestore-only suite (emulator, demo project).
+   - `npm run test:parity`: Prisma vs Firestore. Rewrites `deploy/firebase/PARITY-REPORT.md` and `parity-report.json`. Those two files are the backlog for chunks 3–6.
+   - From the repo root: `./backend/node_modules/.bin/tsc -p backend/tsconfig.json --noEmit`.
+4. **Do not run the default backend suite (`npx vitest run`) while a parity run is going.** It resets `teentest`. Parity uses its own `teenparity` database for this reason. Another tool on this machine (the Codex app) was seen running that suite on 12 December.
+5. **Next chunk:** the first chunk in the table below not marked done in Progress. For each chunk:
+   - Fix the Firestore code until that chunk's rows in `PARITY-REPORT.md` are gone.
+   - Add the chunk's scenario names to `backend/tests/parity/strict.ts`.
+   - Run the three checks.
+   - Record the results under Progress.
+   - Commit only when the user asks.
+6. **Ways of working:**
+   - **Prisma is the reference.** Change a Firestore test only when it contradicts current Prisma behaviour, and say why in a comment.
+   - **Line endings:** several Firestore source files use CRLF line endings. Use an exact-match editor, not a script that assumes LF.
+   - **Uncommitted work:** both repos (root and `backend/`) also hold the user's own unfinished work, such as Turnstile replacing Cloudflare Access and the Chaperone/Pastor nominee migration. Leave it alone.
+
+## Progress
+
+- **Chunk 0, done 2026-12-12:** project rules updated (AGENTS.md rule 3, `.agents/rules/REMOVED_FEATURES.md`, `.cursor/rules/dev-guardrails.mdc`). London `europe-west2` chosen.
+- **Chunk 1, done 2026-12-12:** comparison harness running.
+  - **How to run:** `docker compose -f deploy/docker-compose.firestore-emulator.yml up -d`, then in `backend/`: `npm run test:parity` (Prisma vs Firestore) and `npm run test:firestore` (the older Firestore-only suite).
+  - **Prisma side:** uses its own local database, `teenparity`, created once in the `teen-postgres-local` container. That way a main-suite run on `teentest` at the same time can't reset it mid-comparison (this happened during the first run). It starts with `SEED_DEMO=0` and the seeded 7/3/3/1 points, so both sides begin from the same data.
+  - **Results:** `PARITY-REPORT.md` (summary) and `parity-report.json` (every difference). Add a scenario name to `backend/tests/parity/strict.ts` when its chunk is finished: from then on, any difference fails the run.
+  - **Backlog found:**
+
+    | Chunk | Missing routes | Signed-out status gaps | Signed-in parent GET gaps | Scenario steps differing |
+    |---|---|---|---|---|
+    | 3 | 8 | 8 | 4 | 11 of 34 |
+    | 4 | 7 | 7 | 11 | 5 of 12 |
+    | 5 | 3 | 26 | 5 | 1 of 6 |
+    | 6 | 6 | 73 | 0 | 17 of 35 |
+
+  - **Firestore extras to review:** 4 routes exist only on Firestore (`/auth/dashboard-session`, `/auth/dashboard-logout`, `/accounts/cancel-deletion`, `/matchings/versions/:id/claim-reward`). Remove them or keep them in chunk 2.
+  - **Old Firestore suite:** 40 of 105 tests pass. Most failures predate today: the tests sign in as `APP_MANAGER`, which is no longer a dashboard role on the Prisma side (only `SUPER_ADMIN`, `SUPER_EDITOR` and `EDITOR` are), they register without `acceptedTerms`, and they test the removed consent/jurisdiction features. Updating them is chunk 2.
+  - **Seed differences (decide in chunk 9):** the Firestore seed adds 3 draft legal pages and a staged matching game, and stages the crossword fixtures. The Prisma seed publishes its quest crosswords as live.
+- **Chunk 2, done 2026-12-13:**
+  - **Removed roles:** `CHAPERONE` and `PASTOR_NOMINEE` are gone from `admin-notifications.ts` (the `chaperones` audience too), `admin-stats.ts`, `admin-directory.ts`, `ministry.ts` and `safeguarding.ts`.
+  - **`APP_MANAGER` is obsolete on Prisma.** Operations admin is `SUPER_ADMIN` (dashboard level 3), and the dashboard roles are `SUPER_ADMIN`, `SUPER_EDITOR` and `EDITOR`. Changed:
+    - `safeguarding.ts`: level 3 checks;
+    - `admin-directory.ts`: staff lists;
+    - `admin-stats.ts`: `dashboardAdmins`;
+    - `admin.ts`: the last-admin guard only counts `SUPER_ADMIN`, the role enums drop `APP_MANAGER`, and the default staff role is `EDITOR` as in Prisma's `inviteStaff`;
+    - `deletion.ts`: last-admin and privileged sets;
+    - `seed.ts`: the bootstrap admin is `SUPER_ADMIN`.
+  - **Admin guards:** the guards in `server.ts`, `admin.ts`, `media.ts` and `deletion.ts` now answer **403** to anyone without a live dashboard role, signed in or not, as Prisma's `requireAdminLevel` does. They used to answer 401 when signed out, which caused 67 signed-out gaps.
+  - **Removed route:** the Firestore-only `POST /accounts/cancel-deletion`. Prisma only has `/accounts/restore-deletion`, and no app calls cancel.
+  - **Already in place:** terms at sign-up and `parentConsentAt` (commit 860a3f0, 8 December). Jurisdiction and consent packs were already gone from `src/firestore/`.
+  - **Comparison runner:** knows the Prisma routes the inventory can't read (`HELPER_ROUTES` in `tests/parity/parity.test.ts`: dashboard-session and dashboard-logout, plus puzzle and matching `claim-reward` and `grade-attempt`).
+  - **Emulator:** loads `firestore.rules`, so the "deny direct client access" test is meaningful.
+  - **Old Firestore tests brought up to current Prisma rules:**
+    - `SUPER_ADMIN` instead of `APP_MANAGER`;
+    - `acceptedTerms: true` on 18 sign-ups;
+    - the 3 consent-pack tests and the jurisdiction fields and assertions deleted;
+    - the nominee replaced by a second pastor;
+    - admin signed-out and disabled-account expectations changed from 401 to 403;
+    - `/accounts/restore-deletion` instead of cancel-deletion;
+    - teen-login notices expect 2 rows (fixed keys, as on Prisma).
+  - **Test status (2026-12-13):** `npm run test:firestore` passes 102 of 102 (was 40 of 105), and the backend typecheck is clean. `npm run test:parity` now reports:
+
+    | Chunk | Missing routes | Signed-out status gaps | Signed-in parent GET gaps | Scenario steps differing |
+    |---|---|---|---|---|
+    | 3 | 5 | 8 | 4 | 11 of 34 |
+    | 4 | 8 | 7 | 11 | 5 of 12 |
+    | 5 | 3 | 26 | 5 | 1 of 6 |
+    | 6 | 6 | 7 | 0 | 16 of 35 |
+
+    Chunk 6's signed-out gaps fell from 73 to 7. Chunk 4 gained a missing route because the runner now counts Prisma's puzzle and matching `grade-attempt` routes, which Firestore doesn't have yet.
+- **Chunk 3, done 2026-12-13** (accounts and families):
+  - **Sessions and sign-out:** new `src/firestore/auth-sessions.ts` mirrors Prisma's `lib/auth-sessions.ts`. Every token issued at sign-up, sign-in, teen sign-in, child PIN, parent switch, adult upgrade and dashboard sign-in now carries a `sid` for an `authSession` document. The server hook refuses revoked, expired or stale sessions, and the ministry and deletion modules honour that (`firestoreAuthRejected`). Tokens without a `sid` stay valid until they expire, as on Prisma. Explorer tokens now last 24 hours, as on Prisma.
+  - **New routes:** `POST /auth/logout` (revokes this session and removes its push registration), `GET /auth/turnstile`, `DELETE /families/guardians/:userId`, `POST /families/members/remove`, `POST /families/children/:childId/deletion` (delete or restore one parent-managed profile, 30 days recoverable).
+  - **Staff Turnstile check on `/auth/login`**, as on Prisma: required for dashboard sign-in; a staff email on another surface gets the wrong-password answer.
+  - **Adult's own explorer record:** new `src/firestore/adult-record.ts`. It is created the first time the adult's score is read (Prisma `scoreOwnerIds`), in their home family or a personal space, with a deterministic ID so racing requests cannot create two. Creating a family, being added as a guardian and being removed from a family move the record and its points (score total, family totals, then ledger rows in batches), as Prisma's `moveExplorer` does.
+  - **Devices:** an adult's device now belongs to their user id (`externalId`), as on Prisma, with `childId` still set, so push to their explorer record arrives (the outbox also looks up `childId`). Devices store `sessionId`; removing another device signs it out.
+  - **Shapes:** `/auth/me` leaves out unset `familyId`/`churchId`/`churchRole` and adds `canJoinGroup`; `/families/my` lists children in creation order with `selfOwned`, `isAdult`, `dependentDeletions`, guardians in creation order, and no `familyClassId` or `familyClass.groupKind`; add-child requires a PIN for under-15s and returns `authVersion`, `selfOwned`, `isPuzzleReviewer`; family items in `/memberships` have `memberCount` and `canLeave`; explorer membership items have no `memberCount`; `PUT /auth/me` returns `age` and `ageGroup`; the parent switch answers without `roles` or `independentLogin`.
+  - **Sign-in checked first:** `families/request-deletion`, `memberships/leave` and `memberships/delete` now answer 401 before validating the body; an explorer creating a family gets 403.
+  - **Harness fix:** the scenario's child PIN steps sent no parent token, so both sides answered 401 and the child steps never ran. They now send the parent's token. 26 new chunk 3 steps cover sign-out, Turnstile, guardian demotion, member removal and profile deletion/restore. The three chunk 3 scenarios are in `strict.ts`.
+  - **Old Firestore tests brought up to current Prisma rules:** a PIN for every under-15 explorer they create; the family class has `kind`, not `groupKind`; an upgraded adult's device belongs to their user id. Added a test for signing out one of two devices.
+  - **Test status (2026-12-13):** `npm run test:firestore` passes 103 of 103, the backend typecheck is clean, and `npm run test:parity` passes with chunk 3 strict:
+
+    | Chunk | Missing routes | Signed-out status gaps | Signed-in parent GET gaps | Scenario steps differing |
+    |---|---|---|---|---|
+    | 3 | 0 | 0 | 0 | 0 of 60 |
+    | 4 | 8 | 7 | 11 | 7 of 12 |
+    | 5 | 3 | 26 | 5 | 1 of 6 |
+    | 6 | 6 | 7 | 0 | 16 of 35 |
+
+    Chunk 4 went from 5 to 7 differing steps only because the child token now works, so those quest steps are compared for the first time.
+  - **Left for later chunks:** tokens issued by `ministry.ts` (church staff flows) still have no `sid`, so they can't be signed out one by one; Prisma's occasional pruning of old sessions belongs with the scheduled job (chunk 7); the new queries need only single-field indexes (`authSession`, `devicePushSubscription.sessionId`, `guardian.familyId`), to confirm in chunk 8.
+- **Chunk 4, done 2026-12-13** (quests, games and scoring):
+  - **One scoring path:** new `src/firestore/quest-progress.ts` mirrors Prisma's `lib/quest-progress.ts`, `lib/scoring.ts` and `lib/streak.ts`. Before, quiz and game points went to `scoreTotal` while video and declaration points went to `scoreSummary`, and the two paths stored the streak day in different formats. That meant quiz and game points never showed in `/engagement/family`, achievements or group standings. Now every award is one transaction: ledger row, chart buckets, `scoreSummary` and `scoreSummaryFamily`, and the streak. Streaks read as 0 after a missed day (`liveStreak`). Older string streak days still read correctly.
+  - **Shared week logic:** the quest and engagement routes now use the same current week, week progress, week completion and Word Declaration code. A week without quiz questions counts its quiz as done, as on Prisma. Finishing a week saves the milestone awards it reaches (`earnedAward`, 1/1/4 weeks by default: New Quester, Ardent Reader, Great Follower) and queues one push for the award just reached. Achievement reads save older awards silently (backfill).
+  - **New routes:** `POST /puzzles/versions/:id/grade-attempt` and `POST /matchings/versions/:id/grade-attempt` (grading as in `lib/game-attempt.ts`; points scale with correct answers; a passed game records the week's game step), and the Objective Quiz library: `GET/POST /teen-quest/admin/quizzes`, `GET/PUT /teen-quest/admin/quizzes/:id`, `GET /teen-quest/admin/quiz-quests`, `PUT /teen-quest/admin/quiz-quests/:id` (409 when the expected quiz changed; detaching turns off class activations). Saving a week with new questions files them in the library, as Prisma's `questQuizSource` does.
+  - **Prisma rules now followed:** weekly quiz points need the explorer's answers and scale with correct ones (`correct` in the reply); signed-out visitors get weeks without the answer key; `/engagement/complete` awards only real lesson videos and Word Declarations (404 otherwise) and takes the week from the server, not the client; activating a class quiz on a week without questions is 409; an adult's own explorer record is created on their first quest or reward request; the class leaderboard is 404 for an unknown or disabled class and uses the same standings as `/engagement/leaderboard` (first names outside a family, masked rows unranked and in name order).
+  - **Shapes:** `/teen-quest/current` has `quest.gameType`, `quest.matchingId` and `declarationLastAt`; `/weeks/:n` has `objectiveQuizId` (the week list does not); `/weeks/:n/progress` has `declarationLastAt`; achievements have `earnedAwards`, list explorers oldest first, and count an adult's own points in `familyPoints` when their record sits in a real family; `/engagement/family` lists children oldest first; the crossword publish reply has no `updatedAt`.
+  - **Harness:** the chunk 4 scenario now plays week 1 as the standalone teen (three videos, an unanswered and an answered quiz, a repeat, an out-of-order quiz, the Word Declaration, the game step, the Sunday hold, a week 2 video while waiting, New Quester), publishes, promotes and grades a crossword, and uses the quiz library. 45 new steps. Database IDs inside longer values (such as the ledger `refKey` `puzzle:<id>`) are now normalized like plain IDs. The early `GET /puzzles/live` step was dropped: it only measured the seed difference below. The chunk 4 scenario is in `strict.ts`.
+  - **Old Firestore tests brought up to current Prisma rules:** points are read from `scoreSummary`; teachers see first names on the leaderboard; the engagement test seeds a lesson week holding its video; the week-scoring test answers its quiz and now also checks New Quester, `earnedAwards` and the award push.
+  - **Test status (2026-12-13):** `npm run test:firestore` passes 103 of 103, the backend typecheck is clean, and `npm run test:parity` passes with chunks 3 and 4 strict:
+
+    | Chunk | Missing routes | Signed-out status gaps | Signed-in parent GET gaps | Scenario steps differing |
+    |---|---|---|---|---|
+    | 3 | 0 | 0 | 0 | 0 of 60 |
+    | 4 | 0 | 1 | 1 | 0 of 57 |
+    | 5 | 3 | 26 | 4 | 1 of 6 |
+    | 6 | 6 | 7 | 0 | 14 of 35 |
+
+    The chunk 4 sweep gaps are both the seed difference. Purge now also removes `scoreSummary`, `scoreSummaryFamily` and `earnedAward` documents.
+  - **Left for later chunks:**
+    - The two remaining chunk 4 gaps are the seed difference (chunk 9): `GET /puzzles/live` (Prisma 200, Firestore 404) and the length of `GET /puzzles`.
+    - Firestore still answers 400 when a client sends `points` (or `pointsOverride`, `activityType`, `refKey`) to the score routes; Prisma ignores those fields. The app never sends them. Decide in chunk 9 whether to keep this stricter check.
+    - `scoreSummaryFamily` keeps a deleted profile's points until purge, while Prisma's family total drops them at once. Belongs with deletion (chunk 7).
+    - New single-field queries to confirm in chunk 8: `earnedAward.childId`, `objectiveQuiz` (whole collection, up to 500), `classQuizActivation.questId` + `isActive`, `notificationOutbox.idempotencyKey` (tests only).
+- **Next: chunk 5** (churches, groups, invites and messages). Start from the chunk 5 rows in `PARITY-REPORT.md`.
+
+## Decisions needed
+
+1. **Data:** start production with a fresh seed (the October decision), or copy the users and progress now in PostgreSQL? Needed before chunk 9.
+2. **Firestore location: decided, London `europe-west2`** (chunk 0, 2026-12-12), next to the London Cloud Run API. Checked on 2026-12-12: the Cloud Firestore API is not yet enabled in `tbaapplication`, so no database exists there and the London `(default)` database will be the first one. Only the first database in a project gets the free daily allowance. Enabling the API and creating the database happen in chunk 8, not before.
+3. **Budget alert:** Firestore has no spending cap. Set a Google Cloud budget alert (for example at $10 a month) before go-live.
+
+## Honest timing
+
+Chunks 0–6 by Monday is tight but possible, because the routes already exist. Chunk 7 (deletion lifecycle) is the most work and protects children's data. Production should not switch until it passes. If Monday arrives with chunk 7 unfinished, Monday's result is staging running on Firestore, and go-live follows once chunk 7 is done.

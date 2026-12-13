@@ -1,5 +1,7 @@
 # Cloud Firestore target
 
+> **Current plan (2026-12-12):** Firestore is the production target again, with the Prisma API as the reference; see [REWRITE-PLAN.md](REWRITE-PLAN.md). The database will be `(default)` in **London `europe-west2`** in `tbaapplication` (the Firestore API is not yet enabled there). Tests use the Firestore emulator in Docker. Production stays on PostgreSQL until the plan's go-live chunk. Where the notes below say otherwise, the plan wins.
+
 Selected by the user on 20 October 2026. Compute remains Google Cloud Run functions; the database target is **Cloud Firestore Standard/native mode**, not Realtime Database or Firebase SQL Connect. Reusing existing Firebase client configuration does not migrate server data.
 
 ## Migration records
