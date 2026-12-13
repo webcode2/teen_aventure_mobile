@@ -1,202 +1,6 @@
 {
-  "generatedAt": "2026-12-13T14:51:39.164Z",
+  "generatedAt": "2026-12-13T15:37:03.507Z",
   "rows": [
-    {
-      "group": "Routes",
-      "chunk": 6,
-      "name": "missing on Firestore",
-      "request": "POST /admin/users/:userId/invitation",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "POST /admin/users/:userId/invitation"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 6,
-      "name": "missing on Firestore",
-      "request": "POST /admin/groups/:classId/lifecycle",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "POST /admin/groups/:classId/lifecycle"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 6,
-      "name": "missing on Firestore",
-      "request": "POST /admin/church-applications/:id/identity-doc/delete",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "POST /admin/church-applications/:id/identity-doc/delete"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 6,
-      "name": "missing on Firestore",
-      "request": "POST /admin/content/publish",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "POST /admin/content/publish"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 6,
-      "name": "missing on Firestore",
-      "request": "POST /contact",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": "POST /contact"
-        }
-      ]
-    },
-    {
-      "group": "Routes",
-      "chunk": 6,
-      "name": "extra on Firestore (not in Prisma)",
-      "request": "GET /*",
-      "prisma": 0,
-      "firestore": 0,
-      "diffs": [
-        {
-          "kind": "extra-key",
-          "path": "GET /*"
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 6,
-      "name": "POST /admin/users/:userId/invitation",
-      "request": "POST /api/admin/users/00000000-0000-4000-8000-000000000000/invitation",
-      "prisma": 403,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 6,
-      "name": "POST /admin/groups/:classId/lifecycle",
-      "request": "POST /api/admin/groups/00000000-0000-4000-8000-000000000000/lifecycle",
-      "prisma": 403,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 6,
-      "name": "POST /admin/church-applications/:id/reject",
-      "request": "POST /api/admin/church-applications/00000000-0000-4000-8000-000000000000/reject",
-      "prisma": 403,
-      "firestore": 400,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 400
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 6,
-      "name": "POST /admin/church-applications/:id/identity-doc/delete",
-      "request": "POST /api/admin/church-applications/00000000-0000-4000-8000-000000000000/identity-doc/delete",
-      "prisma": 403,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 6,
-      "name": "POST /admin/content/publish",
-      "request": "POST /api/admin/content/publish",
-      "prisma": 403,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 6,
-      "name": "POST /contact",
-      "request": "POST /api/contact",
-      "prisma": 400,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 400,
-          "firestore": 503
-        }
-      ]
-    },
-    {
-      "group": "Signed-out sweep",
-      "chunk": 6,
-      "name": "POST /media/read-url",
-      "request": "POST /api/media/read-url",
-      "prisma": 403,
-      "firestore": 401,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 403,
-          "firestore": 401
-        }
-      ]
-    },
     {
       "group": "Signed-out sweep",
       "chunk": 4,
@@ -220,28 +24,7 @@
       "request": "GET /api/health",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": ".version",
-          "prisma": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".timestamp",
-          "prisma": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".database",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".migrationComplete",
-          "firestore": "boolean"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Public content and health",
@@ -249,15 +32,8 @@
       "name": "API root",
       "request": "GET /api/",
       "prisma": 200,
-      "firestore": 503,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 200,
-          "firestore": 503
-        }
-      ]
+      "firestore": 200,
+      "diffs": []
     },
     {
       "group": "Public content and health",
@@ -266,13 +42,7 @@
       "request": "GET /api/content/mobile",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": ".hero.zackUrl",
-          "prisma": "string"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Public content and health",
@@ -1856,12 +1626,6 @@
         },
         {
           "kind": "value",
-          "path": ".queuedNotifications",
-          "prisma": 13,
-          "firestore": 7
-        },
-        {
-          "kind": "value",
           "path": ".users",
           "prisma": 9,
           "firestore": 10
@@ -1890,156 +1654,6 @@
           "path": "$",
           "prisma": 6,
           "firestore": 7
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].birthYear",
-          "firestore": "number"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].phone",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].termsAcceptedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].termsVersion",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].appLogin",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].isActive",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].mustChangePassword",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].archivedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].emailVerifiedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].birthYear",
-          "firestore": "number"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].phone",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].termsAcceptedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].termsVersion",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].appLogin",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].isActive",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].mustChangePassword",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].archivedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].emailVerifiedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].birthYear",
-          "firestore": "number"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].phone",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].termsAcceptedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].termsVersion",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].appLogin",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].isActive",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].mustChangePassword",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].archivedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].emailVerifiedAt",
-          "firestore": "null"
         }
       ]
     },
@@ -2056,111 +1670,6 @@
           "path": ".users",
           "prisma": 6,
           "firestore": 7
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[0].mustChangePassword",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[0].registeredWithArchivedEmail",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[0].archivedEmail",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[1].mustChangePassword",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[1].registeredWithArchivedEmail",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[1].archivedEmail",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[2].mustChangePassword",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[2].registeredWithArchivedEmail",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[2].archivedEmail",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[3].mustChangePassword",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[3].registeredWithArchivedEmail",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[3].archivedEmail",
-          "prisma": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].ownerUserId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].isPersonal",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].deletionStage",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].createdAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[3].familiesOwned[0].updatedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[4].mustChangePassword",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[4].registeredWithArchivedEmail",
-          "prisma": "boolean"
-        },
-        {
-          "kind": "missing-key",
-          "path": ".users[4].archivedEmail",
-          "prisma": "null"
         },
         {
           "kind": "extra-key",
@@ -2231,6 +1740,86 @@
           "kind": "extra-key",
           "path": ".users[4].churchRoles[0].grantedAt",
           "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.description",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.ownerUserId",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.churchId",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.isPersonal",
+          "firestore": "boolean"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.deletionStage",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.deletionAt",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.accountDeletionId",
+          "firestore": "null"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.familyClassId",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.createdAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.updatedAt",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.owner",
+          "firestore": "object"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].family.children",
+          "firestore": "array"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].id",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].familyId",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].userId",
+          "firestore": "string"
+        },
+        {
+          "kind": "extra-key",
+          "path": ".users[4].guardianships[0].createdAt",
+          "firestore": "string"
         }
       ]
     },
@@ -2241,171 +1830,7 @@
       "request": "GET /api/admin/groups",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "value",
-          "path": "[0].name",
-          "prisma": "Parity Youth",
-          "firestore": "Parity Household family"
-        },
-        {
-          "kind": "value",
-          "path": "[0].kind",
-          "prisma": "CHURCH",
-          "firestore": "FAMILY"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].disabledAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].deletionDeadline",
-          "prisma": "null"
-        },
-        {
-          "kind": "value",
-          "path": "[0].owner.name",
-          "prisma": "Ben Parity",
-          "firestore": "Ada Parity"
-        },
-        {
-          "kind": "value",
-          "path": "[0].owner.email",
-          "prisma": "adult2@parity.test",
-          "firestore": "adult1@parity.test"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.birthYear",
-          "firestore": "number"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.phone",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.termsAcceptedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.termsVersion",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.platformRole",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.appLogin",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.isActive",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.mustChangePassword",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.archivedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.emailVerifiedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.createdAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.bio",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.updatedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].owner.membershipRevision",
-          "firestore": "number"
-        },
-        {
-          "kind": "type",
-          "path": "[0].church",
-          "prisma": "object",
-          "firestore": "null"
-        },
-        {
-          "kind": "type",
-          "path": "[0].family",
-          "prisma": "null",
-          "firestore": "object"
-        },
-        {
-          "kind": "value",
-          "path": "[0].memberCount",
-          "prisma": 1,
-          "firestore": 6
-        },
-        {
-          "kind": "value",
-          "path": "[0].approvedCount",
-          "prisma": 1,
-          "firestore": 6
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].familyId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].churchId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].ownerUserId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].members",
-          "firestore": "array"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].rejectedCount",
-          "firestore": "number"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -2414,88 +1839,7 @@
       "request": "GET /api/admin/churches",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.birthYear",
-          "firestore": "number"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.phone",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.termsAcceptedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.termsVersion",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.platformRole",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.appLogin",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.mustChangePassword",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.archivedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.emailVerifiedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.createdAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.updatedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.membershipRevision",
-          "firestore": "number"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.role",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].pastor.grantedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].customNudgeCount",
-          "firestore": "number"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -2569,155 +1913,22 @@
       "firestore": 200,
       "diffs": [
         {
-          "kind": "length",
-          "path": "$",
-          "prisma": 13,
-          "firestore": 7
-        },
-        {
-          "kind": "value",
-          "path": "[0].channel",
-          "prisma": "EMAIL",
-          "firestore": "PUSH"
-        },
-        {
-          "kind": "value",
-          "path": "[0].to",
-          "prisma": "manager@parity.test",
-          "firestore": "<uuid>"
-        },
-        {
-          "kind": "value",
-          "path": "[0].subject",
-          "prisma": "Welcome to Teen Bible Adventures",
-          "firestore": "Family invite"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].sentAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[0].error",
-          "prisma": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].idempotencyKey",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].body",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[0].data",
-          "firestore": "object"
-        },
-        {
-          "kind": "value",
-          "path": "[1].to",
-          "prisma": "ops@parity.test",
-          "firestore": "adult2@parity.test"
-        },
-        {
-          "kind": "value",
-          "path": "[1].subject",
-          "prisma": "Welcome to Teen Bible Adventures",
-          "firestore": "You are invited to join Parity Household"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].sentAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[1].error",
-          "prisma": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].idempotencyKey",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[1].body",
-          "firestore": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[2].sentAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
+          "kind": "type",
           "path": "[2].error",
-          "prisma": "string"
+          "prisma": "string",
+          "firestore": "null"
         },
         {
-          "kind": "extra-key",
-          "path": "[2].idempotencyKey",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].body",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[2].data",
-          "firestore": "object"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[3].sentAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
+          "kind": "type",
           "path": "[3].error",
-          "prisma": "string"
+          "prisma": "string",
+          "firestore": "null"
         },
         {
-          "kind": "extra-key",
-          "path": "[3].idempotencyKey",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[3].body",
-          "firestore": "string"
-        },
-        {
-          "kind": "missing-key",
-          "path": "[4].sentAt",
-          "prisma": "null"
-        },
-        {
-          "kind": "missing-key",
+          "kind": "type",
           "path": "[4].error",
-          "prisma": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[4].idempotencyKey",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[4].body",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": "[4].data",
-          "firestore": "object"
+          "prisma": "string",
+          "firestore": "null"
         }
       ]
     },
@@ -2728,13 +1939,7 @@
       "request": "GET /api/admin/content/mobile",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "missing-key",
-          "path": ".hero.zackUrl",
-          "prisma": "string"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -2752,68 +1957,7 @@
       "request": "GET /api/admin/app-resource-health",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "type",
-          "path": "[0].path",
-          "prisma": "null",
-          "firestore": "string"
-        },
-        {
-          "kind": "value",
-          "path": "[0].status",
-          "prisma": "invalid",
-          "firestore": "unpublished"
-        },
-        {
-          "kind": "type",
-          "path": "[1].path",
-          "prisma": "null",
-          "firestore": "string"
-        },
-        {
-          "kind": "value",
-          "path": "[1].status",
-          "prisma": "invalid",
-          "firestore": "unpublished"
-        },
-        {
-          "kind": "type",
-          "path": "[2].path",
-          "prisma": "null",
-          "firestore": "string"
-        },
-        {
-          "kind": "value",
-          "path": "[2].status",
-          "prisma": "invalid",
-          "firestore": "unpublished"
-        },
-        {
-          "kind": "type",
-          "path": "[3].path",
-          "prisma": "null",
-          "firestore": "string"
-        },
-        {
-          "kind": "value",
-          "path": "[3].status",
-          "prisma": "invalid",
-          "firestore": "ok"
-        },
-        {
-          "kind": "type",
-          "path": "[4].path",
-          "prisma": "null",
-          "firestore": "string"
-        },
-        {
-          "kind": "value",
-          "path": "[4].status",
-          "prisma": "invalid",
-          "firestore": "ok"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",

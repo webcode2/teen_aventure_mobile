@@ -174,7 +174,34 @@ For any agent picking this up, on any account. `AGENTS.md` rule 3 points here.
     - `POST /families/children` with `kind: 'ADULT_CREATE'` (a family admin creates an adult's account and sends a set-up link) is not ported yet; Firestore answers 400. Belongs with accounts (finish before chunk 9).
     - Church applications and their approval are in this chunk's scope but only their sign-in checks are in a parity scenario so far. Approval runs from the admin dashboard, so its scenario goes with chunk 6's admin steps; the identity-document upload goes with chunk 6's identity documents.
     - New single-field queries to confirm in chunk 8: `joinInvite.email`, `nudgeTemplate.key`, `classGroup.ownerUserId`, `classAssignment.teacherUserId`, `child.email`, `churchRole.userId`.
-- **Next: chunk 6** (safeguarding, admin and media). Start from the chunk 6 rows in `PARITY-REPORT.md`.
+- **Chunk 6, done 2026-12-13** (safeguarding, admin and media):
+  - **Missing routes, now ported:**
+    - `POST /admin/users/:userId/invitation` (operators): a new 48-hour, one-use set-up link for a staff member who hasn't set a password; earlier links stop working. 404 for no such staff account; 409 if access is off or the password is already set.
+    - `POST /admin/groups/:classId/lifecycle`: disable, restore, schedule deletion (with the deletion notices), or purge. Purge needs `PURGE PERMANENTLY` and the operator's password. Family-linked groups are 409. A group changed since it was read is 409.
+    - `POST /admin/church-applications/:id/identity-doc/delete`: password-confirmed; deletes the applicant's private folder first, then the reference; 502 if storage doesn't confirm.
+    - `POST /admin/content/publish` and **public snapshots** (new `src/firestore/public-snapshot.ts`): with `PUBLISH_PUBLIC_SNAPSHOTS=true` (set in production), saving content or a page writes `published/site-content.json` to the public bucket, and public content and page reads come from that file, not the database. Otherwise publishing does nothing and returns `{ published: true }`, as on Prisma.
+    - `POST /contact`: the website form, queued to `SUPPORT_INBOX`; the hidden `website` field drops bot posts with the same 202; 3 a sender address an hour.
+  - **Route IP limits (new `src/firestore/rate-limit.ts`):** the 15 Prisma `ipRateLimit` routes (sign-up, sign-in, password reset, child PIN, applicant account, group join, contact, invite lookup and accept) have the same limits, before the route's other checks, in `_rateLimit` documents with an `expiresAt` for a TTL policy. `RATE_LIMITS=off` turns them off outside production.
+  - **Account emails (new `src/firestore/notify.ts`):** sign-up queues the welcome email; password reset and an adult's password change queue the password-changed email; an adult's email change notifies the old address. Each is queued in the same transaction as the change.
+  - **Shapes and checks:** health is `{ status, version, timestamp }`; `GET /api/` answers; unknown API paths are 404 `{ error: 'Not found' }` (was 503). App content uses Prisma's `mergeContent` (so `hero.zackUrl` is back) and `publicContent`. App resource health starts from the default links. Notification history is operators only and shows metadata only. Admin users, people, groups and churches lists have Prisma's fields; the people directory leaves out archived and deleting accounts. Approving or rejecting a church application checks the admin level first (403, was 400). Media read URLs are dashboard staff only (403, was 401).
+  - **Tests:** new `tests/firestore-site.test.ts` (health, contact, IP limits, publishing, staff invitation, group lifecycle, identity document). Three tests now expect 404 for unknown paths, and two older tests were changed to match Prisma: media read URLs are staff only, and the independent-login test counts only its own notices now that sign-up queues a welcome email. The parity runner now passes `ADMIN_PUBLIC_URL` to the Firestore side as production does, and no longer counts fastify-static's `GET /*` as an extra route.
+  - **Test status (2026-12-13):** `npm run test:firestore` passes 110 of 110, the backend typecheck is clean, and `npm run test:parity` passes:
+
+    | Chunk | Missing routes | Signed-out status gaps | Signed-in parent GET gaps | Scenario steps differing |
+    |---|---|---|---|---|
+    | 3 | 0 | 0 | 2 | 0 of 60 |
+    | 4 | 0 | 1 | 2 | 0 of 57 |
+    | 5 | 0 | 0 | 0 | 0 of 52 |
+    | 6 | 0 | 0 | 0 | 7 of 35 |
+
+  - **The 7 remaining chunk 6 steps are not port gaps,** so the chunk 6 scenarios are not in `strict.ts` yet:
+    - Seed differences (chunk 9): the Firestore seed creates its own admin (so `stats.users`, `stats.dashboardAdmins`, the users list and the people list each have one more), three legal pages (`admin/site-pages` 3 vs 0), and its own puzzles and matchings.
+    - Notification history `error`: Prisma tries to deliver as soon as it queues and records "not configured" on this machine; Firestore queues and leaves delivery to the outbox worker. Decide in chunk 8 whether Firestore should also deliver at once.
+  - **Left for later chunks:**
+    - Account-deletion and restore emails go with deletion (chunk 7).
+    - Firestore has no advisory lock around snapshot publishing; each publish reads one consistent snapshot, and the last write wins.
+    - New single-field queries to confirm in chunk 8: `classGroup` by `createdAt` (admin groups), `church` by `createdAt`, `sitePage.published`, `classQuizActivation.classId`, `joinInvite.classId`. Set a TTL policy on `_rateLimit.expiresAt`.
+- **Next: chunk 7** (deletion and the scheduled job).
 
 ## Decisions needed
 
