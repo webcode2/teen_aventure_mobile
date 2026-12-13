@@ -201,7 +201,41 @@ For any agent picking this up, on any account. `AGENTS.md` rule 3 points here.
     - Account-deletion and restore emails go with deletion (chunk 7).
     - Firestore has no advisory lock around snapshot publishing; each publish reads one consistent snapshot, and the last write wins.
     - New single-field queries to confirm in chunk 8: `classGroup` by `createdAt` (admin groups), `church` by `createdAt`, `sitePage.published`, `classQuizActivation.classId`, `joinInvite.classId`. Set a TTL policy on `_rateLimit.expiresAt`.
-- **Next: chunk 7** (deletion and the scheduled job).
+- **Chunk 7, done 2026-12-13** (deletion and the scheduled job):
+  - **Harness:** two new step kinds. `ageDays` moves both sides' deletion clocks back (account requests, family and group deletion dates, legacy family requests); `lifecycle` runs each side's scheduled job (Firestore: repeated with the clock stepped 61 seconds per pass, because a long purge resumes a minute later in production). New scenario 'Account deletion lifecycle' (55 steps): a parent deletes, restores and re-deletes a managed profile; a parent closes the whole account; a standalone teen closes, restores and re-closes from the website form; the operator queue, archive and purge checks; day 31 and day 91 runs of the scheduled job; an operator asking for an early purge; and a group removed 3 days after it is scheduled. It is in `strict.ts`.
+  - **Fixed in the Firestore port (the scenario went from 14 differing steps to 0):**
+    - The website form accepts "Delete my Account" (any case) as well as the older "REQUEST DELETION".
+    - The deletion-confirmation email is queued with the request, and the restored email with a restore.
+    - Archiving: refused (409) inside the first 30 days, and the scheduled job archives every request after day 30, as Prisma does. The first archive moves each account's email to `archivedEmail` (freeing the address), clears the password and the profiles' PINs and emails, and removes queued messages to those people, their invites and their reset and verification tokens. So sign-in, deletion status and restore answer 401 after day 30, as on Prisma.
+    - The operator queue lists only open, unarchived requests; the archive lists archived ones (purged included). Rows carry `archivedEmails`, and a managed profile's request is labelled "Dependent profile".
+    - **An operator purge now waits for day 90, as on Prisma** (409 "not eligible for permanent deletion yet"). Prisma dropped the early purge on 2026-12-06 (backend commit `c665033`, "keep deletion 30/90"). The chunk table's "immediate admin purge" is out of date. The admin password and `PURGE PERMANENTLY` are still required.
+  - **Test status (2026-12-13):** `npm run test:firestore` passes 110 of 110 (one deletion test now expects 409 for purging a restored request, as Prisma answers), the backend typecheck is clean, and `npm run test:parity` passes with chunk 7's scenario strict: chunk 7 has 0 differing of 55 steps; chunks 3–6 unchanged.
+  - **Second session, same day:**
+    - **Harness:** a `birthYear` step sets a profile's birth year on both sides, standing in for a birthday. New scenario 'Deletion holds, ministries and age bands' (41 steps): two profiles turn 15, one of them while in deletion; a profile with points is deleted and restored; an operator closes a ministry with its pastor-only account and group, and archives it before and after day 30; a reporter with an open safeguarding report closes their account, the purge is held until the pastor closes the report; an operator deletes a family from the dashboard. Both chunk 7 scenarios are in `strict.ts`.
+    - **Age bands:** the scheduled job now updates profiles in deletion too, as Prisma does. When a teen moves back to the child band, Firestore also turns off independent login. That only happens after a birth-year edit, and Prisma's edit route already does the same, so it is kept as a repair.
+    - **Safeguarding hold:** Firestore now holds a purge for any linked report that is not closed, is locked, or is still retained, as Prisma does. Before, it held only for a locked, open report or a retained one. The retry message matches Prisma's ("Safeguarding retention hold; rechecked daily.").
+    - **Family scores:** `/engagement/family` and `/engagement/family/jar` leave out profiles in deletion (total and recent entries), as Prisma does. The kept-up family total still holds their points until purge; the read subtracts them. The group jar keeps them on both sides. Streak rows now carry `id`.
+    - **New Firestore clean-up pass** (`runNativeCleanupPass`, in the scheduled job): deletion-password attempts older than a day, revoked or expired sessions older than 30 days with no push device (Prisma prunes these on 1% of sign-ins), and identity uploads no application uses after 7 days (Prisma's own `deleteStaleIdentityUploads`).
+    - **Private files:** both sides delete the same `identity-docs/<user>/` folders. Firestore still keeps a purge open until the files are gone (Prisma deletes the records first and retries the files), but a failing storage call now backs off as on Prisma: 2^attempts minutes, at most a day.
+    - **Lease:** a pass that overruns its 5-minute lease can overlap the next one. That is safe: each job step is a re-checked transaction, and a late release only removes its own lease (tested).
+    - `POST /admin/deletions` answers 200, as on Prisma.
+    - **One Prisma fix:** `/engagement/family` listed children in no fixed order, so a restored profile moved to the end. It now lists them oldest first, as Firestore does (`api` and `family-join` tests pass, 75 of 75).
+  - **Test status (2026-12-13):** `npm run test:firestore` passes 113 of 113 (3 new deletion tests: the clean-up pass, the lease, the file back-off), the backend typecheck is clean, and `npm run test:parity` passes with both chunk 7 scenarios strict:
+
+    | Chunk | Missing routes | Signed-out status gaps | Signed-in parent GET gaps | Scenario steps differing |
+    |---|---|---|---|---|
+    | 3 | 0 | 0 | 2 | 0 of 60 |
+    | 4 | 0 | 1 | 1 | 0 of 57 |
+    | 5 | 0 | 0 | 0 | 0 of 52 |
+    | 6 | 0 | 0 | 0 | 7 of 35 |
+    | 7 | 0 | 0 | 0 | 0 of 96 |
+
+  - **Left for later chunks:**
+    - The two chunk 3 sweep gaps are the same child-order problem in Prisma's `/auth/me` and `/families/my` (no `orderBy`). Their route files hold the user's uncommitted work, so they were not changed here. Fix before chunk 9.
+    - Legacy family-only requests (`deletionStage` with no request): Prisma adopts expired ones into the purge queue; Firestore has no equivalent. With a fresh seed (decision 1) there are none. Decide with decision 1.
+    - The stale-upload sweep reads every church application and lists the private bucket on each pass, as Prisma does. If that costs too much at go-live, run it daily (chunk 8 cost check).
+    - New single-field queries to confirm in chunk 8: `_deletionPasswordAttempt.windowStarted`, `authSession.createdAt`, `scoreLedger` by `familyId` + `createdAt` (paged), `safeguardingReport` by `reporterUserId`, `assignedToUserId`, `targetId`, `churchId` and `retentionDeletionId`. The age-band queries no longer filter on `accountDeletionId`, so their composite index changes (`ageBand` + `birthYear`).
+- **Next: chunk 8** (indexes, rules and deploy wiring).
 
 ## Decisions needed
 

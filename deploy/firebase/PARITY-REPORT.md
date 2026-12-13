@@ -1,15 +1,16 @@
 # Prisma vs Firestore parity report
 
-Generated 2026-12-13T15:37:03.508Z by `npm run test:parity` (backend). Prisma is the reference. Full detail: [parity-report.json](parity-report.json).
+Generated 2026-12-13T16:05:04.799Z by `npm run test:parity` (backend). Prisma is the reference. Full detail: [parity-report.json](parity-report.json).
 
 ## Summary by chunk
 
 | Chunk | Missing routes | Signed-out status gaps | Parent GET gaps | Scenario steps differing |
 |---|---|---|---|---|
 | 3 | 0 | 0 | 2 | 0 of 60 |
-| 4 | 0 | 1 | 2 | 0 of 57 |
+| 4 | 0 | 1 | 1 | 0 of 57 |
 | 5 | 0 | 0 | 0 | 0 of 52 |
 | 6 | 0 | 0 | 0 | 7 of 35 |
+| 7 | 0 | 0 | 0 | 0 of 96 |
 
 ## Signed-out sweep
 
@@ -68,13 +69,22 @@ Generated 2026-12-13T15:37:03.508Z by `npm run test:parity` (backend). Prisma is
 | 6 | puzzles | `GET /api/puzzles` | 200 | 200 | value at `.versions[1].status`: "LIVE" vs "STAGED"; type at `.versions[1].liveAt`: "string" vs "null"; value at `.versions[2].status`: "LIVE" vs "STAGED" (+3 more) |
 | 6 | matchings | `GET /api/matchings` | 200 | 200 | length at `.versions`: 0 vs 1 |
 
+## Account deletion lifecycle
+
+0 differing of 55 steps.
+
+
+## Deletion holds, ministries and age bands
+
+0 differing of 41 steps.
+
+
 ## Signed-in parent GET sweep
 
-4 differing.
+3 differing.
 
 | Chunk | Step | Request | Prisma | Firestore | First differences |
 |---|---|---|---|---|---|
-| 3 | GET /auth/me | `GET /auth/me` | 200 | 200 | value at `.children[2].name`: "Tom" vs "Ben Parity"; value at `.children[2].ageBand`: "CHILD" vs "TEEN"; value at `.children[2].birthYear`: 2016 vs 1991 (+21 more) |
-| 4 | GET /engagement/family | `GET /engagement/family` | 200 | 200 | value at `.children[3].name`: "Tom" vs "Ben Parity"; value at `.children[4].name`: "Tola Teen" vs "Tom"; value at `.children[4].askScore`: 25 vs 0 (+2 more) |
-| 3 | GET /families/my | `GET /families/my` | 200 | 200 | value at `.children[3].name`: "Tom" vs "Ben Parity"; value at `.children[3].ageBand`: "CHILD" vs "TEEN"; value at `.children[3].birthYear`: 2016 vs 1991 (+12 more) |
+| 3 | GET /auth/me | `GET /auth/me` | 200 | 200 | value at `.children[0].name`: "Grace" vs "Sam"; value at `.children[0].ageBand`: "TEEN" vs "CHILD"; value at `.children[0].birthYear`: 2010 vs 2016 (+22 more) |
+| 3 | GET /families/my | `GET /families/my` | 200 | 200 | value at `.children[1].name`: "Grace" vs "Sam"; value at `.children[1].ageBand`: "TEEN" vs "CHILD"; value at `.children[1].birthYear`: 2010 vs 2016 (+15 more) |
 | 4 | GET /puzzles | `GET /puzzles` | 200 | 200 | length at `.versions`: 4 vs 1 |

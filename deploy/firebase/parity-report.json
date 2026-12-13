@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:37:03.507Z",
+  "generatedAt": "2026-12-13T16:05:04.798Z",
   "rows": [
     {
       "group": "Signed-out sweep",
@@ -2101,6 +2101,870 @@
       "diffs": []
     },
     {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "register profile owner",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "owner creates family",
+      "request": "POST /api/families",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "owner adds profile to delete",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "owner adds profile to purge early",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "delete profile with wrong password",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "delete profile",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "delete profile again",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "restore profile",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "delete profile for the lifecycle",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "owner family after profile deletion",
+      "request": "GET /api/families/my",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "register account to close",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "closing owner creates family",
+      "request": "POST /api/families",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "closing owner adds child",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "close account without password",
+      "request": "POST /api/families/request-deletion",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "close account",
+      "request": "POST /api/families/request-deletion",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "closed account old token",
+      "request": "GET /api/auth/me",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "closed account login",
+      "request": "POST /api/auth/login",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "register teen to close",
+      "request": "POST /api/auth/teen-register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen deletion without the phrase",
+      "request": "POST /api/accounts/request-deletion",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen deletion with wrong password",
+      "request": "POST /api/accounts/request-deletion",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen deletion typed \"Delete my Account\"",
+      "request": "POST /api/accounts/request-deletion",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen deletion with the older phrase",
+      "request": "POST /api/accounts/request-deletion",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "pending teen login",
+      "request": "POST /api/auth/teen-login",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen deletion status",
+      "request": "POST /api/accounts/deletion-status",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen restores",
+      "request": "POST /api/accounts/restore-deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "restored teen login",
+      "request": "POST /api/auth/teen-login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen closes again",
+      "request": "POST /api/accounts/request-deletion",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "deletion queue",
+      "request": "GET /api/admin/account-deletions",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "archive inside 30 days",
+      "request": "POST /api/admin/account-deletions/:id/archive",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "purge without the phrase",
+      "request": "POST /api/admin/account-deletions/:id/purge",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "purge with wrong password",
+      "request": "POST /api/admin/account-deletions/:id/purge",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "parent cannot read the queue",
+      "request": "GET /api/admin/account-deletions",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen login after 30 days",
+      "request": "POST /api/auth/teen-login",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen deletion status after 30 days",
+      "request": "POST /api/accounts/deletion-status",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "teen restore after 30 days",
+      "request": "POST /api/accounts/restore-deletion",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "operator restore after 30 days",
+      "request": "POST /api/admin/account-deletions/:id/restore",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "owner restores profile after 30 days",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "deletion queue after 30 days",
+      "request": "GET /api/admin/account-deletions",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "deletion archive after 30 days",
+      "request": "GET /api/admin/account-deletions/archive",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "archive after 30 days",
+      "request": "POST /api/admin/account-deletions/:id/archive",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "purge before 90 days",
+      "request": "POST /api/admin/account-deletions/:id/purge",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "deletion queue after 90 days",
+      "request": "GET /api/admin/account-deletions",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "deletion archive after 90 days",
+      "request": "GET /api/admin/account-deletions/archive",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "purged account login",
+      "request": "POST /api/auth/login",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "purged teen login",
+      "request": "POST /api/auth/teen-login",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "purged email can register again",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "owner family after the profile purge",
+      "request": "GET /api/families/my",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "delete second profile",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "operator purges a new request",
+      "request": "POST /api/admin/account-deletions/:id/purge",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "owner family after the early purge request",
+      "request": "GET /api/families/my",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "pastor creates a group to remove",
+      "request": "POST /api/classes/church/:id",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "schedule group deletion",
+      "request": "POST /api/admin/groups/:id/lifecycle",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "group roll during its grace period",
+      "request": "GET /api/classes/:id/enrollments",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "removed group roll",
+      "request": "GET /api/classes/:id/enrollments",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Account deletion lifecycle",
+      "chunk": 7,
+      "name": "pastor lists groups after removal",
+      "request": "GET /api/churches/:id/classes",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "register band owner",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "band owner creates family",
+      "request": "POST /api/families",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "add profile turning 15",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "add profile turning 15 while deleted",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "delete the second profile",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "restore the second profile",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "family bands after birthdays",
+      "request": "GET /api/families/my",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "family scores before deleting a scorer",
+      "request": "GET /api/engagement/family",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "delete a profile with points",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "family scores without the deleted profile",
+      "request": "GET /api/engagement/family",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "family jar without the deleted profile",
+      "request": "GET /api/engagement/family/jar",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "restore the profile with points",
+      "request": "POST /api/families/children/:id/deletion",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "family scores after restoring",
+      "request": "GET /api/engagement/family",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "register ministry pastor",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "create church to close",
+      "request": "POST /api/churches",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "make ministry pastor",
+      "request": "POST /api/churches/:id/roles",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "ministry pastor login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "ministry pastor creates group",
+      "request": "POST /api/classes/church/:id",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "close ministry with wrong password",
+      "request": "POST /api/admin/churches/:id/delete",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "close ministry",
+      "request": "POST /api/admin/churches/:id/delete",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "close ministry again",
+      "request": "POST /api/admin/churches/:id/delete",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "closed ministry pastor login",
+      "request": "POST /api/auth/login",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "archive ministry inside 30 days",
+      "request": "POST /api/admin/churches/:id/archive",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "register reporter",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "reporter files a report",
+      "request": "POST /api/safeguarding/reports",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "reporter closes account",
+      "request": "POST /api/accounts/request-deletion",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "operator deletes a family",
+      "request": "POST /api/admin/deletions",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "operator deletes a missing family",
+      "request": "POST /api/admin/deletions",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "legacy family requests",
+      "request": "GET /api/admin/deletions",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "deletion queue with ministry and hold",
+      "request": "GET /api/admin/account-deletions",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "archive ministry after 30 days",
+      "request": "POST /api/admin/churches/:id/archive",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "ministry archive",
+      "request": "GET /api/admin/account-deletions/archive?scope=MINISTRY",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "archive with a held request",
+      "request": "GET /api/admin/account-deletions/archive",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "operator purge while the report is open",
+      "request": "POST /api/admin/account-deletions/:id/purge",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "pastor closes the report",
+      "request": "PATCH /api/safeguarding/reports/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "operator purge after the report closes",
+      "request": "POST /api/admin/account-deletions/:id/purge",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "archive after the held purge",
+      "request": "GET /api/admin/account-deletions/archive",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "purged reporter login",
+      "request": "POST /api/auth/login",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "purged ministry pastor login",
+      "request": "POST /api/auth/login",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "purged ministry",
+      "request": "GET /api/churches/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Deletion holds, ministries and age bands",
+      "chunk": 7,
+      "name": "reports after the purge",
+      "request": "GET /api/safeguarding/church/:id/reports",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
       "group": "Signed-in parent GET sweep",
       "chunk": 3,
       "name": "GET /auth/me",
@@ -2110,33 +2974,99 @@
       "diffs": [
         {
           "kind": "value",
-          "path": ".children[2].name",
-          "prisma": "Tom",
-          "firestore": "Ben Parity"
+          "path": ".children[0].name",
+          "prisma": "Grace",
+          "firestore": "Sam"
         },
         {
           "kind": "value",
-          "path": ".children[2].ageBand",
+          "path": ".children[0].ageBand",
+          "prisma": "TEEN",
+          "firestore": "CHILD"
+        },
+        {
+          "kind": "value",
+          "path": ".children[0].birthYear",
+          "prisma": 2010,
+          "firestore": 2016
+        },
+        {
+          "kind": "value",
+          "path": ".children[0].age",
+          "prisma": 16,
+          "firestore": 10
+        },
+        {
+          "kind": "value",
+          "path": ".children[0].ageGroup",
+          "prisma": "TEEN",
+          "firestore": "UNDER_AGE"
+        },
+        {
+          "kind": "value",
+          "path": ".children[1].name",
+          "prisma": "Tom",
+          "firestore": "Grace"
+        },
+        {
+          "kind": "value",
+          "path": ".children[1].ageBand",
           "prisma": "CHILD",
           "firestore": "TEEN"
         },
         {
           "kind": "value",
-          "path": ".children[2].birthYear",
+          "path": ".children[1].birthYear",
           "prisma": 2016,
+          "firestore": 2010
+        },
+        {
+          "kind": "value",
+          "path": ".children[1].age",
+          "prisma": 10,
+          "firestore": 16
+        },
+        {
+          "kind": "value",
+          "path": ".children[1].ageGroup",
+          "prisma": "UNDER_AGE",
+          "firestore": "TEEN"
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].name",
+          "prisma": "Tola Teen",
+          "firestore": "Ben Parity"
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].birthYear",
+          "prisma": 2010,
           "firestore": 1991
         },
         {
           "kind": "value",
           "path": ".children[2].age",
-          "prisma": 10,
+          "prisma": 16,
           "firestore": 35
         },
         {
           "kind": "value",
           "path": ".children[2].ageGroup",
-          "prisma": "UNDER_AGE",
+          "prisma": "TEEN",
           "firestore": "ADULT"
+        },
+        {
+          "kind": "type",
+          "path": ".children[2].email",
+          "prisma": "string",
+          "firestore": "null"
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].independentLogin",
+          "prisma": true,
+          "firestore": false
         },
         {
           "kind": "value",
@@ -2146,20 +3076,8 @@
         },
         {
           "kind": "value",
-          "path": ".children[2].canSwitchProfile",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].canJoinGroup",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "value",
           "path": ".children[3].name",
-          "prisma": "Tola Teen",
+          "prisma": "Ben Parity",
           "firestore": "Tom"
         },
         {
@@ -2171,30 +3089,24 @@
         {
           "kind": "value",
           "path": ".children[3].birthYear",
-          "prisma": 2010,
+          "prisma": 1991,
           "firestore": 2016
         },
         {
           "kind": "value",
           "path": ".children[3].age",
-          "prisma": 16,
+          "prisma": 35,
           "firestore": 10
         },
         {
           "kind": "value",
           "path": ".children[3].ageGroup",
-          "prisma": "TEEN",
+          "prisma": "ADULT",
           "firestore": "UNDER_AGE"
         },
         {
-          "kind": "type",
-          "path": ".children[3].email",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
           "kind": "value",
-          "path": ".children[3].independentLogin",
+          "path": ".children[3].loginDeactivated",
           "prisma": true,
           "firestore": false
         },
@@ -2209,87 +3121,6 @@
           "path": ".children[3].canJoinGroup",
           "prisma": false,
           "firestore": true
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].name",
-          "prisma": "Ben Parity",
-          "firestore": "Tola Teen"
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].birthYear",
-          "prisma": 1991,
-          "firestore": 2010
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].age",
-          "prisma": 35,
-          "firestore": 16
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].ageGroup",
-          "prisma": "ADULT",
-          "firestore": "TEEN"
-        },
-        {
-          "kind": "type",
-          "path": ".children[4].email",
-          "prisma": "null",
-          "firestore": "string"
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].independentLogin",
-          "prisma": false,
-          "firestore": true
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].loginDeactivated",
-          "prisma": true,
-          "firestore": false
-        }
-      ]
-    },
-    {
-      "group": "Signed-in parent GET sweep",
-      "chunk": 4,
-      "name": "GET /engagement/family",
-      "request": "GET /engagement/family",
-      "prisma": 200,
-      "firestore": 200,
-      "diffs": [
-        {
-          "kind": "value",
-          "path": ".children[3].name",
-          "prisma": "Tom",
-          "firestore": "Ben Parity"
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].name",
-          "prisma": "Tola Teen",
-          "firestore": "Tom"
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].askScore",
-          "prisma": 25,
-          "firestore": 0
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].streak",
-          "prisma": 1,
-          "firestore": 0
-        },
-        {
-          "kind": "missing-key",
-          "path": ".streaks[0].id",
-          "prisma": "string"
         }
       ]
     },
@@ -2303,33 +3134,63 @@
       "diffs": [
         {
           "kind": "value",
-          "path": ".children[3].name",
-          "prisma": "Tom",
-          "firestore": "Ben Parity"
+          "path": ".children[1].name",
+          "prisma": "Grace",
+          "firestore": "Sam"
         },
         {
           "kind": "value",
-          "path": ".children[3].ageBand",
+          "path": ".children[1].ageBand",
+          "prisma": "TEEN",
+          "firestore": "CHILD"
+        },
+        {
+          "kind": "value",
+          "path": ".children[1].birthYear",
+          "prisma": 2010,
+          "firestore": 2016
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].name",
+          "prisma": "Tom",
+          "firestore": "Grace"
+        },
+        {
+          "kind": "value",
+          "path": ".children[2].ageBand",
           "prisma": "CHILD",
           "firestore": "TEEN"
         },
         {
           "kind": "value",
-          "path": ".children[3].birthYear",
+          "path": ".children[2].birthYear",
           "prisma": 2016,
-          "firestore": 1991
-        },
-        {
-          "kind": "type",
-          "path": ".children[3].transitionedToUserId",
-          "prisma": "null",
-          "firestore": "string"
+          "firestore": 2010
         },
         {
           "kind": "value",
-          "path": ".children[3].selfOwned",
-          "prisma": false,
-          "firestore": true
+          "path": ".children[3].name",
+          "prisma": "Tola Teen",
+          "firestore": "Ben Parity"
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].birthYear",
+          "prisma": 2010,
+          "firestore": 1991
+        },
+        {
+          "kind": "value",
+          "path": ".children[3].independentLogin",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "type",
+          "path": ".children[3].email",
+          "prisma": "string",
+          "firestore": "null"
         },
         {
           "kind": "value",
@@ -2339,14 +3200,8 @@
         },
         {
           "kind": "value",
-          "path": ".children[3].canManageLogin",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "value",
           "path": ".children[4].name",
-          "prisma": "Tola Teen",
+          "prisma": "Ben Parity",
           "firestore": "Tom"
         },
         {
@@ -2358,20 +3213,8 @@
         {
           "kind": "value",
           "path": ".children[4].birthYear",
-          "prisma": 2010,
+          "prisma": 1991,
           "firestore": 2016
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].independentLogin",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "type",
-          "path": ".children[4].email",
-          "prisma": "string",
-          "firestore": "null"
         },
         {
           "kind": "type",
@@ -2382,6 +3225,12 @@
         {
           "kind": "value",
           "path": ".children[4].selfOwned",
+          "prisma": true,
+          "firestore": false
+        },
+        {
+          "kind": "value",
+          "path": ".children[4].isAdult",
           "prisma": true,
           "firestore": false
         },
