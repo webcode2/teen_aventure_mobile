@@ -1,22 +1,6 @@
 {
-  "generatedAt": "2026-12-13T16:05:04.798Z",
+  "generatedAt": "2026-12-13T19:51:46.653Z",
   "rows": [
-    {
-      "group": "Signed-out sweep",
-      "chunk": 4,
-      "name": "GET /puzzles/live",
-      "request": "GET /api/puzzles/live",
-      "prisma": 200,
-      "firestore": 404,
-      "diffs": [
-        {
-          "kind": "status",
-          "path": "$",
-          "prisma": 200,
-          "firestore": 404
-        }
-      ]
-    },
     {
       "group": "Public content and health",
       "chunk": 6,
@@ -1617,20 +1601,7 @@
       "request": "GET /api/admin/stats",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "value",
-          "path": ".dashboardAdmins",
-          "prisma": 3,
-          "firestore": 4
-        },
-        {
-          "kind": "value",
-          "path": ".users",
-          "prisma": 9,
-          "firestore": 10
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -1648,14 +1619,7 @@
       "request": "GET /api/admin/users",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "length",
-          "path": "$",
-          "prisma": 6,
-          "firestore": 7
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -1664,164 +1628,7 @@
       "request": "GET /api/admin/people",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "length",
-          "path": ".users",
-          "prisma": 6,
-          "firestore": 7
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.joinCode",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.description",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.disabledAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.deletedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.archivedAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.auditPastorName",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.auditPastorEmail",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.createdAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].church.customNudgeCount",
-          "firestore": "number"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].id",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].churchId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].userId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].churchRoles[0].grantedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.description",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.ownerUserId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.churchId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.isPersonal",
-          "firestore": "boolean"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.deletionStage",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.deletionAt",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.accountDeletionId",
-          "firestore": "null"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.familyClassId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.createdAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.updatedAt",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.owner",
-          "firestore": "object"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].family.children",
-          "firestore": "array"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].id",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].familyId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].userId",
-          "firestore": "string"
-        },
-        {
-          "kind": "extra-key",
-          "path": ".users[4].guardianships[0].createdAt",
-          "firestore": "string"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -1911,26 +1718,7 @@
       "request": "GET /api/admin/notifications",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "type",
-          "path": "[2].error",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
-          "kind": "type",
-          "path": "[3].error",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
-          "kind": "type",
-          "path": "[4].error",
-          "prisma": "string",
-          "firestore": "null"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -1966,14 +1754,7 @@
       "request": "GET /api/admin/site-pages",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "length",
-          "path": "$",
-          "prisma": 0,
-          "firestore": 3
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -2009,44 +1790,7 @@
       "request": "GET /api/puzzles",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "value",
-          "path": ".versions[1].status",
-          "prisma": "LIVE",
-          "firestore": "STAGED"
-        },
-        {
-          "kind": "type",
-          "path": ".versions[1].liveAt",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
-          "kind": "value",
-          "path": ".versions[2].status",
-          "prisma": "LIVE",
-          "firestore": "STAGED"
-        },
-        {
-          "kind": "type",
-          "path": ".versions[2].liveAt",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
-          "kind": "value",
-          "path": ".versions[3].status",
-          "prisma": "LIVE",
-          "firestore": "STAGED"
-        },
-        {
-          "kind": "type",
-          "path": ".versions[3].liveAt",
-          "prisma": "string",
-          "firestore": "null"
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -2055,14 +1799,7 @@
       "request": "GET /api/matchings",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "length",
-          "path": ".versions",
-          "prisma": 0,
-          "firestore": 1
-        }
-      ]
+      "diffs": []
     },
     {
       "group": "Admin dashboard reads",
@@ -2965,298 +2702,2434 @@
       "diffs": []
     },
     {
-      "group": "Signed-in parent GET sweep",
-      "chunk": 3,
-      "name": "GET /auth/me",
-      "request": "GET /auth/me",
-      "prisma": 200,
-      "firestore": 200,
-      "diffs": [
-        {
-          "kind": "value",
-          "path": ".children[0].name",
-          "prisma": "Grace",
-          "firestore": "Sam"
-        },
-        {
-          "kind": "value",
-          "path": ".children[0].ageBand",
-          "prisma": "TEEN",
-          "firestore": "CHILD"
-        },
-        {
-          "kind": "value",
-          "path": ".children[0].birthYear",
-          "prisma": 2010,
-          "firestore": 2016
-        },
-        {
-          "kind": "value",
-          "path": ".children[0].age",
-          "prisma": 16,
-          "firestore": 10
-        },
-        {
-          "kind": "value",
-          "path": ".children[0].ageGroup",
-          "prisma": "TEEN",
-          "firestore": "UNDER_AGE"
-        },
-        {
-          "kind": "value",
-          "path": ".children[1].name",
-          "prisma": "Tom",
-          "firestore": "Grace"
-        },
-        {
-          "kind": "value",
-          "path": ".children[1].ageBand",
-          "prisma": "CHILD",
-          "firestore": "TEEN"
-        },
-        {
-          "kind": "value",
-          "path": ".children[1].birthYear",
-          "prisma": 2016,
-          "firestore": 2010
-        },
-        {
-          "kind": "value",
-          "path": ".children[1].age",
-          "prisma": 10,
-          "firestore": 16
-        },
-        {
-          "kind": "value",
-          "path": ".children[1].ageGroup",
-          "prisma": "UNDER_AGE",
-          "firestore": "TEEN"
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].name",
-          "prisma": "Tola Teen",
-          "firestore": "Ben Parity"
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].birthYear",
-          "prisma": 2010,
-          "firestore": 1991
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].age",
-          "prisma": 16,
-          "firestore": 35
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].ageGroup",
-          "prisma": "TEEN",
-          "firestore": "ADULT"
-        },
-        {
-          "kind": "type",
-          "path": ".children[2].email",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].independentLogin",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].loginDeactivated",
-          "prisma": false,
-          "firestore": true
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].name",
-          "prisma": "Ben Parity",
-          "firestore": "Tom"
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].ageBand",
-          "prisma": "TEEN",
-          "firestore": "CHILD"
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].birthYear",
-          "prisma": 1991,
-          "firestore": 2016
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].age",
-          "prisma": 35,
-          "firestore": 10
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].ageGroup",
-          "prisma": "ADULT",
-          "firestore": "UNDER_AGE"
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].loginDeactivated",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].canSwitchProfile",
-          "prisma": false,
-          "firestore": true
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].canJoinGroup",
-          "prisma": false,
-          "firestore": true
-        }
-      ]
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "register Cov Admin",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
     },
     {
-      "group": "Signed-in parent GET sweep",
-      "chunk": 3,
-      "name": "GET /families/my",
-      "request": "GET /families/my",
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "Cov Admin login",
+      "request": "POST /api/auth/login",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "value",
-          "path": ".children[1].name",
-          "prisma": "Grace",
-          "firestore": "Sam"
-        },
-        {
-          "kind": "value",
-          "path": ".children[1].ageBand",
-          "prisma": "TEEN",
-          "firestore": "CHILD"
-        },
-        {
-          "kind": "value",
-          "path": ".children[1].birthYear",
-          "prisma": 2010,
-          "firestore": 2016
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].name",
-          "prisma": "Tom",
-          "firestore": "Grace"
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].ageBand",
-          "prisma": "CHILD",
-          "firestore": "TEEN"
-        },
-        {
-          "kind": "value",
-          "path": ".children[2].birthYear",
-          "prisma": 2016,
-          "firestore": 2010
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].name",
-          "prisma": "Tola Teen",
-          "firestore": "Ben Parity"
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].birthYear",
-          "prisma": 2010,
-          "firestore": 1991
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].independentLogin",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "type",
-          "path": ".children[3].email",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
-          "kind": "value",
-          "path": ".children[3].isAdult",
-          "prisma": false,
-          "firestore": true
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].name",
-          "prisma": "Ben Parity",
-          "firestore": "Tom"
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].ageBand",
-          "prisma": "TEEN",
-          "firestore": "CHILD"
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].birthYear",
-          "prisma": 1991,
-          "firestore": 2016
-        },
-        {
-          "kind": "type",
-          "path": ".children[4].transitionedToUserId",
-          "prisma": "string",
-          "firestore": "null"
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].selfOwned",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].isAdult",
-          "prisma": true,
-          "firestore": false
-        },
-        {
-          "kind": "value",
-          "path": ".children[4].canManageLogin",
-          "prisma": false,
-          "firestore": true
-        }
-      ]
+      "diffs": []
     },
     {
-      "group": "Signed-in parent GET sweep",
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "coverage admin login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "invite staff",
+      "request": "POST /api/admin/users",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "create app user",
+      "request": "POST /api/admin/users",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "create app user without a password",
+      "request": "POST /api/admin/users",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "person: staff",
+      "request": "GET /api/admin/people/users/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "person: app user",
+      "request": "GET /api/admin/people/users/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "rename app user",
+      "request": "PATCH /api/admin/users/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "resend staff invitation",
+      "request": "POST /api/admin/users/:id/invitation",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "remove an unknown push subscription",
+      "request": "DELETE /api/admin/users/:id/push-subscriptions/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "delete staff invite",
+      "request": "DELETE /api/admin/users/:id",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "users after changes",
+      "request": "GET /api/admin/users",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "register Fay Parent",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "Fay Parent login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "Fay creates a family",
+      "request": "POST /api/families",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "Fay login (family token)",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "Fay adds a child",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "person: family",
+      "request": "GET /api/admin/people/families/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "person: child",
+      "request": "GET /api/admin/people/children/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "create church with a new pastor",
+      "request": "POST /api/admin/churches",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "create church with no pastor",
+      "request": "POST /api/admin/churches",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "church detail",
+      "request": "GET /api/admin/churches/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "edit church",
+      "request": "PATCH /api/admin/churches/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "disable church",
+      "request": "POST /api/admin/churches/:id/disable",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "disabled church detail",
+      "request": "GET /api/admin/churches/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "enable church",
+      "request": "POST /api/admin/churches/:id/enable",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "new join code (admin)",
+      "request": "POST /api/admin/churches/:id/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "church nudge templates (admin)",
+      "request": "GET /api/admin/churches/:id/nudge-templates",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "pastor login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "pastor creates a group",
+      "request": "POST /api/classes/church/:id",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "group detail (admin)",
+      "request": "GET /api/admin/groups/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "edit group (admin)",
+      "request": "PATCH /api/admin/groups/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "remove an unknown enrolment (admin)",
+      "request": "DELETE /api/admin/groups/:id/enrollments/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "parent files a report",
+      "request": "POST /api/safeguarding/reports",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "parent reads own reports",
+      "request": "GET /api/safeguarding/reports/my",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "report detail (admin)",
+      "request": "GET /api/admin/reports/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "admin moves report under review",
+      "request": "PATCH /api/admin/reports/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "pastor reads report",
+      "request": "GET /api/safeguarding/reports/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "pastor adds a note",
+      "request": "POST /api/safeguarding/reports/:id/events",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: users, churches, groups and reports",
+      "chunk": 8,
+      "name": "report after note",
+      "request": "GET /api/safeguarding/reports/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "create page",
+      "request": "POST /api/admin/site-pages",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "page detail",
+      "request": "GET /api/admin/site-pages/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "publish page",
+      "request": "PUT /api/admin/site-pages/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "published page (public)",
+      "request": "GET /api/site-pages/coverage-page",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "page usage",
+      "request": "GET /api/admin/site-pages/:id/usage",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "delete page",
+      "request": "DELETE /api/admin/site-pages/:id",
+      "prisma": 204,
+      "firestore": 204,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "pages after delete",
+      "request": "GET /api/admin/site-pages",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "save mobile content",
+      "request": "PUT /api/admin/content/mobile",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "mobile content after save",
+      "request": "GET /api/admin/content/mobile",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "publish content",
+      "request": "POST /api/admin/content/publish",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "create global template",
+      "request": "POST /api/admin/nudge-templates",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "edit global template",
+      "request": "PUT /api/admin/nudge-templates/:id",
+      "prisma": 410,
+      "firestore": 410,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "pastor proposes a template",
+      "request": "POST /api/churches/:id/nudge-templates",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "pastor edits the proposal",
+      "request": "PUT /api/churches/:id/nudge-templates/:id",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "approve proposal",
+      "request": "POST /api/admin/nudge-templates/:id/approve",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "revoke proposal",
+      "request": "POST /api/admin/nudge-templates/:id/revoke",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "pastor proposes another",
+      "request": "POST /api/churches/:id/nudge-templates",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "reject proposal",
+      "request": "POST /api/admin/nudge-templates/:id/reject",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "delete global template",
+      "request": "DELETE /api/admin/nudge-templates/:id",
+      "prisma": 410,
+      "firestore": 410,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "templates after changes",
+      "request": "GET /api/admin/nudge-templates",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "read awards",
+      "request": "GET /api/admin/quest-awards",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "save scoring rules",
+      "request": "PUT /api/admin/scoring-rules",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "save quest awards unchanged",
+      "request": "PUT /api/admin/quest-awards",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "email to an account id",
+      "request": "POST /api/admin/notifications",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "push to pastors is refused",
+      "request": "POST /api/admin/notifications",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "email one user",
+      "request": "POST /api/admin/notifications",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "push one user by id",
+      "request": "POST /api/admin/notifications",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "push to parents",
+      "request": "POST /api/admin/notifications",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "repeat the same request",
+      "request": "POST /api/admin/notifications",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "same key, different message",
+      "request": "POST /api/admin/notifications",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "email to teachers",
+      "request": "POST /api/admin/notifications",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Admin writes: content, pages, templates and settings",
+      "chunk": 8,
+      "name": "notifications after sending",
+      "request": "GET /api/admin/notifications",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "account with a short password",
+      "request": "POST /api/church-applications/account",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Abe Applicant creates a ministry account",
+      "request": "POST /api/church-applications/account",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Abe Applicant verifies the email",
+      "request": "POST /api/church-applications/verify-email",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Abe Applicant signs in",
+      "request": "POST /api/church-applications/session",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "resend verification (already verified)",
+      "request": "POST /api/church-applications/resend-verification",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "application (none yet)",
+      "request": "GET /api/church-applications/mine",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "update applicant profile",
+      "request": "PATCH /api/church-applications/mine",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "identity upload storage",
+      "request": "GET /api/church-applications/identity-doc/storage",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "presign identity upload",
+      "request": "POST /api/church-applications/identity-doc/presign",
+      "prisma": 503,
+      "firestore": 503,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "complete identity upload with a foreign URL",
+      "request": "POST /api/church-applications/identity-doc/complete",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "upload identity document",
+      "request": "POST /api/church-applications/identity-doc",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "submit application",
+      "request": "POST /api/church-applications",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "application after submit",
+      "request": "GET /api/church-applications/mine",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "enter before approval",
+      "request": "POST /api/church-applications/enter",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "application detail (admin)",
+      "request": "GET /api/admin/church-applications/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "mark application seen",
+      "request": "POST /api/admin/church-applications/:id/seen",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "identity document link",
+      "request": "POST /api/admin/church-applications/:id/identity-doc-url",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "identity document",
+      "request": "GET /api/admin/church-applications/:id/identity-doc",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "approve application",
+      "request": "POST /api/admin/church-applications/:id/approve",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "enter the approved ministry",
+      "request": "POST /api/church-applications/enter",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "ministry after approval",
+      "request": "GET /api/churches/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "delete identity document after approval",
+      "request": "POST /api/admin/church-applications/:id/identity-doc/delete",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Bea Applicant creates a ministry account",
+      "request": "POST /api/church-applications/account",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Bea Applicant verifies the email",
+      "request": "POST /api/church-applications/verify-email",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Bea Applicant signs in",
+      "request": "POST /api/church-applications/session",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Bea uploads identity",
+      "request": "POST /api/church-applications/identity-doc",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "Bea submits",
+      "request": "POST /api/church-applications",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "reject without a reason",
+      "request": "POST /api/admin/church-applications/:id/reject",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "reject application",
+      "request": "POST /api/admin/church-applications/:id/reject",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "rejected application (applicant)",
+      "request": "GET /api/church-applications/mine",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "archive application",
+      "request": "POST /api/admin/church-applications/:id/archive",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Ministry applications",
+      "chunk": 8,
+      "name": "applications after review",
+      "request": "GET /api/admin/church-applications",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor adds a teacher",
+      "request": "POST /api/churches/:id/teachers",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "teacher login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor sets teacher roles",
+      "request": "PUT /api/churches/:id/people/:id/roles",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor renames teacher",
+      "request": "PATCH /api/churches/:id/people/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor removes one role",
+      "request": "DELETE /api/churches/:id/roles/:id/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "church people after changes",
+      "request": "GET /api/churches/:id/people",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "church families",
+      "request": "GET /api/churches/:id/families",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor new join code",
+      "request": "POST /api/churches/:id/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor assigns teacher to group",
+      "request": "POST /api/classes/:id/teachers",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor edits group",
+      "request": "PATCH /api/classes/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "Fay joins the group with its code",
+      "request": "POST /api/classes/join",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "teacher reads the roll",
+      "request": "GET /api/classes/:id/enrollments",
+      "prisma": 428,
+      "firestore": 428,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "group broadcast (retired)",
+      "request": "POST /api/classes/:id/messages",
+      "prisma": 428,
+      "firestore": 428,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "group messages",
+      "request": "GET /api/classes/:id/messages",
+      "prisma": 428,
+      "firestore": 428,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "group leaderboard",
+      "request": "GET /api/engagement/leaderboard/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "group quest leaderboard",
+      "request": "GET /api/teen-quest/class/:id/leaderboard",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "group active quiz",
+      "request": "GET /api/teen-quest/class/:id/active",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor removes teacher from group",
+      "request": "DELETE /api/classes/:id/teachers/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "Fay creates a family group",
+      "request": "POST /api/classes",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "join church (retired)",
+      "request": "POST /api/families/join-church",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "leave church (retired)",
+      "request": "POST /api/families/leave-church",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "pastor removes the teacher from the church",
+      "request": "DELETE /api/churches/:id/people/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Church staff and groups",
+      "chunk": 8,
+      "name": "church people after removal",
+      "request": "GET /api/churches/:id/people",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "register Gil Parent",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Gil Parent login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Gil creates a family",
+      "request": "POST /api/families",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Gil login (family token)",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Gil adds Hal",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Gil adds Ivy",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "describe the family",
+      "request": "PATCH /api/families/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "rename an unknown family",
+      "request": "PATCH /api/families/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "edit Hal",
+      "request": "PATCH /api/families/children/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "change Hal PIN",
+      "request": "PUT /api/auth/children/:id/pin",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "PIN too short",
+      "request": "PUT /api/auth/children/:id/pin",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "give Hal his own login",
+      "request": "PATCH /api/families/children/:id/independent-login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Hal signs in",
+      "request": "POST /api/auth/teen-login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Hal registers a phone",
+      "request": "POST /api/auth/push-subscription",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Hal device list",
+      "request": "GET /api/auth/devices",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Hal removes the phone",
+      "request": "DELETE /api/auth/devices/:id",
+      "prisma": 204,
+      "firestore": 204,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "remove an unknown device",
+      "request": "DELETE /api/auth/devices/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Hal upgrades too young",
+      "request": "POST /api/auth/upgrade-to-adult",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Hal upgrade with a wrong password",
+      "request": "POST /api/auth/upgrade-to-adult",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Hal upgrades to an adult account",
+      "request": "POST /api/auth/upgrade-to-adult",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Ivy transition too young",
+      "request": "POST /api/families/children/:id/transition-to-adult",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Ivy moves to her own adult account",
+      "request": "POST /api/families/children/:id/transition-to-adult",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Gil family after the changes",
+      "request": "GET /api/families/my",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "family membership detail",
+      "request": "GET /api/memberships/FAMILY/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "unknown membership kind",
+      "request": "GET /api/memberships/TEAM/:id",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "register Jo Guardian",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo Guardian login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Gil adds Jo as a guardian",
+      "request": "POST /api/families/guardians",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo memberships",
+      "request": "GET /api/memberships",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo leaves the family",
+      "request": "POST /api/memberships/leave",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo memberships after leaving",
+      "request": "GET /api/memberships",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo creates a family",
+      "request": "POST /api/families",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo deletes the family",
+      "request": "POST /api/memberships/delete",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "Jo cancels the deletion",
+      "request": "POST /api/families/cancel-deletion",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Family and explorer changes",
+      "chunk": 3,
+      "name": "nothing left to cancel",
+      "request": "POST /api/families/cancel-deletion",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
       "chunk": 4,
-      "name": "GET /puzzles",
-      "request": "GET /puzzles",
+      "name": "register Ed Editor",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "Ed Editor login",
+      "request": "POST /api/auth/login",
       "prisma": 200,
       "firestore": 200,
-      "diffs": [
-        {
-          "kind": "length",
-          "path": ".versions",
-          "prisma": 4,
-          "firestore": 1
-        }
-      ]
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "Ed login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "teen signs up",
+      "request": "POST /api/auth/teen-register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "save a crossword draft",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "save the same draft again",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "save a newer version",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "stale draft version",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "draft without an id",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 422,
+      "firestore": 422,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "crossword draft",
+      "request": "GET /api/puzzle-drafts/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "unknown crossword draft",
+      "request": "GET /api/puzzle-drafts/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "stage the draft",
+      "request": "POST /api/puzzles/stage",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "staged version",
+      "request": "GET /api/puzzles/versions/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "teen cannot review-solve",
+      "request": "POST /api/puzzles/versions/:id/solve",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "editor review-solves",
+      "request": "POST /api/puzzles/versions/:id/solve",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "promote the staged crossword",
+      "request": "POST /api/puzzles/versions/:id/promote",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "crossword live by id",
+      "request": "GET /api/puzzles/id/:id/live",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "unknown crossword live",
+      "request": "GET /api/puzzles/id/:id/live",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "solve a live version",
+      "request": "POST /api/puzzles/versions/:id/solve",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "stage a second version",
+      "request": "POST /api/puzzles/stage",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete the staged version",
+      "request": "DELETE /api/puzzles/versions/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete an unknown version",
+      "request": "DELETE /api/puzzles/versions/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "teen claims the crossword reward",
+      "request": "POST /api/puzzles/versions/:id/claim-reward",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "second puzzle while a draft is open",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "replace with the wrong version",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "replace the open draft",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "replaced draft is gone",
+      "request": "GET /api/puzzle-drafts/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete one crossword draft",
+      "request": "DELETE /api/puzzle-drafts/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete it again",
+      "request": "DELETE /api/puzzle-drafts/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "start a fresh draft",
+      "request": "PUT /api/puzzle-drafts",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete crossword drafts by id",
+      "request": "POST /api/puzzle-drafts/delete-many",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "crossword drafts after deleting",
+      "request": "GET /api/puzzle-drafts",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "save a matching draft",
+      "request": "PUT /api/matching-drafts",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "matching draft",
+      "request": "GET /api/matching-drafts/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "publish the matching draft",
+      "request": "POST /api/matchings/publish",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "matching version",
+      "request": "GET /api/matchings/versions/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "teen cannot promote",
+      "request": "POST /api/matchings/versions/:id/promote",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "promote the matching game",
+      "request": "POST /api/matchings/versions/:id/promote",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "live matching games",
+      "request": "GET /api/matchings/live",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "matching live by id",
+      "request": "GET /api/matchings/id/:id/live",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "grade a wrong matching attempt",
+      "request": "POST /api/matchings/versions/:id/grade-attempt",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "grade matching with text answers",
+      "request": "POST /api/matchings/versions/:id/grade-attempt",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "grade a right matching attempt",
+      "request": "POST /api/matchings/versions/:id/grade-attempt",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "claim the matching reward",
+      "request": "POST /api/matchings/versions/:id/claim-reward",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "publish another matching version",
+      "request": "POST /api/matchings/publish",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete the unpromoted matching version",
+      "request": "DELETE /api/matchings/versions/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete one matching draft",
+      "request": "DELETE /api/matching-drafts/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "save another matching draft",
+      "request": "PUT /api/matching-drafts",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "delete matching drafts by id",
+      "request": "POST /api/matching-drafts/delete-many",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Games: drafts, crosswords and matching games",
+      "chunk": 4,
+      "name": "matching drafts after clearing",
+      "request": "GET /api/matching-drafts",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "register Lee Leader",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Lee Leader login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Lee login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "add a quest week",
+      "request": "POST /api/teen-quest/admin/weeks",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "add the same week again",
+      "request": "POST /api/teen-quest/admin/weeks",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "edit the quest week",
+      "request": "PUT /api/teen-quest/admin/weeks/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "edit an unknown week",
+      "request": "PUT /api/teen-quest/admin/weeks/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "register Mo Parent",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo Parent login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo creates a family",
+      "request": "POST /api/families",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo login (family token)",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo adds Nia",
+      "request": "POST /api/families/children",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo creates a group",
+      "request": "POST /api/classes",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo sets Nia PIN",
+      "request": "PUT /api/auth/children/:id/pin",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo enrols Nia",
+      "request": "POST /api/classes/:id/enroll",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia PIN sign-in",
+      "request": "POST /api/auth/child-pin",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "activate week 60 quiz for the group",
+      "request": "POST /api/teen-quest/class/:id/activate",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "activate an unknown quest",
+      "request": "POST /api/teen-quest/class/:id/activate",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia submits the group quiz",
+      "request": "POST /api/teen-quest/submit-objs",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia submits again",
+      "request": "POST /api/teen-quest/submit-objs",
+      "prisma": 409,
+      "firestore": 409,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "group leaderboard",
+      "request": "GET /api/teen-quest/class/:id/leaderboard",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "engagement leaderboard",
+      "request": "GET /api/engagement/leaderboard/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "cheer templates",
+      "request": "GET /api/engagement/nudge-templates?classId=:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo cheers Nia",
+      "request": "POST /api/engagement/nudge",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "cheer without a template",
+      "request": "POST /api/engagement/nudge",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Mo cheers the group",
+      "request": "POST /api/engagement/nudge-group",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Lee cannot cheer Nia",
+      "request": "POST /api/engagement/nudge",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia inbox",
+      "request": "GET /api/engagement/nudges",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia reads her cheers",
+      "request": "POST /api/engagement/nudges/read",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia reads group messages",
+      "request": "POST /api/engagement/class-messages/read",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia removes one cheer",
+      "request": "DELETE /api/engagement/nudges/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "remove an unknown cheer",
+      "request": "DELETE /api/engagement/nudges/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia clears her inbox",
+      "request": "DELETE /api/engagement/nudges",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "Nia inbox after clearing",
+      "request": "GET /api/engagement/nudges",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "family jar is read-only",
+      "request": "POST /api/engagement/family/jar",
+      "prisma": 410,
+      "firestore": 410,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "group broadcast is gone",
+      "request": "POST /api/classes/:id/messages",
+      "prisma": 410,
+      "firestore": 410,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "group messages",
+      "request": "GET /api/classes/:id/messages",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "delete the quest week",
+      "request": "DELETE /api/teen-quest/admin/weeks/:id",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Quest weeks, group quizzes and cheers",
+      "chunk": 5,
+      "name": "delete it again",
+      "request": "DELETE /api/teen-quest/admin/weeks/:id",
+      "prisma": 404,
+      "firestore": 404,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "contact form",
+      "request": "POST /api/contact",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "contact form without a message",
+      "request": "POST /api/contact",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "contact form honeypot",
+      "request": "POST /api/contact",
+      "prisma": 202,
+      "firestore": 202,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "register Ola Parent",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "Ola Parent login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "Ola reports to the app team",
+      "request": "POST /api/reports",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "Ola reports anonymously to a church without one",
+      "request": "POST /api/reports",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "report without a message",
+      "request": "POST /api/reports",
+      "prisma": 400,
+      "firestore": 400,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "signed-out report",
+      "request": "POST /api/reports",
+      "prisma": 401,
+      "firestore": 401,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "register Pat Editor",
+      "request": "POST /api/auth/register",
+      "prisma": 201,
+      "firestore": 201,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "Pat Editor login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "Pat login",
+      "request": "POST /api/auth/login",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "media link for a private key",
+      "request": "POST /api/media/read-url",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "media link without a key",
+      "request": "POST /api/media/read-url",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "media link for content",
+      "request": "POST /api/media/read-url",
+      "prisma": 200,
+      "firestore": 200,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "parent cannot ask for media links",
+      "request": "POST /api/media/read-url",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
+    },
+    {
+      "group": "Contact, reports and media links",
+      "chunk": 6,
+      "name": "parent cannot upload media",
+      "request": "POST /api/media/upload",
+      "prisma": 403,
+      "firestore": 403,
+      "diffs": []
     }
   ]
 }

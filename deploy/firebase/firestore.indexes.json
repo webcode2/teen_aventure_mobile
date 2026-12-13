@@ -111,20 +111,6 @@
       ]
     },
     {
-      "collectionGroup": "consentPack",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "jurisdiction",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "title",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
       "collectionGroup": "activityBucket",
       "queryScope": "COLLECTION",
       "fields": [
@@ -497,166 +483,6 @@
       ]
     },
     {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "reporterUserId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "investigationLocked",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "status",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "reporterUserId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "retainedUntil",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "assignedToUserId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "investigationLocked",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "status",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "assignedToUserId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "retainedUntil",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "targetId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "investigationLocked",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "status",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "targetId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "retainedUntil",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "churchId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "investigationLocked",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "status",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "churchId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "retainedUntil",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "retentionDeletionId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "investigationLocked",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "status",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "safeguardingReport",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "retentionDeletionId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "retainedUntil",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
       "collectionGroup": "_identityCleanup",
       "queryScope": "COLLECTION",
       "fields": [
@@ -671,24 +497,6 @@
       ]
     },
     {
-      "collectionGroup": "child",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "ageBand",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "accountDeletionId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "birthYear",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
       "collectionGroup": "notificationOutbox",
       "queryScope": "COLLECTION",
       "fields": [
@@ -698,6 +506,20 @@
         },
         {
           "fieldPath": "nextAttemptAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "child",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ageBand",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "birthYear",
           "order": "ASCENDING"
         }
       ]
@@ -737,11 +559,6 @@
     {
       "collectionGroup": "devicePushSubscription",
       "fieldPath": "fcmToken",
-      "indexes": []
-    },
-    {
-      "collectionGroup": "consentPack",
-      "fieldPath": "body",
       "indexes": []
     },
     {
@@ -817,6 +634,12 @@
     {
       "collectionGroup": "notificationFanout",
       "fieldPath": "receipt",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "_rateLimit",
+      "fieldPath": "expiresAt",
+      "ttl": true,
       "indexes": []
     }
   ]

@@ -47,6 +47,9 @@ For any agent picking this up, on any account. `AGENTS.md` rule 3 points here.
    - `npm run test:firestore`: the Firestore-only suite (emulator, demo project).
    - `npm run test:parity`: Prisma vs Firestore. Rewrites `deploy/firebase/PARITY-REPORT.md` and `parity-report.json`. Those two files are the backlog for chunks 3–6.
    - From the repo root: `./backend/node_modules/.bin/tsc -p backend/tsconfig.json --noEmit`.
+   - `npm run index:record` (about 8 minutes): reruns both suites and reports any composite index missing from `deploy/firebase/firestore.indexes.json`.
+   - After a `schema.prisma` change: `npm run columns:firestore`. The Prisma suite's `tests/prisma-columns.test.ts` fails until it is run.
+   - `deploy/firebase/parity-coverage.json` lists the routes no scenario reaches with a success answer.
 4. **Do not run the default backend suite (`npx vitest run`) while a parity run is going.** It resets `teentest`. Parity uses its own `teenparity` database for this reason. Another tool on this machine (the Codex app) was seen running that suite on 12 December.
 5. **Next chunk:** the first chunk in the table below not marked done in Progress. For each chunk:
    - Fix the Firestore code until that chunk's rows in `PARITY-REPORT.md` are gone.
@@ -235,7 +238,65 @@ For any agent picking this up, on any account. `AGENTS.md` rule 3 points here.
     - Legacy family-only requests (`deletionStage` with no request): Prisma adopts expired ones into the purge queue; Firestore has no equivalent. With a fresh seed (decision 1) there are none. Decide with decision 1.
     - The stale-upload sweep reads every church application and lists the private bucket on each pass, as Prisma does. If that costs too much at go-live, run it daily (chunk 8 cost check).
     - New single-field queries to confirm in chunk 8: `_deletionPasswordAttempt.windowStarted`, `authSession.createdAt`, `scoreLedger` by `familyId` + `createdAt` (paged), `safeguardingReport` by `reporterUserId`, `assignedToUserId`, `targetId`, `churchId` and `retentionDeletionId`. The age-band queries no longer filter on `accountDeletionId`, so their composite index changes (`ageBand` + `birthYear`).
-- **Next: chunk 8** (indexes, rules and deploy wiring).
+- **Chunk 8, local part, 2026-12-13** (indexes and rules, no cloud changes):
+  - **Index check:** `tests/support/query-recorder.ts` records every query shape the Firestore suite and the parity run make. `npm run index:record` runs both and compares the shapes with `firestore.indexes.json` (`npm run index:check <file>` compares a recorded file; `--write` adds what is missing). Latest result: 185 query shapes, 22 need a composite index, 36 are defined, **0 missing**. 14 defined indexes serve no recorded query; review them before removing any.
+  - `firestore.indexes.json` also sets a TTL policy on `_rateLimit.expiresAt`. `deploy/firebase/deploy-firestore.sh` deploys indexes and rules. **It has not been run**, and it needs `firestoreLocation` in `deploy/google/target.json`.
+  - **Cloud steps paused (user, 2026-12-13):** before anything goes to `tbaapplication`, check that every feature works on Firestore as it does on Prisma. That check is the next entry. Not done yet: enabling the Firestore API, creating the London database, deploying indexes and rules, IAM (`roles/datastore.user` for the runtime account was never approved) and secrets.
+- **Feature check against Prisma, 2026-12-13** (before any cloud step):
+  - **Harness:**
+    - `parity-coverage.json` lists, for every Prisma route, whether a scenario step reached it with a success answer, only with an error answer, or never.
+    - New step kind `emailCode` reads a code from the last queued email.
+    - `startFromPrismaSeed` makes the Firestore seed start where the Prisma test seed does:
+      - no seed admin, site pages or matching games;
+      - crosswords live with the bundled documents and Prisma's own seed times.
+    - The parity setup also blanks `FIREBASE_SERVICE_ACCOUNT_JSON` and `K_SERVICE`, so no push or email can leave the machine.
+    - 10 new scenarios: admin reads and writes, ministry applications, church staff and groups, family and explorer changes, games (drafts, crosswords, matching games), quest weeks and cheers, contact and reports. All are in `strict.ts`.
+  - **Fixed in the Firestore port:**
+    - **Sign-in:** same answers and order of checks as Prisma, including `ACCOUNT_PENDING_DELETION`, which the mobile app reads. A pastor created from the dashboard can sign in to the app (it was 403).
+    - **Admin answers:** exact Prisma field lists, generated from `schema.prisma` into `src/firestore/prisma-columns.ts` by `npm run columns:firestore`. The test `tests/prisma-columns.test.ts` fails when that file is stale. This covers users, people, families, explorers, churches, groups, reports, applications and the church's nudge templates.
+    - **Staff invites:** same flow as Prisma (role EDITOR or SUPER_EDITOR, invitation email, first sign-in sets the password).
+    - **Admin notifications:**
+      - The first page of recipients is sent inside the request.
+      - The answer is Prisma's receipt (`sent`, `pending`, `failed`, `error`).
+      - A recipient is checked the same way (email format, id must exist).
+    - **Delivery attempts:** every notification Prisma tries at once is now tried at once on Firestore too: invites, awards, teen-login notices, group-deletion notices, cheers and the contact form. A message that cannot go records Prisma's reason ("RESEND_API_KEY not set", "FCM not configured", "No registered devices") and waits 5 minutes, without counting as an attempt. Church application emails still wait for the worker, as on Prisma.
+    - **Families:** an adult or a self-owned teen can leave a family (it was always 403). Cancelling a family deletion finds the owner's family the way Prisma does. Upgrading a teen to an adult gives Prisma's messages and answer, and marks the record self-owned.
+    - **Groups:** custom groups approve an enrolment at once, and an existing request is kept. Joining by code answers with the enrolment only. Assigning a teacher returns the role.
+    - **Crossword drafts:** one open draft per editor. A new puzzle must name the draft it replaces (`ACTIVE_DRAFT_EXISTS`), and the same version must carry the same document.
+    - **Games:** publish and stage answers carry no `updatedAt`. Staged versions are listed before live ones.
+    - **Smaller fixes:** applicant transaction reads before it writes (it was a 500 on `PATCH /church-applications/mine`), identity-document link lifetime (300 s), the admin group page, and the platform nudge template answer.
+  - **Prisma fixes (its behaviour was wrong):**
+    - `privateReadUrl` gave an R2 link for a locally stored identity document. It now answers with no link, so the file is streamed.
+    - Children, enrolments, church people and roles had no fixed order, so Postgres returned storage order. They now list oldest first. This covers `/auth/me`, `/families/my`, `/churches/:id/people` and admin people.
+    - Leaving an unknown family was a 500. It is now a 404.
+    - `fcmConfigured`'s environment test moved to `src/lib/fcm-env.ts`, so the Firestore outbox uses the same rule. Behaviour is unchanged.
+  - **Results:**
+    - `npm run test:parity`: 0 differing steps in every chunk.
+    - Prisma suite: 389 of 389.
+    - `npm run test:firestore`: 113 of 113.
+    - Admin: typecheck clean, 150 of 150 tests.
+    - Mobile: `flutter test` 169 of 169.
+    - Preflight: 9 of 9.
+    - Index check: 0 missing.
+  - **Coverage:** 211 of 235 Prisma routes are compared on a successful answer. The rest:
+    - **Error answers only, by design:**
+      - Retired routes answer 410 on both sides: group broadcast, family jar writes, nudge-template edit and delete.
+      - Joining or leaving a church from the family screen is retired (400).
+      - Deleting a family through memberships is always 409 (it goes through account deletion).
+      - A family's own cancel-deletion success cannot be reached through the API on Prisma either. Self-deletion sets `accountDeletionId` and nothing sets `group_scheduled`.
+    - **Error answers only, not exercised yet:**
+      - The admin enrolment, user and push-subscription deletes.
+      - Restoring an account from the operator queue inside 30 days.
+      - The identity-document upload, complete and delete steps: presign needs R2 (503 locally).
+      - Password reset with a real token.
+      - Group messages and group jar reads for a member.
+      - The church nudge-template edit.
+    - **Never called:**
+      - `POST /media/upload` and `POST /admin/content/:platform/images` would write to the real R2 bucket, so they are left out on purpose.
+      - The dashboard cookie session (`/auth/dashboard-session`, `/auth/dashboard-logout`).
+      - `POST /admin/deletions/:id/restore`.
+  - **Possible later improvement (both sides):** reusing a notification request key with a different message returns the first send's receipt (201). The dashboard always makes a new key when the message changes, so it cannot happen there. A 409 would be clearer for other API clients.
+- **Next:** the remaining coverage gaps above, then the cloud part of chunk 8, with the user's go-ahead.
 
 ## Decisions needed
 
