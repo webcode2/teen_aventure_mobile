@@ -2,7 +2,7 @@
   "builtAt": "2026-11-17T13:16:57.8494749+00:00",
   "mode": "release",
   "version": "1.0.0",
-  "apiBaseUrl": "https://tba.elastrocloud.com",
-  "webBaseUrl": "https://tba.elastrocloud.com",
+  "apiBaseUrl": "https://tba.askadonai.com",
+  "webBaseUrl": "https://tba.askadonai.com",
   "sha256": "7f84997239de9839cc030c17c3429004ba71260dd605f9312c897746d30e22a2"
 }

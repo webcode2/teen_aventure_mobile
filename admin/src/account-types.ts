@@ -3,7 +3,7 @@ export const ASSIGNABLE_STAFF_ROLES = ['SUPER_EDITOR', 'EDITOR'] as const;
 export const USER_PLATFORM_ROLES = ['MAIN_ACCOUNT', 'CHILD'] as const;
 
 const DASHBOARD_ROLES = new Set<string>(SYSTEM_ADMIN_ROLES);
-const CHURCH_STAFF = new Set(['TEACHER', 'CHAPERONE', 'CHILDRENS_CHURCH_LEAD', 'PASTOR_NOMINEE']);
+const CHURCH_STAFF = new Set(['TEACHER', 'CHILDRENS_CHURCH_LEAD']);
 
 type AccountInput = {
   platformRole: string;

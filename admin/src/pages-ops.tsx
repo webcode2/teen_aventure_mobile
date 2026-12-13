@@ -364,14 +364,10 @@ function roleLabel(role: string) {
   switch (role) {
     case 'TEACHER':
       return 'Teacher';
-    case 'CHAPERONE':
-      return 'Chaperone';
     case 'CHILDRENS_CHURCH_LEAD':
       return "Children's church lead";
     case 'PASTOR':
       return 'Pastor';
-    case 'PASTOR_NOMINEE':
-      return 'Pastor nominee';
     default:
       return role;
   }

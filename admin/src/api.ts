@@ -195,10 +195,10 @@ export async function api<T = unknown>(path: string, options: RequestInit = {}):
 
 const DASHBOARD_ROLES = new Set(['SUPER_ADMIN', 'SUPER_EDITOR', 'EDITOR']);
 
-export async function login(email: string, password: string) {
+export async function login(email: string, password: string, turnstileToken?: string) {
   const res = await api<{ expiresAt: number; user: AdminUser }>('/api/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ email, password, surface: 'dashboard' }),
+    body: JSON.stringify({ email, password, surface: 'dashboard', ...(turnstileToken ? { turnstileToken } : {}) }),
   });
   if (!DASHBOARD_ROLES.has(res.user.role)) throw new ApiError(403, 'Dashboard access required');
   setToken('cookie-session', res.user, res.expiresAt);
@@ -216,10 +216,8 @@ export async function pastorLogin(email: string, password: string) {
   const churchRole = res.user.churchRole;
   const isAuthorized =
     churchRole === 'PASTOR' ||
-    churchRole === 'PASTOR_NOMINEE' ||
     churchRole === 'CHILDRENS_CHURCH_LEAD' ||
-    churchRole === 'TEACHER' ||
-    churchRole === 'CHAPERONE';
+    churchRole === 'TEACHER';
   if (!isAuthorized) {
     throw new ApiError(403, 'Church leadership or group leader credentials required to access this portal.');
   }

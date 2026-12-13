@@ -20,15 +20,16 @@
 
 ---
 
-# Discontinued: Firestore backend (`DATABASE=firestore`)
+# Reinstated: Firestore backend (`DATABASE=firestore`)
 
 > [!IMPORTANT]
-> **Firestore is discontinued** (user decision, 2026-12-08). PostgreSQL + Prisma is the only database the product uses, locally and in production (`DATABASE: postgres`).
+> **Firestore is the production target again** (user decision, 2026-12-12, reversing the 2026-12-08 discontinuation). The Prisma/PostgreSQL API is the **reference** for how every route behaves. Production stays on PostgreSQL until the go-live chunk of `deploy/firebase/REWRITE-PLAN.md`.
 
-1. **Do not invest in the Firestore path:** no new features, ports, fixes or tests in `backend/src/firestore/`, `backend/tests/firestore-*`, `vitest.firestore*.config.ts`, or the Firestore parts of `deploy/firebase/` (rules, indexes, migration inventories).
-2. **Not a requirement anymore:** older notes such as `deploy/firebase/MIGRATION.md`, `AGENT-HANDOFF.md` and "keep Firestore in step / preserve parity" are obsolete.
-3. **Do not delete it on your own:** removing the Firestore code is a separate cleanup the user must approve.
-4. **Firebase is still used for push notifications (FCM)** through the runtime service account. That is not Firestore; keep it.
+1. **Work in chunks:** follow `deploy/firebase/REWRITE-PLAN.md` in order. Each chunk is done when its Prisma-vs-Firestore comparison tests, the Firestore suite and the backend typecheck pass.
+2. **Prisma is the reference:** match the Prisma route's status codes and response shapes. Do not delete or weaken the Prisma API, schema or local `npm run dev` server.
+3. **Removed features stay removed on Firestore too:** no Word Scramble, no jurisdiction or consent packs, no Chaperone or Pastor nominee roles. Remove any leftovers you find in `backend/src/firestore/`.
+4. **Older notes:** `deploy/firebase/MIGRATION.md` and `AGENT-HANDOFF.md` describe the October experiment. Use them for background on the open gaps; the plan file decides order and scope.
+5. **Firebase also provides push notifications (FCM)** through the runtime service account. Keep it.
 
 ---
 
@@ -40,3 +41,10 @@
 1. **Never re-add:** `Family.jurisdiction`, `Church.jurisdiction`, `ConsentPack`, `ConsentAcceptance`, `/api/consent/packs|accept|status`, `/api/admin/consent-packs`, `PATCH /api/families/jurisdiction`, jurisdiction inputs or badges in the admin dashboard, or jurisdiction/consent methods in the mobile app.
 2. **What replaced it:** signup requires `acceptedTerms: true` and stores `User.termsAcceptedAt` + `User.termsVersion`; creating a parent-managed profile stores `Child.parentConsentAt`. Bump `TERMS_VERSION` in `backend/src/lib/terms.ts` whenever the terms or privacy policy change.
 3. **Kept:** `ChurchApplication.country` — shown to reviewers only, never copied anywhere.
+
+## Chaperone and Pastor nominee church roles
+
+> Removed by user decision on 2026-12-12: the church roles were too many. Church roles are now **Pastor**, **Children's church lead** and **Teacher** only.
+
+1. **Never re-add:** `CHAPERONE` or `PASTOR_NOMINEE` in `ChurchRoleType`, the `chaperones` notification audience, or Chaperone / Pastor nominee options in the pastor portal or admin dashboard.
+2. **Database:** migration `20261212000000_remove_chaperone_pastor_nominee` deletes any rows with those roles and rebuilds the enum. Production had none.

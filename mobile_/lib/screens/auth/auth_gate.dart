@@ -50,7 +50,7 @@ class _AuthGateState extends State<AuthGate> {
     final uri = Uri.tryParse(link);
     if (uri == null) return;
     final path = switch ((uri.scheme, uri.host)) {
-      ('https', 'tba.elastrocloud.com') when uri.path.startsWith('/join/') =>
+      ('https', 'tba.askadonai.com' || 'tba.elastrocloud.com') when uri.path.startsWith('/join/') =>
         uri.path.substring('/join'.length),
       ('tba', 'join') => uri.path,
       _ => '',

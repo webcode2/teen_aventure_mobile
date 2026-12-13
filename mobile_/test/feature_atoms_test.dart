@@ -343,7 +343,7 @@ void main() {
     await tester.pump();
     final scanner = tester.widget<MobileScanner>(find.byType(MobileScanner));
     const capture = BarcodeCapture(barcodes: [
-      Barcode(rawValue: 'https://tba.elastrocloud.com/join/class/AB1234'),
+      Barcode(rawValue: 'https://tba.askadonai.com/join/class/AB1234'),
     ]);
     scanner.onDetect!(capture);
     scanner.onDetect!(capture);
@@ -400,7 +400,7 @@ void main() {
     const channel = MethodChannel('tba/join_links');
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (_) async =>
-        'https://tba.elastrocloud.com/join/class/AB1234');
+        'https://tba.askadonai.com/join/class/AB1234');
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
     final session = AuthSession.test(

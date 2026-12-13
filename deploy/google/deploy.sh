@@ -22,7 +22,7 @@ scheduler_region="${GOOGLE_SCHEDULER_REGION:-europe-west2}"
 source_dir="${FUNCTION_SOURCE_DIR:-$PWD/.deploy/google-functions}"
 [[ -f "$source_dir/package-lock.json" ]] || { echo 'Prepare the source and generate its package lock first.' >&2; exit 1; }
 # Secret names only. Provision values with Secret Manager before deploying.
-secrets='DATABASE_URL=teen-database-url:latest,JWT_SECRET=teen-jwt-secret:latest,R2_ACCESS_KEY_ID=teen-r2-access-key:latest,R2_SECRET_ACCESS_KEY=teen-r2-secret-key:latest,RESEND_API_KEY=teen-resend-api-key:latest,MAIL_FROM=teen-mail-from:latest'
+secrets='DATABASE_URL=teen-database-url:latest,JWT_SECRET=teen-jwt-secret:latest,R2_ACCESS_KEY_ID=teen-r2-access-key:latest,R2_SECRET_ACCESS_KEY=teen-r2-secret-key:latest,RESEND_API_KEY=teen-resend-api-key:latest,MAIL_FROM=teen-mail-from:latest,TURNSTILE_SECRET_KEY=teen-turnstile-secret:latest'
 common=(--gen2 --project="$GOOGLE_CLOUD_PROJECT" --region="$region" --runtime=nodejs22
   --source="$source_dir" --trigger-http --service-account="$RUNTIME_SERVICE_ACCOUNT"
   --env-vars-file="$RUNTIME_ENV_FILE" --set-secrets="$secrets" --min-instances=0

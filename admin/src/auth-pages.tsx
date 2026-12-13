@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { forgotPassword, login, resetPassword } from './api';
 import { safeStaffNext } from './path-helpers';
+import { useStaffTurnstile } from './turnstile';
 import { PasswordInput, Alert, APP_NAME, Brand, Button, DASHBOARD_TITLE, Field } from './ui';
 
 const DEMO_PASSWORD = 'password123';
@@ -47,16 +48,24 @@ export function LoginPage() {
   const [password, setPassword] = useState(import.meta.env.DEV ? DEMO_PASSWORD : '');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const human = useStaffTurnstile();
+  const waitingForCheck = human.required && !human.token;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (waitingForCheck) {
+      setError('Please complete the human check first.');
+      return;
+    }
     setBusy(true);
     setError('');
     try {
-      await login(email, password);
+      await login(email, password, human.token || undefined);
       navigate(safeStaffNext(searchParams.get('next')));
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Login failed');
+      // Each token works once; get a fresh one for the next try.
+      human.reset();
     } finally {
       setBusy(false);
     }
@@ -93,6 +102,8 @@ export function LoginPage() {
               className="w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-sm text-navy placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal transition-all"
             />
           </Field>
+          <div ref={human.container} data-testid="staff-turnstile" className={human.required ? 'min-h-[65px]' : 'hidden'} />
+          {human.loadError ? <Alert kind="error">{human.loadError}</Alert> : null}
           {error ? <Alert kind="error">{error}</Alert> : null}
           {import.meta.env.DEV ? <div className="flex flex-wrap gap-1.5">
             {DEMO_ADMINS.map((admin) => (
@@ -109,8 +120,8 @@ export function LoginPage() {
               </button>
             ))}
           </div> : null}
-          <Button type="submit" size="lg" className="w-full mt-1" disabled={busy}>
-            {busy ? 'Signing in…' : 'Sign in'}
+          <Button type="submit" size="lg" className="w-full mt-1" disabled={busy || waitingForCheck}>
+            {busy ? 'Signing in…' : waitingForCheck ? 'Complete the check above' : 'Sign in'}
           </Button>
           <div className="flex items-center justify-between gap-4 mt-2 text-xs">
             <button

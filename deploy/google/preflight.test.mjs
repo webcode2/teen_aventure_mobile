@@ -1,12 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateRuntime } from './preflight.mjs';
-const valid = { CF_ACCESS_TEAM_DOMAIN:'tba-admin.cloudflareaccess.com',CF_ACCESS_AUD:'a'.repeat(64),NODE_ENV:'production',DATABASE:'postgres',PRIVATE_UPLOAD_DRIVER:'r2',ALLOW_PUZZLE_STAGING_HEADER:'false',FIREBASE_PROJECT_ID:'tbaapplication',R2_ACCOUNT_ID:'configured-account',R2_BUCKET:'private-bucket',R2_PUBLIC_BUCKET:'public-bucket',R2_PUBLIC_BASE_URL:'https://media.example.com',ADMIN_PUBLIC_URL:'https://app.example.com',CORS_ORIGINS:'https://app.example.com,https://admin.example.com' };
+const valid = { TURNSTILE_SITE_KEY:'0x4AAAAAAATestSiteKey00',NODE_ENV:'production',DATABASE:'postgres',PRIVATE_UPLOAD_DRIVER:'r2',ALLOW_PUZZLE_STAGING_HEADER:'false',FIREBASE_PROJECT_ID:'tbaapplication',R2_ACCOUNT_ID:'configured-account',R2_BUCKET:'private-bucket',R2_PUBLIC_BUCKET:'public-bucket',R2_PUBLIC_BASE_URL:'https://media.example.com',ADMIN_PUBLIC_URL:'https://app.example.com',CORS_ORIGINS:'https://app.example.com,https://admin.example.com' };
 test('accepts explicit PostgreSQL with private R2 and HTTPS origins',() => assert.deepEqual(validateRuntime(valid),[]));
-test('requires Cloudflare Access in front of the admin login',() => {
-  const { CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD, ...withoutAccess } = valid;
-  assert.equal(validateRuntime(withoutAccess).length,2);
-  assert.equal(validateRuntime({ ...valid,CF_ACCESS_TEAM_DOMAIN:'https://evil.example.com',CF_ACCESS_AUD:'YOUR-AUD' }).length,2);
+test('rejects leftover Cloudflare Access settings now that Access is gone',() => {
+  for (const extra of [{ CF_ACCESS_TEAM_DOMAIN:'tba-admin.cloudflareaccess.com' },{ CF_ACCESS_AUD:'a'.repeat(64) },{ CF_ACCESS_DISABLED:'true' }]) {
+    const errors = validateRuntime({ ...valid,...extra });
+    assert.equal(errors.length,1);
+    assert.ok(errors[0].includes('no longer used'));
+  }
+});
+test('requires the Turnstile site key for the staff human check',() => {
+  const { TURNSTILE_SITE_KEY, ...withoutKey } = valid;
+  assert.ok(validateRuntime(withoutKey).some(error => error.includes('TURNSTILE_SITE_KEY')));
+  assert.ok(validateRuntime({ ...valid,TURNSTILE_SITE_KEY:'YOUR-TURNSTILE-SITE-KEY' }).some(error => error.includes('TURNSTILE_SITE_KEY')));
 });
 test('blocks accidental Firestore selection, open origins and staging headers',() => {
   const errors = validateRuntime({ ...valid,DATABASE:'firestore',CORS_ORIGINS:'*',ALLOW_PUZZLE_STAGING_HEADER:true });

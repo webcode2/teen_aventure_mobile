@@ -529,7 +529,7 @@ export function PastorPortalPage({
   // Assign staff role modal
   const [assignModalOpen, setAssignModalOpen] = useState(false);
   const [assignUserId, setAssignUserId] = useState('');
-  const [assignRole, setAssignRole] = useState<'TEACHER' | 'CHAPERONE' | 'CHILDRENS_CHURCH_LEAD' | 'PASTOR'>('TEACHER');
+  const [assignRole, setAssignRole] = useState<'TEACHER' | 'CHILDRENS_CHURCH_LEAD' | 'PASTOR'>('TEACHER');
   const [assignBusy, setAssignBusy] = useState(false);
 
   // Register new teacher modal
@@ -538,7 +538,7 @@ export function PastorPortalPage({
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [regBirthYear, setRegBirthYear] = useState('');
-  const [regRole, setRegRole] = useState<'TEACHER' | 'CHAPERONE' | 'CHILDRENS_CHURCH_LEAD' | 'PASTOR'>('TEACHER');
+  const [regRole, setRegRole] = useState<'TEACHER' | 'CHILDRENS_CHURCH_LEAD' | 'PASTOR'>('TEACHER');
   const [regBusy, setRegBusy] = useState(false);
   const [regError, setRegError] = useState('');
 
@@ -1773,7 +1773,7 @@ export function PastorPortalPage({
               <div>
                 <h3 className="font-bold text-navy text-base">Team</h3>
                 <p className="text-xs text-muted mt-0.5">
-                  Authorized pastors, teachers, chaperones, and department leads. Directly register teachers, manage roles, and control access.
+                  Authorized pastors, teachers, and children's church leads. Directly register teachers, manage roles, and control access.
                 </p>
               </div>
               {applicantHome ? null : (
@@ -2619,7 +2619,7 @@ export function PastorPortalPage({
         open={assignModalOpen}
         onClose={() => setAssignModalOpen(false)}
         title="Assign ministry role"
-        subtitle="Authorize leaders, Sunday School teachers, and chaperones."
+        subtitle="Authorize leaders and Sunday School teachers."
       >
         <form onSubmit={handleAssignRole} className="flex flex-col gap-4 text-xs">
           <label className="flex flex-col gap-1 font-semibold text-navy">
@@ -2647,7 +2647,6 @@ export function PastorPortalPage({
               className="rounded-xl border border-border bg-cream px-3 py-2 text-xs text-navy focus:outline-none focus:ring-1 focus:ring-teal"
             >
               <option value="TEACHER">TEACHER (Can manage Sunday School classes &amp; open quizzes)</option>
-              <option value="CHAPERONE">CHAPERONE (Teenager event chaperone)</option>
               <option value="CHILDRENS_CHURCH_LEAD">CHILDRENS_CHURCH_LEAD (Department director)</option>
               <option value="PASTOR">PASTOR (Full pastoral oversight &amp; safeguarding)</option>
             </select>
@@ -2749,7 +2748,6 @@ export function PastorPortalPage({
               className="rounded-xl border border-border bg-cream px-3 py-2 text-xs text-navy focus:outline-none focus:ring-1 focus:ring-teal"
             >
               <option value="TEACHER">TEACHER (Can manage Sunday School classes &amp; open quizzes)</option>
-              <option value="CHAPERONE">CHAPERONE (Teenager chaperone &amp; group helper)</option>
               <option value="CHILDRENS_CHURCH_LEAD">CHILDRENS_CHURCH_LEAD (Department lead)</option>
               <option value="PASTOR">PASTOR (Full pastoral oversight)</option>
             </select>
@@ -2794,7 +2792,6 @@ export function PastorPortalPage({
             <span className="font-semibold text-navy text-xs">Select ministry roles:</span>
             {[
               { role: 'TEACHER', desc: 'TEACHER — Sunday School group leader; manages quizzes & rosters' },
-              { role: 'CHAPERONE', desc: 'CHAPERONE — Teenager event helper & chaperone' },
               { role: 'CHILDRENS_CHURCH_LEAD', desc: 'CHILDRENS_CHURCH_LEAD — Department coordinator' },
               { role: 'PASTOR', desc: 'PASTOR — Full congregation oversight & safeguarding lead' },
             ].map(({ role, desc }) => {

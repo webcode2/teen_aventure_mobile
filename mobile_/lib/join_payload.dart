@@ -1,7 +1,7 @@
 const joinScheme = 'tba-join:';
 const joinUri = 'tba://join/';
 /// Printed passes use an Android App Link with a website fallback.
-const joinLinkBase = 'https://tba.elastrocloud.com/join/';
+const joinLinkBase = 'https://tba.askadonai.com/join/';
 const maxMemberships = 5;
 
 String encodeJoinToken(String token) => '$joinScheme$token';

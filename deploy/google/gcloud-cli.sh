@@ -12,6 +12,6 @@ fi
 gcloud() { "$GCLOUD" "$@"; }
 
 # Secrets the functions read at runtime. Names only; values live in Secret Manager.
-RUNTIME_SECRETS=(teen-database-url teen-jwt-secret teen-r2-access-key teen-r2-secret-key teen-resend-api-key teen-mail-from)
+RUNTIME_SECRETS=(teen-database-url teen-jwt-secret teen-r2-access-key teen-r2-secret-key teen-resend-api-key teen-mail-from teen-turnstile-secret)
 # Operator-only secrets. Never mounted into a function.
 OPERATOR_SECRETS=(teen-direct-url)

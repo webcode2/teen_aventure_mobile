@@ -103,7 +103,7 @@ Do not re-add Word Scramble / `scrambleQuiz` (permanently removed). See `.agents
 - [ ] Teen register / teen-login (Sign-in fallback after parent 401/429)
 - [ ] Birth-year gate (teen vs adult vs under 15)
 - [ ] Platform roles: MAIN_ACCOUNT, CHILD, CHURCH_APPLICANT, desk admins
-- [ ] Church roles: PASTOR, TEACHER, CHAPERONE, CHILDRENS_CHURCH_LEAD, PASTOR_NOMINEE
+- [ ] Church roles: PASTOR, TEACHER, CHILDRENS_CHURCH_LEAD (Chaperone and Pastor nominee removed 2026-12-12)
 - [ ] Leadership titles: Pastor, Ministry leader, Youth worker, Children’s ministry lead, Teacher
 
 ### Family & explorer

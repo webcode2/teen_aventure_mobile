@@ -11,7 +11,7 @@ Admin dashboard address: **`admin.tba.askadonai.com`**.
 - [x] Services enabled, `teen-runtime` / `teen-scheduler` / `teen-build` created, no key files
 - [x] Region set to London (`europe-west2`) for the API, the worker and the scheduler
 - [x] Secrets stored: `teen-jwt-secret`, `teen-database-url`, `teen-direct-url`, `teen-resend-api-key`, `teen-mail-from`
-- [ ] **You:** store `teen-r2-access-key` and `teen-r2-secret-key` (or ask Claude to copy them from `backend/.env` once the token can write)
+- [x] **You:** store `teen-r2-access-key` and `teen-r2-secret-key` (or ask Claude to copy them from `backend/.env` once the token can write)
 
 ## B. Database (Neon)
 
@@ -25,7 +25,7 @@ Admin dashboard address: **`admin.tba.askadonai.com`**.
 
 - [x] Private bucket `tbapplication` exists, refuses anonymous reads
 - [x] **You:** recreate the R2 API token with **Object Read & Write** + **Apply to specific buckets only** (current one is read-only: uploads get 403). Do **not** use Admin Read & Write: it can delete buckets and change CORS/public access. Object Read & Write already deletes files, which purge needs.
-- [ ] **You:** create the public bucket (e.g. `tbapplication-public`), location Automatic + Western Europe, public URL on
+- [x] **You:** public bucket `tbapublic` with r2.dev public URL; R2 token covers both buckets (secret rolled 2026-12-10)
 - [ ] **You:** CORS on `tbapplication` so browser uploads work:
       `[{ "AllowedOrigins": ["https://admin.tba.askadonai.com", "https://<public site>"], "AllowedMethods": ["PUT"], "AllowedHeaders": ["Content-Type"], "MaxAgeSeconds": 3600 }]`
       (include the public site because pastors apply from it)
@@ -34,25 +34,22 @@ Admin dashboard address: **`admin.tba.askadonai.com`**.
 ## D. Domains
 
 - [x] Admin dashboard: `admin.tba.askadonai.com`
-- [ ] **You:** confirm the public site / API address (e.g. `tba.askadonai.com`) — pastors' portal, join links, emails
-- [ ] **You:** add `askadonai.com` to Cloudflare (DNS) if it is not there yet
+- [x] **You:** confirm the public site / API address `tba.askadonai.com` — pastors' portal, join links, emails
+- [x] `askadonai.com` is on Cloudflare nameservers
 - [ ] **Claude:** switch every `elastrocloud.com` address to the new domains (~35 files: deploy config, emails, join QR links, Android deep links, legal pages)
 
 ## E. Hide the admin login (items 1–4)
 
 - [x] 1. "App Manager login" link removed from the pastor sign-in and church application pages
 - [x] 2. Public site returns 404 for admin pages (no redirect revealing the admin address); admin address sends `noindex` and a blocking `robots.txt`
-- [x] 3–4. API refuses staff accounts unless they arrive through Cloudflare Access with the same email; the API's own Google address stops serving admin pages; deploy check requires both Access settings
-- [ ] **You:** Cloudflare Zero Trust → Access → Applications → Self-hosted, domain `admin.tba.askadonai.com`, policy *Allow* with the admin emails, login method *One-time PIN*
-- [ ] **You:** send Claude the **team domain** (`<team>.cloudflareaccess.com`) and the application's **Audience (AUD) tag**
-- [ ] Staff account emails must match the emails in the Access policy
+- [x] 3–4. **Decision (2026-12-12): no Cloudflare Access.** The Access code was removed from the API and deploy scripts, and the Zero Trust application was switched off. `admin.tba.askadonai.com` opens the staff login directly: email + password + Cloudflare Turnstile human check, with role checks and login rate limits. Preflight rejects any leftover `CF_ACCESS_*` setting.
 
 ## F. Runtime config (`C:/Users/DELL/Developer/tba-deploy/runtime.yaml`)
 
-- [ ] **Claude:** fill `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_PUBLIC_BUCKET`, `R2_PUBLIC_BASE_URL`
-- [ ] **Claude:** fill `ADMIN_PUBLIC_URL`, `DASHBOARD_PUBLIC_URL`, `CORS_ORIGINS`
-- [ ] **Claude:** fill `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`
-- [ ] **Claude:** preflight passes
+- [x] **Claude:** fill `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_PUBLIC_BUCKET`, `R2_PUBLIC_BASE_URL`
+- [x] **Claude:** fill `ADMIN_PUBLIC_URL`, `DASHBOARD_PUBLIC_URL`, `CORS_ORIGINS`
+- [x] `TURNSTILE_SITE_KEY` set; secret in Secret Manager as `teen-turnstile-secret`. No `CF_ACCESS_*` settings (Access removed, see E)
+- [x] **Claude:** preflight passes
 
 ## G. Code
 
@@ -70,7 +67,7 @@ Admin dashboard address: **`admin.tba.askadonai.com`**.
 
 - [ ] **Claude:** `prepare.mjs`, then `deploy.sh` (API + worker + scheduler in London)
 - [ ] **Claude:** deploy the Cloudflare Worker with `ADMIN_HOSTNAME=admin.tba.askadonai.com`
-- [ ] **Claude:** smoke test: health, sign-up with terms, sign-in, a church application upload, admin sign-in through Access, admin refused without Access
+- [ ] **Claude:** smoke test: health, sign-up with terms, sign-in, a church application upload, admin sign-in with the Turnstile check, admin sign-in refused without it
 - [ ] Confirm the API sleeps when idle (min instances 0)
 - [ ] Delete the two never-expiring Firebase admin keys once push works from `teen-runtime`
 - [ ] Restrict the Firebase API keys to the app package / bundle ID / domains

@@ -1,5 +1,5 @@
 {
-  "frontendHostname": "tba.elastrocloud.com",
-  "adminHostname": "admin.tba.elastrocloud.com",
+  "frontendHostname": "tba.askadonai.com",
+  "adminHostname": "admin.tba.askadonai.com",
   "accessProtection": "staff-login"
 }

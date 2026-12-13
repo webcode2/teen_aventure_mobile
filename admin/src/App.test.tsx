@@ -618,9 +618,10 @@ describe('Teen Bible Adventures Admin', () => {
       await userEvent.click(updateRoleButtons[1]); // Brother James
       expect(await screen.findByText(/Update Ministry Roles: Brother James/i)).toBeTruthy();
 
-      // Check Chaperone role as well
-      const chaperoneCheckbox = screen.getByLabelText(/CHAPERONE — Teenager event helper & chaperone/i);
-      await userEvent.click(chaperoneCheckbox);
+      // Chaperone and Pastor nominee were removed; only three church roles are offered.
+      expect(screen.queryByLabelText(/CHAPERONE/i)).toBeNull();
+      expect(screen.queryByLabelText(/NOMINEE/i)).toBeNull();
+      await userEvent.click(screen.getByLabelText(/CHILDRENS_CHURCH_LEAD — Department coordinator/i));
       await userEvent.click(screen.getByRole('button', { name: 'Save Roles' }));
 
       // 3. Restrict and Reactivate user

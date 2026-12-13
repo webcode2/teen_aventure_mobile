@@ -53,7 +53,6 @@ type Audience =
   | 'teachers'
   | 'pastors'
   | 'ministry_leads'
-  | 'chaperones'
   | 'church_staff';
 
 const CHANNELS: { id: Channel; label: string; hint: string }[] = [
@@ -76,7 +75,6 @@ const AUDIENCES: {
   { id: 'teachers', label: 'Teachers', hint: 'Teachers who use the app', appPush: true },
   { id: 'pastors', label: 'Pastors', hint: 'Email only — not on the app', appPush: false },
   { id: 'ministry_leads', label: "Children's ministry leads", hint: 'Email only — not on the app', appPush: false },
-  { id: 'chaperones', label: 'Chaperones', hint: 'Email only — not on the app', appPush: false },
   { id: 'church_staff', label: 'All church staff', hint: 'Email only — includes non-app roles', appPush: false },
 ];
 

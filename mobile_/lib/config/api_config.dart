@@ -12,8 +12,9 @@ class ApiConfig {
   /// Cloudflare Tunnel domain (app.elastrocloud.com).
   static const String tunnelBaseUrl = 'https://app.elastrocloud.com';
 
-  /// Cloudflare public origin: public CMS reads use R2; other API calls proxy to Google.
-  static const String liveBaseUrl = 'https://tba.elastrocloud.com';
+  /// Cloudflare Worker on the client domain: public CMS reads come from R2; every other
+  /// /api call is proxied to the Google Cloud Run API in London.
+  static const String liveBaseUrl = 'https://tba.askadonai.com';
 
   /// Backend on your computer, reachable from a phone on the same Wi-Fi.
   /// Update when your computer's LAN IP changes (`hostname -I`). Release builds block
@@ -24,7 +25,7 @@ class ApiConfig {
   static const String localWebBaseUrl = 'http://127.0.0.1:8080';
 
   static const String webBaseUrl = String.fromEnvironment(
-    'WEB_BASE_URL', defaultValue: 'https://tba.elastrocloud.com',
+    'WEB_BASE_URL', defaultValue: 'https://tba.askadonai.com',
   );
 
   static const String _override = String.fromEnvironment('API_BASE_URL');

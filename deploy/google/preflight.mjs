@@ -11,10 +11,11 @@ export function validateRuntime(values) {
   if (!['postgres','postgresql'].includes(values.DATABASE)) errors.push('DATABASE must explicitly select postgres.');
   if (values.PRIVATE_UPLOAD_DRIVER !== 'r2') errors.push('PRIVATE_UPLOAD_DRIVER must be r2.');
   if (!['false','0',false,0].includes(values.ALLOW_PUZZLE_STAGING_HEADER)) errors.push('ALLOW_PUZZLE_STAGING_HEADER must be false.');
-  // Cloudflare Access keeps the admin login off the public internet; the API refuses staff without it.
-  const team = typeof values.CF_ACCESS_TEAM_DOMAIN === 'string' ? values.CF_ACCESS_TEAM_DOMAIN.trim() : '';
-  if (!/^[a-z0-9-]+\.cloudflareaccess\.com$/i.test(team)) errors.push('CF_ACCESS_TEAM_DOMAIN must be your Cloudflare Access team domain (e.g. yourteam.cloudflareaccess.com).');
-  if (typeof values.CF_ACCESS_AUD !== 'string' || !/^[a-f0-9]{64}$/i.test(values.CF_ACCESS_AUD.trim())) errors.push('CF_ACCESS_AUD must be the admin Access application\'s Audience (AUD) tag.');
+  // Cloudflare Access was removed (2026-12-12): staff sign in with email, password and Turnstile.
+  // A leftover CF_ACCESS_* value would look like protection that no longer exists.
+  for (const key of Object.keys(values)) if (key.startsWith('CF_ACCESS_')) errors.push(`${key} is no longer used (Cloudflare Access was removed): delete it.`);
+  // Staff sign-in needs Cloudflare's human check; the matching secret comes from Secret Manager.
+  if (typeof values.TURNSTILE_SITE_KEY !== 'string' || !/^0x[A-Za-z0-9_-]{16,}$/.test(values.TURNSTILE_SITE_KEY.trim())) errors.push('TURNSTILE_SITE_KEY must be the Cloudflare Turnstile site key (starts with 0x).');
   for (const key of ['FIREBASE_PROJECT_ID','R2_ACCOUNT_ID','R2_BUCKET','R2_PUBLIC_BUCKET']) if (typeof values[key] !== 'string' || !values[key].trim() || /YOUR-|PLACEHOLDER/i.test(values[key])) errors.push(`${key} must be configured.`);
   const origin = (value) => { try { const url = new URL(value);return url.protocol === 'https:' && !url.username && !url.password && !url.search && !url.hash && url.pathname === '/' && !['localhost','127.0.0.1'].includes(url.hostname) && !/YOUR-|PLACEHOLDER/i.test(url.hostname); } catch { return false; } };
   if (values.R2_BUCKET && values.R2_BUCKET === values.R2_PUBLIC_BUCKET) errors.push('Public assets and private identity documents must use different buckets.');
