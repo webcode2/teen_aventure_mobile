@@ -6,7 +6,6 @@ import { useNavigate } from 'react-router';
 import { publicApi } from './api';
 import { PublicLayout, GooglePlayButton, AppStoreButton } from './public-shell';
 import { WorldMapBackground } from './pages-contact';
-import { safeHref } from './safe-html';
 import { AppShowcase } from './phone-mockup';
 
 /** One week in the app, as a teen meets it. */
