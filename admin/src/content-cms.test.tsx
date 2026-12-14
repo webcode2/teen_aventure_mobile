@@ -28,9 +28,9 @@ describe('content studio', () => {
     await screen.findByDisplayValue(DEFAULT_LANDING_CONTENT.hero.title);
     await select('Contact page');
     expect(screen.getByDisplayValue('Contact heading')).toBeTruthy();
-    expect(screen.queryByDisplayValue('fellowship@askhub.org')).toBeNull();
+    expect(screen.queryByDisplayValue('fellowship@askadonai.com')).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: /^Contact emails/ }));
-    const email = screen.getByDisplayValue('fellowship@askhub.org');
+    const email = screen.getByDisplayValue('fellowship@askadonai.com');
     await userEvent.clear(email); await userEvent.type(email, 'team@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
     await screen.findByText('Saved to the live platform.');
@@ -98,7 +98,7 @@ describe('content studio', () => {
     await select('Onboarding steps');
     await userEvent.click(screen.getByRole('button', { name: 'Move item 2 up' }));
     const draft = JSON.parse(localStorage.getItem('askhub_cms_draft_web')!);
-    expect(draft.onboarding.steps[0].title).toBe('Download Mobile App');
+    expect(draft.onboarding.steps[0].title).toBe('Download the app');
     expect(draft.hero).toEqual(DEFAULT_LANDING_CONTENT.hero);
     await userEvent.click(screen.getByRole('button', { name: 'Add item' }));
     expect(screen.getByDisplayValue('New item')).toBeTruthy();
@@ -111,7 +111,7 @@ describe('content studio', () => {
   });
   it('searches newly editable hardcoded sections', async () => {
     vi.mocked(api).mockResolvedValue({});open();
-    await userEvent.type(screen.getByRole('textbox', { name: 'Search sections and text' }), 'Uncompromising');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Search sections and text' }), 'teen safety');
     await screen.findByDisplayValue(DEFAULT_LANDING_CONTENT.safeguarding.title);
     expect(screen.getAllByRole('heading', { name: 'Safeguarding' }).length).toBeGreaterThan(0);
   });

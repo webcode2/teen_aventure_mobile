@@ -5,31 +5,31 @@ export const LANDING_EXTRA = {
   ...PUBLIC_PAGE_COPY,
   ministryPage: DEFAULT_MINISTRY_COPY,
   header: {
-    banner: 'Faith-Rooted Christian Discipleship for Teenagers & Families • 100% Ad-Free',
+    banner: 'Weekly Bible quests for teens and their families. No ads.',
     missionLink: 'Learn About Our Christian Mission →',
     signInLabel: 'Sign up / Login',
   },
   mission: {
-    title: 'A Faith-Filled Digital Sanctuary for Today’s Christian Youth.',
+    title: 'Built to make Bible reading a weekly habit',
     actionLabel: 'Start Weekly Quests',
     benefits: [
-      'Active scripture journeys: 52 weekly guided Bible quests with reflection questions.',
-      'Engaging video teachings that unpack biblical truth for everyday teen challenges.',
-      'Creative Bible puzzles that make learning enjoyable.',
-      'Family study passes with instant barcode cards for Christian households and study circles.',
+      '52 weekly quests, each with a Bible passage and reflection questions.',
+      'Short video lessons on the questions teens actually face.',
+      'Bible crosswords and matching games.',
+      'One family code that links parents and teens.',
     ],
   },
   onboarding: {
     steps: [
-      { title: 'Get Your Study Pass', description: 'Families and youth study circles receive a unique 6-character pass code or barcode card to connect together.' },
-      { title: 'Download Mobile App', description: 'Parents and teens download the Teen Bible Adventures app for Android or iOS, and scan the pass code.' },
-      { title: 'Grow in Faith Together', description: 'Complete weekly quests, solve creative scripture puzzles, and build lifelong Christian habits.' },
+      { title: 'Get your code', description: 'Your church or youth leader gives you a 6-character code, or you set up your family in the app.' },
+      { title: 'Download the app', description: 'Install Teen Bible Adventures on Android or iPhone and enter the code.' },
+      { title: 'Start week 1', description: 'Do the first quest together, then keep going one week at a time.' },
     ],
   },
   safeguarding: {
-    title: 'Uncompromising Commitment to Teen & Family Safety',
-    description: 'We adhere strictly to COPPA (US), Age-Appropriate Design Code (UK), and national child safety regulations. Children under 13 cannot create unverified accounts; teen logins remain parent-managed; and all family safety reports remain strictly confidential.',
-    actionLabel: 'Safety & Privacy Policy →',
+    title: 'Built for teen safety',
+    description: 'We follow child online safety and privacy laws wherever families use the app. Children under 13 cannot create unverified accounts; teen logins remain parent-managed; and all family safety reports remain strictly confidential.',
+    actionLabel: 'Read our safety and privacy policy',
   },
   layout: { hero: true, pillars: true, mission: true, onboarding: true, safeguarding: true },
 };

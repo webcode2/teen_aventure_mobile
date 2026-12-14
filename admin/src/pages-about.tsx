@@ -148,8 +148,8 @@ export function AboutPage({ content }: { content?: Record<string, string> } = {}
             <div className="space-y-4 text-sm sm:text-base text-text-2 leading-relaxed">
               <p>{pageCopy['todaysTeenagersLiveInAHyperconnectedDigital']}</p>
               <p>
-                <strong>{pageCopy['teenBibleAdventures']}</strong>{pageCopy['sawAnUrgentNeedNotToFight']}</p>
-              <p>{pageCopy['ratherThanPassiveReadingOrDisconnectedQuizzes']}<em>{pageCopy['teenBibleAdventures28']}</em>{pageCopy['immersesYouthInWeeklyBiblicalNarrativeQuests']}</p>
+                <strong>{pageCopy['teenBibleAdventures']}</strong>{' '}{pageCopy['sawAnUrgentNeedNotToFight']}</p>
+              <p>{pageCopy['ratherThanPassiveReadingOrDisconnectedQuizzes']}{' '}<em>{pageCopy['teenBibleAdventures28']}</em>{' '}{pageCopy['immersesYouthInWeeklyBiblicalNarrativeQuests']}</p>
             </div>
           </div>
         </div>

@@ -4,10 +4,26 @@ import { mergeCms, safeCmsUrl } from './cms-fields';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { publicApi } from './api';
-import { ChurchJoinBarcodeCard } from './barcode';
 import { PublicLayout, GooglePlayButton, AppStoreButton } from './public-shell';
 import { WorldMapBackground } from './pages-contact';
 import { safeHref } from './safe-html';
+import { AppShowcase } from './phone-mockup';
+
+/** One week in the app, as a teen meets it. */
+const WEEK_ITEMS = [
+  { verb: 'Read', detail: 'A Bible passage for the week' },
+  { verb: 'Watch', detail: 'A short video lesson on it' },
+  { verb: 'Play', detail: 'A scripture crossword or matching game' },
+  { verb: 'Answer', detail: 'A quiz on what they read' },
+];
+
+/** What a guardian can do from the family account. */
+const PARENT_VIEW = [
+  { title: 'Points and streaks', detail: 'How much each teen has done, and how many days in a row.' },
+  { title: 'Weekly quests', detail: 'Which weeks they have finished and what comes next.' },
+  { title: 'Cheers', detail: 'Send encouragement when they finish a quest.' },
+  { title: 'Sign-in control', detail: 'Turn your teen’s own sign-in on or off at any time.' },
+];
 
 function ShieldCheckIcon() {
   return (
@@ -94,10 +110,10 @@ export const DEFAULT_LANDING_CONTENT: typeof LANDING_EXTRA & Required<{
 }> = {
   ...LANDING_EXTRA,
   hero: {
-    badge: 'Biblical Discipleship for the Next Generation',
-    title: 'Nurturing Christian Teens Through Biblical Truth & Faith Adventures.',
+    badge: '',
+    title: "Help your teen know God’s Word, one week at a time",
     subtitle:
-      'Teen Bible Adventures inspires Christian teenagers and families through structured weekly scripture quests, video reflections, interactive Bible quizzes, and engaging scripture puzzles.',
+      "Each week your teen reads a Bible passage, watches a short video lesson, plays a scripture game and takes a quiz. You follow their progress from your own account.",
     primaryCtaHref: '#quests',
     secondaryCtaHref: '/about',
     abiUrl: '/abi.png',
@@ -106,38 +122,34 @@ export const DEFAULT_LANDING_CONTENT: typeof LANDING_EXTRA & Required<{
     secondaryCta: 'Our Christian Mission',
   },
   pillars: {
-    eyebrow: 'Core Foundations',
-    title: 'Everything Christian Youth & Families Need to Grow in Faith',
-    subtitle:
-      'Built specifically for adolescent Christian spiritual growth — engaging for teenagers, reassuring for parents, and centered on Christ.',
+    eyebrow: '',
+    title: 'What’s in the app',
+    subtitle: 'Made for teens and the parents and youth leaders who walk with them.',
     seek: {
-      title: 'Weekly Scripture Quests',
-      description:
-        'Scheduled curriculum featuring scripture reading passages, curated video reflections, and 4-option objective quizzes that build biblical literacy.',
+      title: 'Weekly Bible quests',
+      description: '52 weeks of guided quests: a Bible passage, a short video lesson and a quiz on what they read.',
     },
     connect: {
-      title: 'Christian Fellowship',
-      description:
-        'Connect with Christian friends, youth mentors, and family study circles to walk together in daily faith, encouragement, and scripture reading.',
+      title: 'Family and church groups',
+      description: 'Join your family or youth group with a 6-character code and see each other’s weekly progress.',
     },
     grow: {
-      title: 'Family Safeguarding',
-      description:
-        "Confidential, ad-free environment where parents retain full oversight of their teens' accounts, protecting their digital spiritual journey.",
+      title: 'Parents stay in charge',
+      description: 'No ads. Parents set up teen accounts, follow their progress and decide whether they sign in on their own.',
     },
   },
   passSection: {
-    badge: 'Getting Started',
-    title: 'How Christian Teens & Families Journey Together',
-    description: 'Simple, safe, and engaging. Begin your weekly scripture adventure in three easy steps.',
+    badge: '',
+    title: 'How to get started',
+    description: 'Three steps for families and youth groups.',
   },
   about: {
     mission: 'To spark lifelong faith in adolescents through Christ-centered discipleship.',
     vision: "Every teen anchored in God's Truth, walking in wisdom and Christian community.",
   },
   footer: {
-    tagline: 'Teen Bible Adventures — An AskAdonai Ministry Product',
-    supportEmail: 'support@askhub.app',
+    tagline: '',
+    supportEmail: 'support@askadonai.com',
     copyright: '© 2026 Teen Bible Adventures. All rights reserved.',
   },
 };
@@ -231,13 +243,6 @@ export function LandingPageSections({
 }: LandingPageSectionsProps) {
   const navigate = useNavigate();
   const copy = mergeLandingContent(content);
-
-  const primaryCtaClass = stacked
-    ? 'w-full justify-center px-5 py-3 rounded-xl bg-navy text-white text-xs font-bold shadow-card inline-flex items-center gap-2'
-    : 'px-8 py-4 rounded-xl bg-navy hover:bg-teal text-white text-sm font-bold shadow-card transition-all inline-flex items-center gap-2';
-  const secondaryCtaClass = stacked
-    ? 'w-full justify-center px-5 py-3 rounded-xl border border-border bg-surface text-navy text-xs font-bold shadow-xs inline-flex'
-    : 'px-8 py-4 rounded-xl border border-border bg-surface hover:bg-surface-2 text-navy text-sm font-bold transition-all shadow-xs';
 
   return (
     <>
@@ -385,59 +390,41 @@ export function LandingPageSections({
                 </figure>
               </div>
 
-              <div
-                className={`mt-2 flex items-center justify-center gap-3 ${
-                  stacked ? 'w-full flex-col' : 'flex-wrap gap-4'
-                }`}
-              >
-                {interactive ? (
-                  <a href={safeHref(copy.hero.primaryCtaHref)} className={`${primaryCtaClass} cursor-pointer hover:-translate-y-0.5 hover:shadow-lg`}>
-                    <span>{copy.hero.primaryCta}</span>
-                    <span>→</span>
-                  </a>
-                ) : (
-                  <span className={primaryCtaClass}>
-                    <span>{copy.hero.primaryCta}</span>
-                    <span>→</span>
-                  </span>
-                )}
+              {/* The page's main job: get the app. Churches get their own quiet way in underneath. */}
+              <div className={`mt-2 flex w-full flex-col items-center gap-4 ${stacked ? '' : 'max-w-md'}`}>
+                <div className={`grid w-full gap-3 ${stacked ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
+                  <GooglePlayButton className="!bg-navy hover:!bg-teal !text-white !py-3 !px-4 w-full justify-center min-h-12" />
+                  <AppStoreButton className="!bg-navy hover:!bg-teal !text-white !py-3 !px-4 w-full justify-center min-h-12" />
+                </div>
                 {interactive ? (
                   <button
                     type="button"
-                    onClick={() => { const href = safeHref(copy.hero.secondaryCtaHref, '/'); if (href.startsWith('/')) navigate(href); else window.location.assign(href); }}
-                    className={`${secondaryCtaClass} cursor-pointer hover:-translate-y-0.5`}
+                    onClick={() => navigate('/ministry')}
+                    className="inline-flex min-h-11 items-center px-2 text-sm text-text-2 underline decoration-teal/50 underline-offset-4 hover:text-navy cursor-pointer"
                   >
-                    {copy.hero.secondaryCta}
+                    Lead a church or youth group? Set up your ministry
                   </button>
                 ) : (
-                  <span className={secondaryCtaClass}>{copy.hero.secondaryCta}</span>
+                  <span className="text-sm text-text-2 underline decoration-teal/50 underline-offset-4">
+                    Lead a church or youth group? Set up your ministry
+                  </span>
                 )}
               </div>
 
-              <div
-                className={`mt-4 grid w-full max-w-2xl gap-6 border-t border-border/60 pt-8 text-left ${
-                  stacked ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4 gap-8 pt-10'
+              {/* What a week actually holds, in place of slogan stats. */}
+              <ul
+                aria-label="Each week in the app"
+                className={`mt-4 grid w-full max-w-2xl list-none gap-6 border-t border-border/60 p-0 pt-8 text-left ${
+                  stacked ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-8 pt-10'
                 }`}
               >
-                <div className="flex flex-col gap-1.5">
-                  <span className={`font-black text-navy ${stacked ? 'text-xl' : 'text-2xl sm:text-3xl'}`}>52 Weeks</span>
-                  <span className="text-xs text-text-2 font-medium leading-relaxed">Annual quest journey</span>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <span className={`font-black text-teal ${stacked ? 'text-xl' : 'text-2xl sm:text-3xl'}`}>100% Biblical</span>
-                  <span className="text-xs text-text-2 font-medium leading-relaxed">Scripture-rooted truth</span>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <span className={`font-black text-navy ${stacked ? 'text-xl' : 'text-2xl sm:text-3xl'}`}>Protected</span>
-                  <span className="text-xs text-text-2 font-medium leading-relaxed">
-                    Safe &amp; ad-free for kids and families
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <span className={`font-black text-gold ${stacked ? 'text-xl' : 'text-2xl sm:text-3xl'}`}>Interactive</span>
-                  <span className="text-xs text-text-2 font-medium leading-relaxed">Quizzes &amp; Bible puzzles</span>
-                </div>
-              </div>
+                {WEEK_ITEMS.map(item => (
+                  <li key={item.verb} className="flex flex-col gap-1">
+                    <span className={`font-black text-navy ${stacked ? 'text-lg' : 'text-xl sm:text-2xl'}`}>{item.verb}</span>
+                    <span className="text-sm leading-snug text-text-2">{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {!stacked ? (
@@ -459,15 +446,23 @@ export function LandingPageSections({
         </div>
       </section>
 
-      {/* 3 Pillars */}
+      {/* 3 Pillars, beside the app itself */}
       <section
         data-cms-section="pillars"
         hidden={!copy.layout.pillars}
         id="quests"
-        className={`bg-surface border-b border-border/60 ${stacked ? 'py-12 px-4' : 'py-16 sm:py-24 px-4 sm:px-8'}`}
+        className={`overflow-hidden bg-surface border-b border-border/60 ${stacked ? 'py-12 px-4' : 'py-16 sm:py-24 px-4 sm:px-8'}`}
       >
-        <div className={`max-w-6xl mx-auto flex flex-col ${stacked ? 'gap-8' : 'gap-12'}`}>
-          <div className="text-center max-w-3xl mx-auto flex flex-col gap-3">
+        <div
+          className={`max-w-6xl mx-auto grid items-center ${
+            stacked ? 'grid-cols-1 gap-8' : 'grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10'
+          }`}
+        >
+          <div
+            className={`flex flex-col gap-3 ${
+              stacked ? 'text-center' : 'mx-auto max-w-3xl text-center lg:col-span-6 lg:mx-0 lg:self-end lg:text-left'
+            }`}
+          >
             {copy.pillars.eyebrow ? (
               <span className="text-sm font-bold uppercase tracking-widest text-teal">{copy.pillars.eyebrow}</span>
             ) : null}
@@ -483,41 +478,25 @@ export function LandingPageSections({
             </p>
           </div>
 
-          <div
-            className={`grid gap-4 ${
-              stacked ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-3 gap-6'
-            }`}
-          >
-            <div className="p-5 rounded-2xl bg-cream border border-border/80 flex flex-col gap-3 shadow-xs">
-              <div className="h-11 w-11 rounded-xl bg-teal-tint text-teal flex items-center justify-center shrink-0">
-                <BookHeartIcon />
-              </div>
-              <h3 className={`font-extrabold text-navy ${stacked ? 'text-base' : 'text-lg sm:text-xl'}`}>
-                {copy.pillars.seek.title}
-              </h3>
-              <p className="text-sm text-text-2 leading-relaxed">{copy.pillars.seek.description}</p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-cream border border-border/80 flex flex-col gap-3 shadow-xs">
-              <div className="h-11 w-11 rounded-xl bg-sage text-forest flex items-center justify-center shrink-0">
-                <UsersIcon />
-              </div>
-              <h3 className={`font-extrabold text-navy ${stacked ? 'text-base' : 'text-lg sm:text-xl'}`}>
-                {copy.pillars.connect.title}
-              </h3>
-              <p className="text-sm text-text-2 leading-relaxed">{copy.pillars.connect.description}</p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-cream border border-border/80 flex flex-col gap-3 shadow-xs">
-              <div className="h-11 w-11 rounded-xl bg-gold/20 text-navy flex items-center justify-center shrink-0">
-                <ShieldCheckIcon />
-              </div>
-              <h3 className={`font-extrabold text-navy ${stacked ? 'text-base' : 'text-lg sm:text-xl'}`}>
-                {copy.pillars.grow.title}
-              </h3>
-              <p className="text-sm text-text-2 leading-relaxed">{copy.pillars.grow.description}</p>
-            </div>
+          <div className={stacked ? '' : 'lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1'}>
+            <AppShowcase compact={stacked} />
           </div>
+
+          <ul className={`flex flex-col gap-4 ${stacked ? '' : 'lg:col-span-6 lg:self-start'}`}>
+            {[
+              { icon: <BookHeartIcon />, tile: 'bg-teal-tint text-teal', item: copy.pillars.seek },
+              { icon: <UsersIcon />, tile: 'bg-sage text-forest', item: copy.pillars.connect },
+              { icon: <ShieldCheckIcon />, tile: 'bg-gold/20 text-navy', item: copy.pillars.grow },
+            ].map(({ icon, tile, item }) => (
+              <li key={item.title} className="flex gap-4 rounded-2xl border border-border/80 bg-cream p-5 shadow-xs">
+                <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tile}`}>{icon}</div>
+                <div className="flex flex-col gap-1.5">
+                  <h3 className={`font-extrabold text-navy ${stacked ? 'text-base' : 'text-lg sm:text-xl'}`}>{item.title}</h3>
+                  <p className="text-sm text-text-2 leading-relaxed">{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -557,34 +536,28 @@ export function LandingPageSections({
               {copy.mission.benefits.map((benefit, index) => <li key={index} className="flex items-start gap-2.5"><span aria-hidden className="text-teal">✓</span><span>{benefit}</span></li>)}
             </ul>
 
-            <div className={`pt-2 flex gap-3 ${stacked ? 'w-full flex-col' : 'flex-wrap items-center'}`}>
-              <div className={`items-stretch gap-3 ${stacked ? 'flex w-full flex-col' : 'hidden lg:flex items-center'}`}>
-                <GooglePlayButton className="!bg-navy hover:!bg-teal !text-white !py-2.5 !px-3.5 text-xs w-full justify-start" />
-                <AppStoreButton className="!bg-navy hover:!bg-teal !text-white !py-2.5 !px-3.5 text-xs w-full justify-start" />
-              </div>
-              {interactive ? (
-                <a
-                  href="#quests"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-navy/20 bg-surface hover:bg-surface-2 text-navy font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-xs hover:shadow-md"
-                >
-                  <span>{copy.mission.actionLabel}</span>
-                  <span>→</span>
-                </a>
-              ) : (
-                <span className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-navy/20 bg-surface text-navy font-bold text-xs shadow-xs">
-                  <span>{copy.mission.actionLabel}</span>
-                  <span>→</span>
-                </span>
-              )}
+            {/* Store buttons: stacked full-width on phones, side by side from sm up. */}
+            <div className={`pt-2 grid w-full gap-3 ${stacked ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 sm:max-w-md'}`}>
+              <GooglePlayButton className="!bg-navy hover:!bg-teal !text-white !py-2.5 !px-3.5 text-xs w-full justify-center sm:justify-start" />
+              <AppStoreButton className="!bg-navy hover:!bg-teal !text-white !py-2.5 !px-3.5 text-xs w-full justify-center sm:justify-start" />
             </div>
           </div>
 
           <div className={`flex justify-center ${stacked ? '' : 'lg:col-span-5'}`}>
             <div className="w-full">
-              <ChurchJoinBarcodeCard
-                joinCode="FAITH52"
-                churchName="Christian Discipleship Circle"
-              />
+              {/* Replaces a sample join pass whose QR led to a group that does not exist. */}
+              <aside className="w-full max-w-md rounded-2xl border border-border/80 bg-surface p-6 sm:p-7">
+                <h3 className="text-lg font-extrabold text-navy">What parents see</h3>
+                <p className="mt-1 text-sm text-text-2">Your teen’s account sits inside your family, so you can follow along.</p>
+                <ul className="mt-5 flex list-none flex-col gap-4 p-0">
+                  {PARENT_VIEW.map(item => (
+                    <li key={item.title} className="flex flex-col gap-0.5 border-l-2 border-teal/40 pl-3">
+                      <span className="text-sm font-bold text-navy">{item.title}</span>
+                      <span className="text-sm leading-snug text-text-2">{item.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
             </div>
           </div>
         </div>
@@ -637,27 +610,29 @@ export function LandingPageSections({
         className={`bg-cream border-b border-border/60 ${stacked ? 'py-10 px-4' : 'py-16 px-4 sm:px-8'}`}
       >
         <div
-          className={`max-w-4xl mx-auto flex items-center gap-5 p-5 rounded-2xl bg-surface border border-border shadow-xs ${
-            stacked ? 'flex-col text-center' : 'flex-col sm:flex-row p-6 sm:p-8 gap-6'
+          className={`max-w-4xl mx-auto flex flex-col items-center text-center rounded-2xl bg-surface border border-border shadow-xs ${
+            stacked ? 'gap-4 p-5' : 'gap-5 p-6 sm:p-10'
           }`}
         >
-          <div className="h-14 w-14 rounded-2xl bg-teal-tint text-teal flex items-center justify-center shrink-0">
-            <ShieldCheckIcon />
-          </div>
-          <div className="flex-1">
+          {/* Icon and title together on one row */}
+          <div className="flex items-center justify-center gap-3">
+            <div className="h-12 w-12 rounded-2xl bg-teal-tint text-teal flex items-center justify-center shrink-0">
+              <ShieldCheckIcon />
+            </div>
             <h3 className="text-lg sm:text-xl font-extrabold text-navy">
               {copy.safeguarding.title}
             </h3>
-            <p className="text-sm sm:text-base text-text-2 mt-2 leading-relaxed">
-              {copy.safeguarding.description}
-            </p>
           </div>
+          <p className="max-w-2xl text-sm sm:text-base text-text-2 leading-relaxed">
+            {copy.safeguarding.description}
+          </p>
+          <div className={`flex justify-center pt-1 ${stacked ? 'w-full' : 'w-full sm:w-auto'}`}>
           {interactive ? (
             <button
               type="button"
               onClick={() => navigate('/privacy')}
-              className={`px-5 py-3 rounded-xl bg-navy hover:bg-teal text-white text-xs sm:text-sm font-bold shrink-0 transition-colors cursor-pointer shadow-xs ${
-                stacked ? 'w-full' : ''
+              className={`min-h-11 px-6 py-3 rounded-xl bg-navy hover:bg-teal text-white text-xs sm:text-sm font-bold shrink-0 transition-colors cursor-pointer shadow-xs ${
+                stacked ? 'w-full' : 'w-full sm:w-auto'
               }`}
             >
               {copy.safeguarding.actionLabel}
@@ -671,6 +646,7 @@ export function LandingPageSections({
               {copy.safeguarding.actionLabel}
             </span>
           )}
+          </div>
         </div>
       </section>
     </>

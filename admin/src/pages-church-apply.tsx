@@ -15,6 +15,7 @@ import {
 import { PastorPortalPage } from './pages-pastor';
 import { PublicLayout } from './public-shell';
 import { PasswordInput, Alert, Brand, Field, Button } from './ui';
+import { MINISTRY_LOGIN_ACTION, useTurnstile } from './turnstile';
 
 const fieldClass =
   'rounded-xl border border-border bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-teal focus:ring-2 focus:ring-teal/20';
@@ -90,6 +91,7 @@ export function ChurchApplyPage() {
   const [name, setName] = useState('');
   const [title, setTitle] = useState<(typeof MINISTRY_TITLES)[number]['value']>('PASTOR');
   const [email, setEmail] = useState('');
+  const human = useTurnstile(MINISTRY_LOGIN_ACTION);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [code, setCode] = useState('');
@@ -175,21 +177,27 @@ export function ChurchApplyPage() {
 
   async function signIn(event: FormEvent) {
     event.preventDefault();
+    if (human.required && !human.token) {
+      setError('Please complete the human check first.');
+      return;
+    }
     setBusy(true);
     setError('');
     try {
-      const res = await publicWrite<{ token: string }>('/api/church-applications/session', { email, password });
+      const res = await publicWrite<{ token: string }>('/api/church-applications/session', { email, password, ...(human.token ? { turnstileToken: human.token } : {}) });
       setApplicantToken(res.token);
       await loadMine();
     } catch {
       // Approved leaders use the same /ministry sign-in; fall through to portal auth.
+      // Each human-check token works once, so the second request waits for a fresh one.
       try {
-        const res = await pastorLogin(email, password);
+        const res = await pastorLogin(email, password, (await human.fresh()) || undefined);
         const me = await api<{ churchId?: string }>('/api/auth/me');
         const churchId = me.churchId || res.user.churchId;
         navigate(churchId ? `/ministry/${churchId}/families` : '/ministry', { replace: true });
       } catch (e: unknown) {
         setError(e instanceof Error ? e.message : 'Could not sign in');
+        human.reset();
       }
     } finally {
       setBusy(false);
@@ -518,21 +526,21 @@ export function ChurchApplyPage() {
   }
 
   const gateInputClass =
-    'w-full rounded-xl border border-border bg-cream px-3 py-2 text-xs text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal';
+    'w-full min-h-12 rounded-xl border border-border bg-cream px-4 py-3 text-base sm:text-sm font-normal text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal';
 
   return (
     <PublicLayout activeTab="portal">
       <MinistryCopy>{copy => <>
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 p-4 sm:p-8 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <MinistryIntro />
 
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-8">
+          <div className="flex flex-col gap-7 rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-10">
             <div>
-              <h2 className="text-xl font-bold tracking-tight text-navy">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-navy">
                 {mode === 'signup' ? 'Create ministry account' : mode === 'check-email' ? 'Verify email' : copy.signInTitle}
               </h2>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 {mode === 'signup'
                   ? 'Register to apply for a ministry. This account is not for the mobile app.'
                   : mode === 'check-email'
@@ -544,9 +552,9 @@ export function ChurchApplyPage() {
             {!ready ? (
               <p className="text-xs text-muted">Loading…</p>
             ) : mode === 'signup' ? (
-              <form onSubmit={createAccount} className="flex flex-col gap-3.5">
+              <form onSubmit={createAccount} className="flex flex-col gap-5">
                 {error ? <Alert kind="error">{error}</Alert> : null}
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>Your name</span>
                   <input
                     className={gateInputClass}
@@ -557,7 +565,7 @@ export function ChurchApplyPage() {
                     autoComplete="name"
                   />
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>Your title</span>
                   <select
                     className={gateInputClass}
@@ -573,7 +581,7 @@ export function ChurchApplyPage() {
                   </select>
                   <span className="font-medium text-muted">How your ministry home addresses you.</span>
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>{copy.emailLabel}</span>
                   <input
                     type="email"
@@ -585,7 +593,7 @@ export function ChurchApplyPage() {
                     autoComplete="email"
                   />
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>{copy.passwordLabel}</span>
                   <PasswordInput
                     className={gateInputClass}
@@ -598,7 +606,7 @@ export function ChurchApplyPage() {
                   />
                   <span className="font-medium text-muted">At least 8 characters. Not for the mobile app.</span>
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>Confirm password</span>
                   <PasswordInput
                     className={gateInputClass}
@@ -610,12 +618,12 @@ export function ChurchApplyPage() {
                     autoComplete="new-password"
                   />
                 </label>
-                <Button size="lg" className="mt-1 w-full" type="submit" disabled={busy}>
+                <Button size="lg" className="mt-2 min-h-12 w-full" type="submit" disabled={busy}>
                   {busy ? 'Creating…' : 'Create account'}
                 </Button>
                 <button
                   type="button"
-                  className="cursor-pointer text-center text-xs font-semibold text-teal"
+                  className="min-h-11 cursor-pointer text-center text-sm font-semibold text-teal"
                   onClick={() => {
                     setMode('signin');
                     setError('');
@@ -625,12 +633,12 @@ export function ChurchApplyPage() {
                 </button>
               </form>
             ) : mode === 'check-email' ? (
-              <form onSubmit={verifyCode} className="flex flex-col gap-3.5">
+              <form onSubmit={verifyCode} className="flex flex-col gap-5">
                 {error ? <Alert kind="error">{error}</Alert> : null}
                 <Alert kind="ok">
                   We sent a 5-letter code to {email}. This account cannot sign in to the mobile app.
                 </Alert>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>Verification code</span>
                   <input
                     className={`${gateInputClass} max-w-[9rem] text-center text-lg font-bold uppercase tracking-[0.35em]`}
@@ -645,7 +653,7 @@ export function ChurchApplyPage() {
                   />
                 </label>
                 {password.length < 8 ? (
-                  <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                  <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                     <span>Choose your password</span>
                     <PasswordInput
                       className={gateInputClass}
@@ -671,9 +679,9 @@ export function ChurchApplyPage() {
                 </button>
               </form>
             ) : (
-              <form onSubmit={signIn} className="flex flex-col gap-3.5">
+              <form onSubmit={signIn} className="flex flex-col gap-5">
                 {error ? <Alert kind="error">{error}</Alert> : null}
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>{copy.emailLabel}</span>
                   <input
                     type="email"
@@ -685,7 +693,7 @@ export function ChurchApplyPage() {
                     autoComplete="email"
                   />
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-navy">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-navy">
                   <span>{copy.passwordLabel}</span>
                   <PasswordInput
                     required
@@ -696,12 +704,14 @@ export function ChurchApplyPage() {
                     autoComplete="current-password"
                   />
                 </label>
-                <Button size="lg" className="mt-1 w-full" type="submit" disabled={busy}>
+                <div ref={human.container} data-testid="ministry-turnstile" className={human.required ? 'min-h-[65px]' : 'hidden'} />
+                {human.loadError ? <Alert kind="error">{human.loadError}</Alert> : null}
+                <Button size="lg" className="mt-2 min-h-12 w-full" type="submit" disabled={busy || (human.required && !human.token)}>
                   {busy ? copy.busyLabel : copy.submitLabel}
                 </Button>
                 <button
                   type="button"
-                  className="cursor-pointer text-center text-xs font-semibold text-teal"
+                  className="min-h-11 cursor-pointer text-center text-sm font-semibold text-teal"
                   onClick={() => {
                     setMode('signup');
                     setError('');

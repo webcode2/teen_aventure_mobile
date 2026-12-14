@@ -650,13 +650,17 @@ export function PastorPortalPage({
   }, [token, effectiveChurchId]);
 
   // Login handler
-  async function handleLogin(e: React.FormEvent) {
+  async function handleLogin(e: React.FormEvent, human: { required: boolean; token: string; reset: () => void }) {
     e.preventDefault();
+    if (human.required && !human.token) {
+      setLoginError('Please complete the human check first.');
+      return;
+    }
     setLoginBusy(true);
     setLoginError('');
 
     try {
-      const res = await pastorLogin(email, password);
+      const res = await pastorLogin(email, password, human.token || undefined);
       setToken(res.token);
       setPastorUser(res.user);
 
@@ -669,6 +673,7 @@ export function PastorPortalPage({
       }
     } catch (err: unknown) {
       setLoginError(err instanceof Error ? err.message : 'Ministry sign in failed');
+      human.reset();
     } finally {
       setLoginBusy(false);
     }

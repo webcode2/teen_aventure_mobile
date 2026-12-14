@@ -221,6 +221,29 @@ export function WorldMapBackground() {
   );
 }
 
+function CopyIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <rect width="14" height="14" x="8" y="8" rx="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+  );
+}
+
+function ChevronIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+/** One type scale for the page: Fredoka (the app's own face) for headings, the system face for reading. */
+const sectionTitle = 'font-display text-3xl font-semibold leading-tight tracking-tight text-navy sm:text-4xl';
+const fieldLabel = 'flex flex-col gap-2 text-sm font-semibold text-navy';
+const fieldInput =
+  'min-h-12 w-full rounded-xl border border-border bg-cream px-4 py-3 text-base font-normal text-navy placeholder:text-muted/80 transition-colors focus:border-teal focus:outline-none focus:ring-4 focus:ring-teal/15';
+
 export function ContactPage({ content }: { content?: Record<string, string> } = {}) {
   const pageCopy = usePageCopy('contactPage', content);
   const navigate = useNavigate();
@@ -263,282 +286,186 @@ export function ContactPage({ content }: { content?: Record<string, string> } = 
 
   const faqs = usePageCopy('faq').items;
 
+  const channels = [
+    { icon: <UsersIcon />, tile: 'bg-teal-tint text-teal', title: pageCopy['youthCirclesStudyGroups'], body: pageCopy['passCodesMultigroupSetupYouthCircleOnboarding'], email: pageCopy['fellowshipEmail'] },
+    { icon: <SmartphoneIcon />, tile: 'bg-gold/20 text-navy', title: pageCopy['appTechSupport'], body: pageCopy['deviceSyncBarcodeScanAssistanceAppBugs'], email: pageCopy['supportEmail'] },
+    { icon: <ShieldCheckIcon />, tile: 'bg-forest/15 text-forest', title: pageCopy['safeguardingPrivacy'], body: pageCopy['parentalConsentCoppaInquiriesDataErasure'], email: pageCopy['safetyEmail'] },
+    { icon: <MailIcon />, tile: 'bg-teal-tint text-teal', title: pageCopy['supportSponsorship'], body: pageCopy['ministrySponsorshipCurriculumSuggestionsPartnerships'], email: pageCopy['sponsorshipEmail'] },
+  ];
+
   return (
     <PublicLayout activeTab="contact">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-16 pb-16 sm:pt-20 sm:pb-20 px-4 sm:px-8 border-b border-border/60">
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border/60 px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
         <WorldMapBackground />
 
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center gap-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-tint border border-teal/20 text-teal text-xs font-bold tracking-wide">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal-tint px-4 py-1.5 text-sm font-semibold text-teal">
             <MailIcon />
             <span>{pageCopy['contactFellowshipSupport']}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black text-navy tracking-tight">{pageCopy['wereHereToHelp']}</h1>
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-navy sm:text-6xl">{pageCopy['wereHereToHelp']}</h1>
 
-          <p className="text-xs sm:text-sm text-muted max-w-xl leading-relaxed">{pageCopy['haveQuestionsAboutBringingTeenBibleAdventures']}</p>
+          <p className="max-w-2xl text-base leading-relaxed text-text-2 sm:text-lg">{pageCopy['haveQuestionsAboutBringingTeenBibleAdventures']}</p>
         </div>
       </section>
 
-      {/* Direct Contact Channels */}
-      <section className="py-12 px-4 sm:px-8 bg-surface border-b border-border/60">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Channel 1: Youth Circles & Study Groups */}
-            <div className="p-6 rounded-2xl bg-cream border border-border/80 flex flex-col justify-between gap-4 shadow-2xs hover:shadow-xs transition-shadow">
-              <div className="flex flex-col gap-2.5">
-                <div className="h-12 w-12 rounded-xl bg-teal-tint text-teal flex items-center justify-center shrink-0">
-                  <UsersIcon />
-                </div>
-                <h3 className="font-extrabold text-base sm:text-lg text-navy">{pageCopy['youthCirclesStudyGroups']}</h3>
-                <p className="text-sm text-text-2 leading-relaxed">{pageCopy['passCodesMultigroupSetupYouthCircleOnboarding']}</p>
+      {/* Direct contact channels */}
+      <section className="border-b border-border/60 bg-surface px-5 py-16 sm:px-8 sm:py-20">
+        <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {channels.map((channel, index) => (
+            <li key={`${index}-${channel.email}`} className="flex flex-col gap-5 rounded-2xl border border-border/80 bg-cream p-6 sm:p-7">
+              <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${channel.tile}`}>{channel.icon}</div>
+              <div className="flex flex-col gap-2">
+                <h3 className="font-display text-xl font-semibold leading-snug text-navy">{channel.title}</h3>
+                <p className="text-[15px] leading-relaxed text-text-2">{channel.body}</p>
               </div>
-              <div className="flex flex-col gap-1.5 pt-2 border-t border-border/60">
-                <span className="text-xs sm:text-sm font-bold text-teal font-mono">{pageCopy['fellowshipEmail']}</span>
+              <div className="mt-auto flex flex-col gap-1 border-t border-border/60 pt-4">
+                <span className="break-all text-sm font-semibold text-navy">{channel.email}</span>
                 <button
                   type="button"
-                  onClick={() => copyToClipboard(pageCopy['fellowshipEmail'])}
-                  className="text-left text-xs text-muted hover:text-navy cursor-pointer transition-colors"
+                  onClick={() => copyToClipboard(channel.email)}
+                  className="-mx-1 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-teal transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-teal"
                 >
-                  {copiedEmail === pageCopy['fellowshipEmail'] ? '✓ Copied!' : 'Click to copy email'}
+                  <CopyIcon />
+                  <span>{copiedEmail === channel.email ? '✓ Copied!' : 'Click to copy email'}</span>
                 </button>
               </div>
-            </div>
-
-            {/* Channel 2: App Support */}
-            <div className="p-6 rounded-2xl bg-cream border border-border/80 flex flex-col justify-between gap-4 shadow-2xs hover:shadow-xs transition-shadow">
-              <div className="flex flex-col gap-2.5">
-                <div className="h-12 w-12 rounded-xl bg-gold/20 text-navy flex items-center justify-center shrink-0">
-                  <SmartphoneIcon />
-                </div>
-                <h3 className="font-extrabold text-base sm:text-lg text-navy">{pageCopy['appTechSupport']}</h3>
-                <p className="text-sm text-text-2 leading-relaxed">{pageCopy['deviceSyncBarcodeScanAssistanceAppBugs']}</p>
-              </div>
-              <div className="flex flex-col gap-1.5 pt-2 border-t border-border/60">
-                <span className="text-xs sm:text-sm font-bold text-teal font-mono">{pageCopy['supportEmail']}</span>
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard(pageCopy['supportEmail'])}
-                  className="text-left text-xs text-muted hover:text-navy cursor-pointer transition-colors"
-                >
-                  {copiedEmail === pageCopy['supportEmail'] ? '✓ Copied!' : 'Click to copy email'}
-                </button>
-              </div>
-            </div>
-
-            {/* Channel 3: Safeguarding */}
-            <div className="p-6 rounded-2xl bg-cream border border-border/80 flex flex-col justify-between gap-4 shadow-2xs hover:shadow-xs transition-shadow">
-              <div className="flex flex-col gap-2.5">
-                <div className="h-12 w-12 rounded-xl bg-forest/15 text-forest flex items-center justify-center shrink-0">
-                  <ShieldCheckIcon />
-                </div>
-                <h3 className="font-extrabold text-base sm:text-lg text-navy">{pageCopy['safeguardingPrivacy']}</h3>
-                <p className="text-sm text-text-2 leading-relaxed">{pageCopy['parentalConsentCoppaInquiriesDataErasure']}</p>
-              </div>
-              <div className="flex flex-col gap-1.5 pt-2 border-t border-border/60">
-                <span className="text-xs sm:text-sm font-bold text-teal font-mono">{pageCopy['safetyEmail']}</span>
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard(pageCopy['safetyEmail'])}
-                  className="text-left text-xs text-muted hover:text-navy cursor-pointer transition-colors"
-                >
-                  {copiedEmail === pageCopy['safetyEmail'] ? '✓ Copied!' : 'Click to copy email'}
-                </button>
-              </div>
-            </div>
-
-            {/* Channel 4: Support & Sponsorship */}
-            <div className="p-6 rounded-2xl bg-cream border border-border/80 flex flex-col justify-between gap-4 shadow-2xs hover:shadow-xs transition-shadow">
-              <div className="flex flex-col gap-2.5">
-                <div className="h-12 w-12 rounded-xl bg-teal-tint text-teal flex items-center justify-center shrink-0">
-                  <MailIcon />
-                </div>
-                <h3 className="font-extrabold text-base sm:text-lg text-navy">{pageCopy['supportSponsorship']}</h3>
-                <p className="text-sm text-text-2 leading-relaxed">{pageCopy['ministrySponsorshipCurriculumSuggestionsPartnerships']}</p>
-              </div>
-              <div className="flex flex-col gap-1.5 pt-2 border-t border-border/60">
-                <span className="text-xs sm:text-sm font-bold text-teal font-mono">{pageCopy['sponsorshipEmail']}</span>
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard(pageCopy['sponsorshipEmail'])}
-                  className="text-left text-xs text-muted hover:text-navy cursor-pointer transition-colors"
-                >
-                  {copiedEmail === pageCopy['sponsorshipEmail'] ? '✓ Copied!' : 'Click to copy email'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Interactive Form & FAQ Grid */}
-      <section className="py-16 px-4 sm:px-8 bg-cream">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Contact Form (7 cols) */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-3xl bg-surface border border-border shadow-xs">
-              <h2 className="text-2xl sm:text-3xl font-black text-navy mb-1.5">{pageCopy['sendUsAMessage']}</h2>
-              <p className="text-sm text-text-2 mb-6 leading-relaxed">{pageCopy['fillOutTheFormBelowAndOur']}</p>
+      {/* Form and FAQ */}
+      <section className="bg-cream px-5 py-20 sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* Contact form */}
+          <div className="rounded-3xl border border-border bg-surface p-6 shadow-xs sm:p-10 lg:col-span-7">
+            <h2 className={sectionTitle}>{pageCopy['sendUsAMessage']}</h2>
+            <p className="mt-3 text-base leading-relaxed text-text-2">{pageCopy['fillOutTheFormBelowAndOur']}</p>
 
-              {submitted ? (
-                <div className="p-6 rounded-2xl bg-sage border border-forest/30 flex flex-col items-center text-center gap-3">
-                  <div className="h-12 w-12 rounded-full bg-forest text-white flex items-center justify-center">
-                    <CheckIcon />
-                  </div>
-                  <h3 className="font-extrabold text-forest text-base sm:text-lg">{pageCopy['messageSentSuccessfully']}</h3>
-                  <p className="text-sm text-navy leading-relaxed max-w-md">{pageCopy['thankYouForReachingOut']}{' '}<strong>{name}</strong>{pageCopy['aConfirmationHasBeenNotedFor']}{' '}<strong>{email}</strong>{pageCopy['ourTeamWillReviewYourInquiryRegarding']}<em>{topic}</em>{pageCopy['shortly']}</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setMessage('');
-                    }}
-                    className="mt-2 px-5 py-2.5 rounded-xl bg-white border border-forest/20 text-forest text-sm font-bold hover:bg-forest/10 cursor-pointer transition-colors"
-                  >{pageCopy['sendAnotherMessage']}</button>
+            {submitted ? (
+              <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-forest/30 bg-sage p-8 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-white">
+                  <CheckIcon />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                  {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    aria-hidden="true"
-                    className="sr-only"
-                  />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="flex flex-col gap-1.5 text-sm font-bold text-navy">
-                      <span>{pageCopy['yourName']}</span>
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder={pageCopy['namePlaceholder']}
-                        className="px-4 py-2.5 rounded-xl border border-border bg-cream text-navy text-sm focus:outline-none focus:border-teal"
-                      />
-                    </label>
+                <h3 className="font-display text-xl font-semibold text-forest">{pageCopy['messageSentSuccessfully']}</h3>
+                <p className="max-w-md text-[15px] leading-relaxed text-navy">{pageCopy['thankYouForReachingOut']}{' '}<strong>{name}</strong>{pageCopy['aConfirmationHasBeenNotedFor']}{' '}<strong>{email}</strong>{pageCopy['ourTeamWillReviewYourInquiryRegarding']}<em>{topic}</em>{pageCopy['shortly']}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setMessage('');
+                  }}
+                  className="mt-1 min-h-11 cursor-pointer rounded-xl border border-forest/20 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-forest/10"
+                >{pageCopy['sendAnotherMessage']}</button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
+                {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
+                <input
+                  type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="sr-only"
+                />
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5">
+                  <label className={fieldLabel}>
+                    <span>{pageCopy['yourName']}</span>
+                    <input type="text" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={pageCopy['namePlaceholder']} className={fieldInput} />
+                  </label>
 
-                    <label className="flex flex-col gap-1.5 text-sm font-bold text-navy">
-                      <span>{pageCopy['emailAddress']}</span>
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder={pageCopy['emailPlaceholder']}
-                        className="px-4 py-2.5 rounded-xl border border-border bg-cream text-navy text-sm focus:outline-none focus:border-teal"
-                      />
-                    </label>
-                  </div>
+                  <label className={fieldLabel}>
+                    <span>{pageCopy['emailAddress']}</span>
+                    <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={pageCopy['emailPlaceholder']} className={fieldInput} />
+                  </label>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="flex flex-col gap-1.5 text-sm font-bold text-navy">
-                      <span>{pageCopy['yourRole']}</span>
-                      <select
-                        value={role}
-                        onChange={(e) => setRole(e.target.value)}
-                        className="px-4 py-2.5 rounded-xl border border-border bg-cream text-navy text-sm focus:outline-none focus:border-teal"
-                      >
-                        <option>{pageCopy['christianYouthMentorLeader']}</option>
-                        <option>{pageCopy['parentGuardian']}</option>
-                        <option>{pageCopy['teenStudent']}</option>
-                        <option>{pageCopy['familyStudyCircleHost']}</option>
-                        <option>{pageCopy['christianEducatorTeacher']}</option>
-                        <option>{pageCopy['otherFellowshipPartner']}</option>
-                      </select>
-                    </label>
-
-                    <label className="flex flex-col gap-1.5 text-sm font-bold text-navy">
-                      <span>{pageCopy['groupStudyCircleOptional']}</span>
-                      <input
-                        type="text"
-                        value={group}
-                        onChange={(e) => setGroup(e.target.value)}
-                        placeholder={pageCopy['groupPlaceholder']}
-                        className="px-4 py-2.5 rounded-xl border border-border bg-cream text-navy text-sm focus:outline-none focus:border-teal"
-                      />
-                    </label>
-                  </div>
-
-                  <label className="flex flex-col gap-1.5 text-sm font-bold text-navy">
-                    <span>{pageCopy['inquiryTopic']}</span>
-                    <select
-                      value={topic}
-                      onChange={(e) => setTopic(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl border border-border bg-cream text-navy text-sm focus:outline-none focus:border-teal"
-                    >
-                      <option>{pageCopy['studyCirclePassCodeSetup']}</option>
-                      <option>{pageCopy['supportSponsorshipInquiries']}</option>
-                      <option>{pageCopy['mobileAppHelpTroubleshooting']}</option>
-                      <option>{pageCopy['safeguardingParentalConsent']}</option>
-                      <option>{pageCopy['bibleCurriculumPuzzleIdeas']}</option>
-                      <option>{pageCopy['otherQuestions']}</option>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5">
+                  <label className={fieldLabel}>
+                    <span>{pageCopy['yourRole']}</span>
+                    <select value={role} onChange={(e) => setRole(e.target.value)} className={fieldInput}>
+                      <option>{pageCopy['christianYouthMentorLeader']}</option>
+                      <option>{pageCopy['parentGuardian']}</option>
+                      <option>{pageCopy['teenStudent']}</option>
+                      <option>{pageCopy['familyStudyCircleHost']}</option>
+                      <option>{pageCopy['christianEducatorTeacher']}</option>
+                      <option>{pageCopy['otherFellowshipPartner']}</option>
                     </select>
                   </label>
 
-                  <label className="flex flex-col gap-1.5 text-sm font-bold text-navy">
-                    <span>{pageCopy['message']}</span>
-                    <textarea
-                      required
-                      rows={5}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder={pageCopy['messagePlaceholder']}
-                      className="px-4 py-2.5 rounded-xl border border-border bg-cream text-navy text-sm focus:outline-none focus:border-teal resize-none"
-                    />
+                  <label className={fieldLabel}>
+                    <span>{pageCopy['groupStudyCircleOptional']}</span>
+                    <input type="text" value={group} onChange={(e) => setGroup(e.target.value)} placeholder={pageCopy['groupPlaceholder']} className={fieldInput} />
                   </label>
+                </div>
 
-                  {submitError && (
-                    <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">{submitError}</p>
-                  )}
-                  <div className="pt-2 flex items-center justify-between gap-4">
-                    <span className="text-xs text-muted">{pageCopy['requiredFields']}</span>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="px-7 py-3 rounded-xl bg-teal hover:bg-teal/90 text-white font-bold text-sm shadow-xs transition-all cursor-pointer disabled:opacity-50"
-                    >
-                      {submitting ? 'Sending...' : 'Send Message →'}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
+                <label className={fieldLabel}>
+                  <span>{pageCopy['inquiryTopic']}</span>
+                  <select value={topic} onChange={(e) => setTopic(e.target.value)} className={fieldInput}>
+                    <option>{pageCopy['studyCirclePassCodeSetup']}</option>
+                    <option>{pageCopy['supportSponsorshipInquiries']}</option>
+                    <option>{pageCopy['mobileAppHelpTroubleshooting']}</option>
+                    <option>{pageCopy['safeguardingParentalConsent']}</option>
+                    <option>{pageCopy['bibleCurriculumPuzzleIdeas']}</option>
+                    <option>{pageCopy['otherQuestions']}</option>
+                  </select>
+                </label>
+
+                <label className={fieldLabel}>
+                  <span>{pageCopy['message']}</span>
+                  <textarea required rows={6} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={pageCopy['messagePlaceholder']} className={`${fieldInput} resize-y leading-relaxed`} />
+                </label>
+
+                {submitError && (
+                  <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{submitError}</p>
+                )}
+                <div className="flex flex-col-reverse gap-4 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="text-sm text-muted">{pageCopy['requiredFields']}</span>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="min-h-12 cursor-pointer rounded-xl bg-teal px-8 text-base font-semibold text-white shadow-xs transition-colors hover:bg-teal/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:opacity-50"
+                  >
+                    {submitting ? 'Sending...' : 'Send Message →'}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
 
-          {/* FAQs (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div>
-              <span className="text-xs font-bold text-teal uppercase tracking-widest">{pageCopy['quickAnswers']}</span>
-              <h2 className="text-2xl sm:text-3xl font-black text-navy mt-1">{pageCopy['frequentlyAskedQuestions']}</h2>
+          {/* FAQ */}
+          <div className="flex flex-col gap-8 lg:col-span-5">
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-semibold text-teal">{pageCopy['quickAnswers']}</span>
+              <h2 className={sectionTitle}>{pageCopy['frequentlyAskedQuestions']}</h2>
             </div>
 
-            <div className="space-y-4">
+            <div className="flex flex-col gap-3">
               {faqs.map((faq, idx) => (
-                <div key={idx} className="p-5 sm:p-6 rounded-2xl bg-surface border border-border/80 shadow-2xs">
-                  <h4 className="font-extrabold text-sm sm:text-base text-navy mb-2">
-                    {faq.q}
-                  </h4>
-                  <p className="text-sm text-text-2 leading-relaxed">
-                    {faq.a}
-                  </p>
-                </div>
+                <details key={idx} open={idx === 0} className="group rounded-2xl border border-border/80 bg-surface open:shadow-2xs">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 focus-visible:outline-2 focus-visible:outline-teal [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-display text-lg font-medium leading-snug text-navy">{faq.q}</h3>
+                    <span className="shrink-0 text-teal transition-transform group-open:rotate-180"><ChevronIcon /></span>
+                  </summary>
+                  <p className="px-5 pb-5 text-[15px] leading-relaxed text-text-2">{faq.a}</p>
+                </details>
               ))}
             </div>
 
-            {/* Quick Explore Quests Card */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-navy text-cream flex flex-col gap-3.5">
-              <h4 className="font-bold text-white text-base">{pageCopy['readyToBeginYourAdventure']}</h4>
-              <p className="text-sm text-cream/80 leading-relaxed">{pageCopy['explore52WeeklyGuidedBibleQuestsWith']}</p>
+            {/* Explore quests */}
+            <div className="flex flex-col gap-4 rounded-2xl bg-navy p-7 sm:p-8">
+              <h3 className="font-display text-xl font-semibold text-white">{pageCopy['readyToBeginYourAdventure']}</h3>
+              <p className="text-[15px] leading-relaxed text-cream/80">{pageCopy['explore52WeeklyGuidedBibleQuestsWith']}</p>
               <button
                 type="button"
                 onClick={() => navigate('/#quests')}
-                className="mt-1 px-5 py-3 rounded-xl bg-gold hover:bg-gold/90 text-navy font-bold text-sm transition-colors cursor-pointer text-center"
+                className="mt-2 min-h-12 cursor-pointer rounded-xl bg-gold px-5 text-center text-base font-semibold text-navy transition-colors hover:bg-gold/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >{pageCopy['exploreWeeklyQuests']}</button>
             </div>
           </div>

@@ -65,7 +65,7 @@ export function PublicHeader({
             <button
               type="button"
               onClick={() => handleNavClick('/')}
-              className={`transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 items-center transition-colors cursor-pointer ${
                 activeTab === 'home' ? 'text-navy font-extrabold' : 'hover:text-navy'
               }`}
             >
@@ -74,7 +74,7 @@ export function PublicHeader({
             <button
               type="button"
               onClick={() => handleNavClick('/about')}
-              className={`transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 items-center transition-colors cursor-pointer ${
                 activeTab === 'about' ? 'text-navy font-extrabold' : 'hover:text-navy'
               }`}
             >
@@ -83,7 +83,7 @@ export function PublicHeader({
             <button
               type="button"
               onClick={() => handleNavClick('/contact')}
-              className={`transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 items-center transition-colors cursor-pointer ${
                 activeTab === 'contact' ? 'text-navy font-extrabold' : 'hover:text-navy'
               }`}
             >
@@ -111,7 +111,7 @@ export function PublicHeader({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-navy hover:bg-surface-2 focus:outline-none"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-navy hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-teal"
               aria-label="Toggle navigation menu"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -131,7 +131,7 @@ export function PublicHeader({
             <button
               type="button"
               onClick={() => handleNavClick('/')}
-              className={`text-left px-3.5 py-2.5 rounded-xl text-sm font-bold ${
+              className={`text-left px-3.5 py-3 min-h-11 rounded-xl text-sm font-bold ${
                 activeTab === 'home' ? 'bg-teal-tint text-teal font-extrabold' : 'text-navy hover:bg-surface-2'
               }`}
             >
@@ -140,7 +140,7 @@ export function PublicHeader({
             <button
               type="button"
               onClick={() => handleNavClick('/about')}
-              className={`text-left px-3.5 py-2.5 rounded-xl text-sm font-bold ${
+              className={`text-left px-3.5 py-3 min-h-11 rounded-xl text-sm font-bold ${
                 activeTab === 'about' ? 'bg-teal-tint text-teal font-extrabold' : 'text-navy hover:bg-surface-2'
               }`}
             >
@@ -149,7 +149,7 @@ export function PublicHeader({
             <button
               type="button"
               onClick={() => handleNavClick('/contact')}
-              className={`text-left px-3.5 py-2.5 rounded-xl text-sm font-bold ${
+              className={`text-left px-3.5 py-3 min-h-11 rounded-xl text-sm font-bold ${
                 activeTab === 'contact' ? 'bg-teal-tint text-teal font-extrabold' : 'text-navy hover:bg-surface-2'
               }`}
             >
@@ -211,12 +211,12 @@ export function GooglePlayButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-teal border border-white/15 text-white transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-teal border border-white/15 text-white transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${className}`}
     >
-      <GooglePlayIcon className="w-5 h-5 shrink-0" />
+      <GooglePlayIcon className="w-7 h-7 shrink-0" />
       <div className="flex flex-col text-left leading-none">
-        <span className="text-[9px] uppercase font-bold tracking-wider text-cream/75">GET IT ON</span>
-        <span className="text-xs sm:text-sm font-extrabold tracking-tight text-white mt-0.5">Google Play</span>
+        <span className="text-[10px] uppercase font-bold tracking-wider text-cream/75">GET IT ON</span>
+        <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-white mt-0.5">Google Play</span>
       </div>
     </a>
   );
@@ -242,12 +242,12 @@ export function AppStoreButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-teal border border-white/15 text-white transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-teal border border-white/15 text-white transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${className}`}
     >
-      <AppleAppStoreIcon className="w-5 h-5 shrink-0 fill-current text-white" />
+      <AppleAppStoreIcon className="w-7 h-7 shrink-0 fill-current text-white" />
       <div className="flex flex-col text-left leading-none">
-        <span className="text-[9px] uppercase font-bold tracking-wider text-cream/75">Download on the</span>
-        <span className="text-xs sm:text-sm font-extrabold tracking-tight text-white mt-0.5">App Store</span>
+        <span className="text-[10px] uppercase font-bold tracking-wider text-cream/75">GET IT ON</span>
+        <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-white mt-0.5">App Store</span>
       </div>
     </a>
   );
@@ -275,9 +275,9 @@ export function PublicFooter({ stacked = false }: { stacked?: boolean }) {
               Faith &bull; Discipleship
             </span>
           </div>
-          <p className="text-cream/70 text-xs leading-relaxed">
-            {copy?.footer?.tagline ?? 'Christian faith discipleship designed for contemporary teenagers. Connecting teens and families through interactive scripture journeys.'}
-          </p>
+          {(copy?.footer?.tagline ?? 'Christian faith discipleship designed for contemporary teenagers. Connecting teens and families through interactive scripture journeys.') ? (
+            <p className="text-cream/70 text-xs leading-relaxed">{copy?.footer?.tagline ?? 'Christian faith discipleship designed for contemporary teenagers. Connecting teens and families through interactive scripture journeys.'}</p>
+          ) : null}
           <div className="text-[11px] text-cream/50 mt-1">
             Empowered by Teen Bible Adventures &bull; 100% Ad-free &bull; Parent-verified
           </div>
@@ -286,19 +286,19 @@ export function PublicFooter({ stacked = false }: { stacked?: boolean }) {
         {/* Explore Platform Column */}
         <div className="flex flex-col gap-2.5">
           <h4 className="font-bold text-gold text-xs uppercase tracking-wider">Explore Platform</h4>
-          <a href="/#quests" className="text-cream/70 hover:text-white transition-colors">
+          <a href="/#quests" className="inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8">
             Weekly Scripture Quests
           </a>
-          <a href="/#safeguarding" className="text-cream/70 hover:text-white transition-colors">
+          <a href="/#safeguarding" className="inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8">
             Family Safeguarding
           </a>
-          <a href="/#onboarding" className="text-cream/70 hover:text-white transition-colors">
+          <a href="/#onboarding" className="inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8">
             Getting Started Pass
           </a>
           <button
             type="button"
             onClick={() => navigate('/about')}
-            className="text-left text-cream/70 hover:text-white transition-colors cursor-pointer"
+            className="text-left inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8 cursor-pointer"
           >
             Our Mission &amp; Story
           </button>
@@ -310,7 +310,7 @@ export function PublicFooter({ stacked = false }: { stacked?: boolean }) {
           <button
             type="button"
             onClick={() => navigate('/ministry')}
-            className="text-left text-cream/70 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+            className="text-left inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8 cursor-pointer flex items-center gap-1.5"
           >
             <span>Ministry</span>
             <span className="text-xs">⛪</span>
@@ -318,28 +318,28 @@ export function PublicFooter({ stacked = false }: { stacked?: boolean }) {
           <button
             type="button"
             onClick={() => navigate('/p/privacy-policy')}
-            className="text-left text-cream/70 hover:text-white transition-colors cursor-pointer"
+            className="text-left inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8 cursor-pointer"
           >
             Privacy Policy
           </button>
           <button
             type="button"
             onClick={() => navigate('/p/terms-of-service')}
-            className="text-left text-cream/70 hover:text-white transition-colors cursor-pointer"
+            className="text-left inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8 cursor-pointer"
           >
             Terms of Service
           </button>
           <button
             type="button"
             onClick={() => navigate('/p/data-collection')}
-            className="text-left text-cream/70 hover:text-white transition-colors cursor-pointer"
+            className="text-left inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8 cursor-pointer"
           >
             Data Collection
           </button>
           <button
             type="button"
             onClick={() => navigate('/contact')}
-            className="text-left text-cream/70 hover:text-white transition-colors cursor-pointer"
+            className="text-left inline-flex min-h-11 items-center text-cream/70 hover:text-white transition-colors sm:min-h-8 cursor-pointer"
           >
             Contact &amp; Support
           </button>
@@ -370,7 +370,7 @@ export function PublicFooter({ stacked = false }: { stacked?: boolean }) {
           <button
             type="button"
             onClick={() => navigate('/ministry')}
-            className="hover:text-gold transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center hover:text-gold transition-colors cursor-pointer"
           >
             Ministry
           </button>
@@ -378,17 +378,17 @@ export function PublicFooter({ stacked = false }: { stacked?: boolean }) {
           <button
             type="button"
             onClick={() => navigate('/privacy')}
-            className="hover:text-gold transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center hover:text-gold transition-colors cursor-pointer"
           >
             Privacy
           </button>
           <span>&bull;</span>
-          <button type="button" onClick={() => navigate('/delete-account')} className="hover:text-gold transition-colors cursor-pointer">Delete account</button>
+          <button type="button" onClick={() => navigate('/delete-account')} className="inline-flex min-h-11 items-center hover:text-gold transition-colors cursor-pointer">Delete account</button>
           <span>&bull;</span>
           <button
             type="button"
             onClick={() => navigate('/terms')}
-            className="hover:text-gold transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center hover:text-gold transition-colors cursor-pointer"
           >
             Terms
           </button>

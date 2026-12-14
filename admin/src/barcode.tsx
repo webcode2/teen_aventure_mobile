@@ -266,12 +266,11 @@ export function JoinPassCard({
   passKind?: 'church' | 'class';
   kicker?: string;
   instructions?: string;
-  /** Smaller graphic under page labels — no title chrome or print/share row. */
+  /** Smaller graphic under page labels — no title chrome. */
   compact?: boolean;
 }) {
   const [format, setFormat] = useState<'barcode' | 'qr'>('qr');
   const [copied, setCopied] = useState(false);
-  const [shareBusy, setShareBusy] = useState(false);
 
   const cleanCode = (joinCode || 'FAITH52').toUpperCase();
   const qrPayload = joinPassQrPayload(passKind, cleanCode);
@@ -287,32 +286,6 @@ export function JoinPassCard({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
-  }
-
-  async function sharePass() {
-    setShareBusy(true);
-    try {
-      const shareData = {
-        title: `${name} join pass`,
-        text: `Join ${name} on Teen Bible Adventures with code ${cleanCode}`,
-        url: qrPayload,
-      };
-      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-        await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(`${shareData.text}\n${qrPayload}`);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    } catch {
-      // User cancelled share sheet — ignore
-    } finally {
-      setShareBusy(false);
-    }
-  }
-
-  function handlePrint() {
-    window.print();
   }
 
   if (compact) {
@@ -408,7 +381,7 @@ export function JoinPassCard({
         <button
           type="button"
           onClick={copyCode}
-          className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-teal hover:text-teal/80 transition-colors cursor-pointer"
+          className="inline-flex min-h-11 items-center gap-1 px-2 text-xs sm:text-sm font-bold text-teal hover:text-teal/80 transition-colors cursor-pointer"
         >
           {copied ? '✓ Copied!' : 'Copy Code'}
         </button>
@@ -439,30 +412,6 @@ export function JoinPassCard({
         <strong className="text-navy font-bold font-mono tracking-wide">{cleanCode}</strong>
       </p>
 
-      <div className="flex flex-wrap items-center justify-center gap-2.5 w-full mt-4 pt-3 border-t border-border/60">
-        <button
-          type="button"
-          onClick={handlePrint}
-          className="flex-1 min-w-[7rem] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-surface hover:bg-surface-2 text-xs sm:text-sm font-semibold text-navy transition-colors cursor-pointer"
-        >
-          <span>Print pass</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => void sharePass()}
-          disabled={shareBusy}
-          className="flex-1 min-w-[7rem] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-teal/30 bg-teal-tint hover:bg-teal/15 text-xs sm:text-sm font-semibold text-teal transition-colors cursor-pointer disabled:opacity-60"
-        >
-          <span>{shareBusy ? 'Sharing…' : 'Share QR'}</span>
-        </button>
-        <button
-          type="button"
-          onClick={copyCode}
-          className="flex-1 min-w-[7rem] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-navy hover:bg-teal text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-        >
-          <span>{copied ? '✓ Copied' : 'Copy code'}</span>
-        </button>
-      </div>
     </div>
   );
 }

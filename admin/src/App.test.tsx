@@ -242,24 +242,23 @@ describe('Teen Bible Adventures Admin', () => {
     expect(screen.getByRole('button', { name: 'Create quiz' })).toBeTruthy();
   });
 
-  it('renders public landing page at / with discipleship pillars, mission, and barcode onboarding pass', async () => {
+  it('renders the public landing page with app downloads first, the weekly quest and what parents see', async () => {
     renderApp('/');
 
-    // Check main headlines and value propositions
-    expect(await screen.findByText(/Nurturing Christian Teens/i)).toBeTruthy();
-    expect(screen.getAllByText(/Weekly Scripture Quests/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Christian Fellowship/i)).toBeTruthy();
-    expect(screen.getAllByText(/Family Safeguarding/i).length).toBeGreaterThan(0);
+    expect(await screen.findByRole('heading', { level: 1, name: /one week at a time/i })).toBeTruthy();
+    expect(screen.getByText('Weekly Bible quests')).toBeTruthy();
+    expect(screen.getByText('Family and church groups')).toBeTruthy();
+    expect(screen.getByText('Parents stay in charge')).toBeTruthy();
 
-    // Check Barcode pass card preview
-    expect(screen.getByText(/Family & Group Study Pass/i)).toBeTruthy();
-    expect(screen.getAllByText(/FAITH52/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: /1D Barcode/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /2D QR Code/i })).toBeTruthy();
+    // The hero leads with the store buttons; churches get their own way in.
+    expect(screen.getAllByRole('link', { name: /Google Play/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /App Store/i }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: /Set up your ministry/i })).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Each week in the app' })).toBeTruthy();
 
-    // Primary landing CTAs
-    expect(screen.getByRole('link', { name: /Explore Weekly Quests/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Our Christian Mission' })).toBeTruthy();
+    // No sample join pass: its QR pointed at a group that does not exist.
+    expect(screen.queryByText(/FAITH52/)).toBeNull();
+    expect(screen.getByRole('heading', { name: 'What parents see' })).toBeTruthy();
   });
 
   it('shows ministry gateway at /ministry and redirects /groups there', async () => {

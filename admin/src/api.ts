@@ -205,10 +205,10 @@ export async function login(email: string, password: string, turnstileToken?: st
   return res;
 }
 
-export async function pastorLogin(email: string, password: string) {
+export async function pastorLogin(email: string, password: string, turnstileToken?: string) {
   const res = await api<{ token: string; user: PastorUser }>('/api/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ email, password, surface: 'portal' }),
+    body: JSON.stringify({ email, password, surface: 'portal', ...(turnstileToken ? { turnstileToken } : {}) }),
   });
   if (res.user.role === 'CHURCH_APPLICANT') {
     throw new ApiError(403, 'This account cannot sign in to the pastor dashboard.');

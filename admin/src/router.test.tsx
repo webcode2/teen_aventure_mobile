@@ -93,7 +93,7 @@ beforeEach(() => {
 describe('AppRoutes', () => {
   it('renders landing at /', async () => {
     renderAt('/');
-    expect(await screen.findByText(/Nurturing Christian Teens/i)).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: /one week at a time/i })).toBeTruthy();
   });
 
   it('redirects unauthed /app/dashboard to login with next', async () => {
@@ -168,7 +168,7 @@ describe('AppRoutes', () => {
     renderAt('/contact');
     expect(await screen.findByRole('heading', { name: /We’re Here to Help/i })).toBeTruthy();
     expect(screen.getByText(/Youth Circles & Study Groups/i)).toBeTruthy();
-    expect(screen.getByText('fellowship@askhub.org')).toBeTruthy();
+    expect(screen.getByText('fellowship@askadonai.com')).toBeTruthy();
     expect(screen.getByText('Send Us a Message')).toBeTruthy();
   });
 });

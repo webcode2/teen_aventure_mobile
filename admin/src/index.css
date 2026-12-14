@@ -24,6 +24,7 @@
   --radius-sm: 10px;
   --radius-sheet: 28px;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Fredoka Variable', 'Fredoka', ui-rounded, system-ui, sans-serif;
 }
 
 :root {

@@ -136,7 +136,7 @@ const DEFAULT_MOBILE_CONTENT = {
   messages: {
     quizSuccess: "Awesome job! You conquered this week's quiz.",
     puzzleSuccess: 'Puzzle solved! Bonus gems and AskScore recorded.',
-    supportEmail: 'support@askhub.app',
+    supportEmail: 'support@askadonai.com',
   },
   home: { todayTitle: "Today's Quest", declarationTitle: 'Word Declaration', watched: 'Watched', finished: 'Finished', caughtUp: "You're caught up", allDone: "You've finished every week!", startReading: 'Start Reading', offline: "You're offline" },
   navigation: { home: 'Home', achievements: 'Achievements', quest: 'Quest', groups: 'Groups', classes: 'Classes', profile: 'Profile' },
@@ -679,7 +679,7 @@ function CmsWorkspace({ platform }: { platform: PlatformType }) {
             </div>
           </div>}
           <fieldset disabled={loading || saving || uploading} className="flex min-w-0 flex-col gap-4 border-0 p-0">
-            {cmsFields(content[key], [key]).filter(field => { if (query) return matches(`${field.label} ${field.value}`) || matches(SECTION_LABELS[key] ?? key); const groups = cmsPageGroups(key, Object.keys(content[key] ?? {})); const active = groups.find(group => group.label === subsection) ?? groups[0]; return !active || active.keys.includes(String(field.path[1])); }).map(field => <CmsField key={field.path.join('.')} label={field.label.split(' / ').slice(1).join(' / ')} hint={field.path.at(-1) === 'progress' ? 'Keep {current} and {total} to show the explorer’s level.' : undefined}>
+            {cmsFields(content[key], [key]).filter(field => { if (query) return matches(`${field.label} ${field.value}`) || matches(SECTION_LABELS[key] ?? key); const groups = cmsPageGroups(key, Object.keys(content[key] ?? {})); const active = groups.find(group => group.label === subsection) ?? groups[0]; return !active || active.keys.includes(String(field.path[1])); }).map(field => <CmsField key={field.path.join('.')} label={field.label.split(' / ').slice(1).join(' / ')} hint={field.path.at(-1) === 'progress' ? 'Keep {current} and {total} to show the explorer’s level.' : field.path.at(-1) === 'formInboxEmail' ? 'Messages sent through the contact form go here. Not shown on the website. Leave empty to use the server default.' : undefined}>
               {typeof field.value === 'boolean' ? <input type="checkbox" checked={field.value} onChange={event => edit(setCmsField(content, field.path, event.target.checked))} /> : typeof field.value === 'number' ? <input className="input" type="number" value={field.value} onChange={event => edit(setCmsField(content, field.path, Number(event.target.value)))} /> : /email$/i.test(field.path.at(-1) ?? '') ? <input className="input" type="email" value={field.value} onChange={event => edit(setCmsField(content, field.path, event.target.value))} /> : <textarea className="input min-h-20 resize-y rounded-lg border border-border bg-cream/20 px-3 py-2 text-sm focus:outline-2 focus:outline-teal" rows={field.value.length > 150 ? 4 : 2} value={field.value} onChange={event => edit(setCmsField(content, field.path, event.target.value))} />}
             </CmsField>)}
             {cmsLists(content[key], [key]).map(list => <div key={list.path.join('.')} className="space-y-2 rounded-xl border border-border p-3">

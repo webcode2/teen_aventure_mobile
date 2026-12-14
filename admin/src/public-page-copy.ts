@@ -53,10 +53,11 @@ export const PUBLIC_PAGE_COPY = {
     "contactOurTeam": "Contact Our Team"
   },
   "contactPage": {
-    "fellowshipEmail": "fellowship@askhub.org",
-    "supportEmail": "support@askhub.org",
-    "safetyEmail": "safety@askhub.org",
-    "sponsorshipEmail": "support@askhub.org",
+    "fellowshipEmail": "fellowship@askadonai.com",
+    "supportEmail": "support@askadonai.com",
+    "safetyEmail": "safety@askadonai.com",
+    "sponsorshipEmail": "support@askadonai.com",
+    "formInboxEmail": "",
     "namePlaceholder": "Sarah Jenkins",
     "emailPlaceholder": "sarah@example.com",
     "groupPlaceholder": "Grace Youth Fellowship",

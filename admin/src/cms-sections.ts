@@ -9,7 +9,7 @@ export const CMS_NAV_GROUPS = [
 const PAGE_GROUPS: Record<string, { label: string; keys: string[] }[]> = {
   contactPage: [
     { label: 'Hero', keys: ['contactFellowshipSupport', 'wereHereToHelp', 'haveQuestionsAboutBringingTeenBibleAdventures'] },
-    { label: 'Contact emails', keys: ['fellowshipEmail', 'supportEmail', 'safetyEmail', 'sponsorshipEmail'] },
+    { label: 'Contact emails', keys: ['fellowshipEmail', 'supportEmail', 'safetyEmail', 'sponsorshipEmail', 'formInboxEmail'] },
     { label: 'Support cards', keys: ['youthCirclesStudyGroups', 'passCodesMultigroupSetupYouthCircleOnboarding', 'appTechSupport', 'deviceSyncBarcodeScanAssistanceAppBugs', 'safeguardingPrivacy', 'parentalConsentCoppaInquiriesDataErasure', 'supportSponsorship', 'ministrySponsorshipCurriculumSuggestionsPartnerships'] },
     { label: 'Success message', keys: ['messageSentSuccessfully', 'thankYouForReachingOut', 'aConfirmationHasBeenNotedFor', 'ourTeamWillReviewYourInquiryRegarding', 'shortly', 'sendAnotherMessage'] },
     { label: 'FAQ & bottom call to action', keys: ['quickAnswers', 'frequentlyAskedQuestions', 'readyToBeginYourAdventure', 'explore52WeeklyGuidedBibleQuestsWith', 'exploreWeeklyQuests'] },
