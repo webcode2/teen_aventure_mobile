@@ -378,7 +378,7 @@ export function LandingPageSections({
                 </figure>
                 <figure className="m-0 flex flex-col rounded-2xl border border-teal/25 bg-surface shadow-xs overflow-hidden">
                   <div className="bg-gradient-to-b from-teal/5 to-teal/20 pt-4 px-3 flex items-end justify-center">
-                    <img src={copy.hero.abiUrl} alt="Abi" className="w-full max-w-[160px] h-auto object-contain block" />
+                    <img src={copy.hero.abiUrl} alt="Abi" className="w-full max-w-[160px] h-auto object-contain block -scale-x-100" />
                   </div>
                   <figcaption className="flex flex-col items-center gap-1 py-2.5 px-2">
                     <span className="text-sm font-extrabold text-navy">Abi</span>
@@ -431,7 +431,7 @@ export function LandingPageSections({
                 <img
                   src={copy.hero.abiUrl}
                   alt="Abi — Teen Bible Adventures character"
-                  className="w-52 h-auto object-contain drop-shadow-xl"
+                  className="w-52 h-auto object-contain drop-shadow-xl -scale-x-100"
                 />
                 <div className="flex flex-col items-center gap-1">
                   <span className="text-sm font-extrabold text-navy">Abi</span>
